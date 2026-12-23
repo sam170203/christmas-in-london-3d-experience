@@ -60,7 +60,7 @@ export class Crowd implements System {
     const p = e.player, S = useStore.getState(), body = this.pack.character('player'); if (!this.meV) this.meV = { slot: this.me, clip: this.pack.clip('idle_a'), from: this.pack.clip('idle_a'), t: 0, tFrom: 0, mix: 1, scale: 0.94, seen: 0, body }
     const mine = e.sitters.find((q) => q.me); if (mine) { this.play(this.meV, this.pack.clip(mine.clip), Math.min(dt, 0.1), 0); this.put(this.meV, mine.x, mine.y, mine.z, mine.h, !e.director); return }
     this.back = p.gait === 'idle' ? this.back + dt : 0; this.draw.set(this.me, { propR: this.holding }); const act = p.act ?? (p.seat ? 'sit' : p.gait === 'run' ? 'run' : p.gait === 'walk' ? 'walk_f' : this.back > 14 && Math.floor(this.back / 9) % 2 ? (this.holding === 'cup' ? 'drink' : 'look_up') : 'idle_a')
-    this.play(this.meV, this.pack.clip(act), Math.min(dt, 0.1), p.speed * Math.min(dt, 0.1)); const show = !e.director && !S.riding && !e.indoors && p.bodyVisible; this.put(this.meV, p.pos.x, p.pos.y, p.pos.z, p.heading, show); if (show) e.shadows.add(p.pos.x, p.pos.y, p.pos.z, p.heading, 0.1, 0.08, 0.3, 0.75)
+    this.play(this.meV, this.pack.clip(act), Math.min(dt, 0.1), p.speed * Math.min(dt, 0.1)); const show = S.phase === 'wish' || (!e.director && !S.riding && !e.indoors && p.bodyVisible); this.put(this.meV, p.pos.x, p.pos.y, p.pos.z, p.heading, show); if (show) e.shadows.add(p.pos.x, p.pos.y, p.pos.z, p.heading, 0.1, 0.08, 0.3, 0.75)
   }
   /** what the visitor has in their hand */
   holding: 'cup' | 'bag_red' | 'bag_kraft' | 'present' | null = null

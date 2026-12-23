@@ -10,7 +10,7 @@ import { parseCity, type City } from '@/world/city'
 import { CityStream } from '@/world/CityStream'
 import { loadGround } from '@/world/Ground'
 import { planDecor } from '@/world/decor'
-import { planSites } from '@/world/sites'
+import { CAROUSEL, planSites } from '@/world/sites'
 import { CollisionWorld } from '@/world/collide'
 import { PathGraph, kerbWalks } from '@/world/graph'
 import { Kerbs, type Item } from '@/world/scatter'
@@ -85,7 +85,8 @@ export class Engine {
     const f = await buildStreetFurniture(BASE, city, ground.beacons, 1); this.furniture = f.set; this.items = f.items; this.scene.add(f.set.root)
     for (const it of f.items) { const r = HARD[it.kind]; if (r) this.walls.addCircle(it.x, it.z, r) }
     this.pipeline.onMirror = (on) => { this.stream.mirrorPass(on); G.uPx.value *= on ? this.q.mirror : 1 / this.q.mirror }
-    for (const s of planSites(city).stalls) { const [w, d] = s.kind === 'cart_chestnut' ? [0.75, 0.55] : [1.5, 1.1], c = Math.cos(s.yaw), n = Math.sin(s.yaw); this.walls.addRing([[-w, -d], [w, -d], [w, d], [-w, d]].flatMap(([x, z]) => [s.x + x! * c + z! * n, s.z - x! * n + z! * c]), 1, 1.2) }
+    for (const s of planSites(city).stalls) { const [w, d, f] = s.kind === 'cart_chestnut' ? [0.75, 0.55, 0.6] : [1.55, 1.15, 1.42], c = Math.cos(s.yaw), n = Math.sin(s.yaw); this.walls.addRing([[-w, -d], [w, -d], [w, f], [-w, f]].flatMap(([x, z]) => [s.x + x! * c + z! * n, s.z - x! * n + z! * c]), 1, 3) }
+    this.walls.addRing(Array.from({ length: 16 }, (_, i) => [CAROUSEL.x + Math.sin(i * 0.3927) * CAROUSEL.r, CAROUSEL.z + Math.cos(i * 0.3927) * CAROUSEL.r]).flat(), 1, 3)
     progress(0.72, 'Finding the way')
     this.graph = new PathGraph({ walks: [...city.walks, ...kerbWalks(city, this.walls)] }, this.walls, (x, z) => { const k = this.kerbs.nearest(x, z); return !!k && k.d < -0.3 }); this.weather = new Weather(this.qn === 'low' ? 3500 : 9000); this.guide = new Guide(this.graph); this.sound = new Sound(city.river); this.scene.add(this.weather.root, this.guide.root, this.shadows.mesh)
     this.systems.push(this.weather, this.spots, this.guide, this.sound); this.wire()

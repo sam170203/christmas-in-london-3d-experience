@@ -5,13 +5,16 @@ import { BASE, type Engine } from './engine'
 import { Crowd } from './Crowd'
 import { Fleet } from '@/vehicles/Fleet'
 import { Screens } from '@/environments/Screens'
+import { Carousel } from '@/environments/Carousel'
 import { buildMarkets } from '@/environments/Markets'
-import { planSites } from '@/world/sites'
+import { CAROUSEL, planSites } from '@/world/sites'
 import { bringToLife } from './life'
 export async function populate(e: Engine, progress: (f: number, what: string) => void) {
   benches(e); progress(0.8, 'Letting people in')
   const busy = (x: number, z: number) => { let k = 0.18; for (const p of PLACES) { const w = 1.3 - Math.hypot(x - p.x, z - p.z) / p.r; if (w > 0) k = Math.max(k, Math.min(1, w * 1.4)) } return k }
   const fleet = await part('traffic', () => Fleet.make(e, BASE)); if (fleet) { e.fleet = fleet; e.systems.push(fleet) } progress(0.88, 'Letting people in')
+  // before the crowd: it hands its riders over to be drawn
+  await part('carousel', async () => { const c = await Carousel.make(BASE); e.scene.add(c.root); e.systems.push(c); e.sound.emitter('carousel', 'carousel_organ', CAROUSEL.x, 2.4, CAROUSEL.z, 34); for (let i = 0; i < 10; i++) { const a = i * 0.6283; e.spots.add({ id: 'carousel' + i, x: CAROUSEL.x + Math.sin(a) * 5.3, z: CAROUSEL.z + Math.cos(a) * 5.3, r: 2, text: 'Ride the carousel', use: (q) => c.board(q) }) } })
   const crowd = await part('people', () => Crowd.make(e, BASE, busy)); if (crowd) { crowd.density = busy; e.crowd = crowd; e.systems.push(crowd); if (fleet) crowd.sim.danger = fleet.danger } progress(0.94, 'Warming the mulled wine')
   const sites = planSites(e.city); await part('markets', async () => { const m = await buildMarkets(BASE, sites); e.scene.add(m.root); if (m.set) { const set = m.set; e.systems.push({ update: (_, q) => set.update(q.camera) }) } })
   await part('screens', async () => { const s = new Screens(sites.screen); e.scene.add(s.root); await s.load(BASE) })

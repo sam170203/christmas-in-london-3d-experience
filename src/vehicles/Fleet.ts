@@ -99,7 +99,7 @@ export class Fleet implements System {
     if (b.parked) return; const fx = Math.sin(b.h), fz = -Math.cos(b.h), lx = -Math.cos(b.h), lz = -Math.sin(b.h), dx = cam.x - b.x, dz = cam.z - b.z, l = Math.hypot(dx, dz) || 1, front = (dx * fx + dz * fz) / l, at = (q: V3, k = 1): V3 => [b.x + lx * q[0] * k + fx * q[2], b.y + q[1], b.z + lz * q[0] * k + fz * q[2]]
     const soft = 0.12 + 0.88 * Math.min(1, Math.max(0, (l - 3) / 16)); const inside = b.mine && this.view > 0, hd = m.points.light_head_L ?? [m.width * 0.36, 0.7, m.length / 2], tl = m.points.light_tail_L ?? [m.width * 0.38, 0.8, -m.length / 2]
     for (const s of [1, -1]) {
-      if (front > -0.05 && !inside) { const k = Math.min(1, front + 0.05) ** 1.5, p = at([hd[0], hd[1], hd[2] + 0.06], s); this.glow(...p, 2.4 * k * soft, 2.15 * k * soft, 1.75 * k * soft, 1.15); this.glow(...p, 14 * k, 13 * k, 11 * k, 0.19) }
+      if (front > -0.05 && !inside) { const k = Math.min(1, front + 0.05) ** 1.5, p = at([hd[0], hd[1], hd[2] + 0.06], s); this.glow(...p, 1.5 * k * soft, 1.35 * k * soft, 1.1 * k * soft, 0.85); this.glow(...p, 11 * k, 10.2 * k, 8.8 * k, 0.17) }
       if (front < 0.1 && !inside) { const k = Math.min(1, 0.1 - front) * (b.brake ? 2.6 : 0.8), p = at([tl[0], tl[1], tl[2] - 0.05], s); this.glow(...p, 1.5 * k * soft, 0.05 * k * soft, 0.022 * k * soft, b.brake ? 0.62 : 0.42) }
       if ((s > 0 ? b.left : b.right) && e.time % 0.8 < 0.4 && !inside) for (const q of [hd, tl]) this.glow(...at([q[0] + 0.1, q[1] + 0.02, q[2] + Math.sign(q[2]) * 0.05], s), 6, 2.6, 0.2, 0.4)
     }

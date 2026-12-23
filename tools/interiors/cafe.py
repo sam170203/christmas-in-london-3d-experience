@@ -78,6 +78,15 @@ def glow(k=6): return pm('emit_lamp', '#ffd29a', 1, emit=k)
 
 
 # ------------------------------------------------------------------ low-poly helpers
+def ball(r, mat=None, loc=(0, 0, 0), seg=10, scale=(1, 1, 1), name='ball'):
+    """Low-poly sphere sized to what can be seen of it."""
+    e = r * max(scale)
+    n = 5 if e < .020 else 7 if e < .06 else 12
+    k = 1 if e < .020 else 2 if e < .045 else 3 if e < .06 else 6
+    a = np.linspace(-pi / 2, pi / 2, k + 2)
+    return place(lathe([(r * math.cos(t), r * math.sin(t)) for t in a], mat, n, name, angle=180), loc, (0, 0, 0), scale)
+
+
 def lbox(w, d, h, mat, loc=(0, 0, 0), rot=(0, 0, 0), bevel=0.0, base=True):
     return box(w, d, h, mat, bevel, 1, loc, tuple(rot), base=base)
 
@@ -99,7 +108,8 @@ def wire(pts, r, mat, n=5, closed=False, radii=None):
 
 
 def turn(p, mat, seg=14, **k):
-    return lathe(p, mat, seg, **k)
+    r = max(a for a, _ in p)
+    return lathe(p, mat, max(5, min(seg, int(round((6 if r < .04 else 7 if r < .075 else 9 if r < .14 else seg))))), **k)
 
 
 def quad(w, h, mat, loc=(0, 0, 0), rot=(0, 0, 0), uv=(0, 0, 1, 1), nm='card'):
@@ -312,15 +322,15 @@ def foliage():
 # ------------------------------------------------------------------ furniture
 def chair(x, y, r, seat=None, pad=None):
     w = wood()
-    P = lambda *p: spline(p, 9)
+    P = lambda *p: spline(p, 5)
     o = [turn([(0, .455), (.19, .455), (.205, .445), (.205, .428), (.19, .42)], w, 16),
          turn([(0, .462), (.17, .460), (.185, .450)], pad or pal('#b98a4a'), 14)]
     for sx in (-1, 1):
         o.append(wire(P((sx * .155, -.15, .43), (sx * .175, -.175, .22), (sx * .195, -.20, 0)), .015, w, 5))
         o.append(wire(P((sx * .150, .15, .43), (sx * .165, .185, .22), (sx * .185, .24, 0)), .015, w, 5))
-    o.append(wire(spline([(-.165, .13, .43), (-.185, .19, .66), (-.15, .235, .86), (0, .25, .925), (.15, .235, .86), (.185, .19, .66), (.165, .13, .43)], 15), .014, w, 5))
-    o.append(wire(spline([(-.095, .15, .45), (-.105, .20, .64), (0, .235, .81), (.105, .20, .64), (.095, .15, .45)], 11), .010, w, 5))
-    a = np.linspace(0, TAU, 14, endpoint=False)
+    o.append(wire(spline([(-.165, .13, .43), (-.185, .19, .66), (-.15, .235, .86), (0, .25, .925), (.15, .235, .86), (.185, .19, .66), (.165, .13, .43)], 13), .014, w, 5))
+    o.append(wire(spline([(-.095, .15, .45), (-.105, .20, .64), (0, .235, .81), (.105, .20, .64), (.095, .15, .45)], 9), .010, w, 4))
+    a = np.linspace(0, TAU, 12, endpoint=False)
     o.append(wire(np.stack([.155 * np.cos(a), .155 * np.sin(a), 0 * a + .26], 1), .009, w, 4, True))
     group(o, 'chair', (x, y, 0), (0, 0, r))
 
@@ -331,8 +341,8 @@ def seat(x, y, r, z=.46):
 
 def table(x, y, r=.33, h=.735, top=None, setting=2, seed=0):
     q = np.random.RandomState(seed)
-    o = [turn([(0, h), (r - .006, h), (r, h - .006), (r, h - .020), (r - .008, h - .026), (0, h - .026)], top or marble(), 26),
-         turn([(r + .001, h - .004), (r + .004, h - .008), (r + .004, h - .020), (r + .001, h - .024)], brass(), 26),
+    o = [turn([(0, h), (r - .006, h), (r, h - .006), (r, h - .020), (r - .008, h - .026), (0, h - .026)], top or marble(), 20),
+         turn([(r + .001, h - .004), (r + .004, h - .008), (r + .004, h - .020), (r + .001, h - .024)], brass(), 20),
          turn([(0, h - .03), (.10, h - .03), (.045, h - .06), (.026, h - .14), (.024, .30), (.040, .20), (.028, .12), (.05, .055), (0, .05)], pal('#1a1a1c', True), 12)]
     for k in range(4):
         a = TAU * k / 4 + .4
@@ -431,14 +441,14 @@ def garland(pts, w=.22, bulbs=.11, baub=.42, seed=0, col=('#b3101c', '#d9a441'))
     A = np.cross(T, [0, 0, 1.0])
     A /= np.maximum(np.linalg.norm(A, axis=1)[:, None], 1e-6)
     B_ = np.cross(T, A)
-    for k in range(3):
-        a = pi * k / 3 + .3
+    for k in range(2):
+        a = pi * k / 2 + .6
         N_ = math.cos(a) * A + math.sin(a) * B_
         V = np.stack([P - N_ * w / 2, P + N_ * w / 2], 1).reshape(-1, 3)
         uv = np.stack([np.repeat(L / (w / .36 * 2) + k * .37, 2), np.tile([0, 1], len(P))], 1)
         mesh('leaf', V, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(len(P) - 1)], garl_(), None, uv)
     em = pm('emit_fairy', '#ffbe6e', 1, emit=26)
-    for s in np.arange(.04, L[-1], bulbs):
+    for s in np.arange(.04, L[-1], bulbs * 1.6):
         c = np.array([np.interp(s, L, P[:, i]) for i in range(3)]) + q.normal(0, 1, 3) * w * .23
         bulb_(c, .0095, em)
     for s in np.arange(.2, L[-1], baub):
@@ -464,7 +474,7 @@ def bow(x, y, z, s=.16, mat=None, r=(0, 0, 0)):
 def pendant(x, y, z, kind='dome', power=26, drop=None):
     br = brass()
     if kind == 'dome':
-        o = [turn([(.012, .19), (.05, .185), (.10, .15), (.155, .07), (.168, 0), (.172, -.004), (.166, -.004), (.150, .066), (.095, .142), (.03, .17)], [br][0], 22),
+        o = [turn([(.012, .19), (.05, .185), (.10, .15), (.155, .07), (.168, 0), (.172, -.004), (.166, -.004), (.150, .066), (.095, .142), (.03, .17)], br, 16),
              place(ball(.042, glow(), seg=12), (0, 0, .060)), turn([(.0, .25), (.018, .245), (.020, .19), (0, .19)], br, 10)]
     else:
         o = [place(ball(.125, pm('emit_globe', '#ffd9a6', 1, emit=3.2), seg=18), (0, 0, .06)), turn([(0, .25), (.03, .245), (.05, .19), (.052, .172), (0, .172)], br, 14)]
@@ -643,7 +653,7 @@ def build():
     till(cx + .02, 5.45, ct)
     for i, (y, k) in enumerate(((3.36, 0), (5.12, 1), (7.78, 2))):
         dome_cake(cx - .02 if i else cx - .10, y, ct, k)
-    for i in range(3):
+    for i in range(2):
         for j in range(3 - i):
             o = turn([(.018, .0), (.034, .013), (.041, .051), (.043, .055), (.040, .054), (.034, .016), (0, .010)], pal('#f1ece0', True), 12)
             place(o, (cx + .20, 6.02 + .09 * j, ct + .052 * i))
@@ -923,9 +933,9 @@ def pastry_case(x, y, z):
     light('area', (x, y, z + .20), 5, 2900, (.35, 1.4), (x, y, z))
     for r, z0 in enumerate((z + .022, z + .224)):
         for i in range(9):
-            for j in range(3 if r == 0 else 2):
+            for j in range(2):
                 k = [(0, 0, 2, 2, 4, 4, 1, 1, 5), (1, 1, 3, 3, 3, 2, 2, 5, 5)][r][i]
-                bake_item(k, X0 + .10 + j * .155, Y0 + .10 + i * .168 + rs.uniform(-.008, .008), z0, 1.18, rs.uniform(-14, 14) + (90 if k in (0, 5) else 0))
+                bake_item(k, X0 + .12 + j * .19, Y0 + .10 + i * .168 + rs.uniform(-.008, .008), z0, 1.18, rs.uniform(-14, 14) + (90 if k in (0, 5) else 0))
 
 
 def dome_cake(x, y, z, k):
@@ -960,7 +970,7 @@ def espresso_(x, y, z):
     q.location = (-.222, 0, .36)
     o.append(q)
     for i in range(6):
-        for j in range(2):
+        for j in range(1):
             o.append(place(turn([(.018, .0), (.034, .013), (.041, .051), (.043, .055), (.040, .054), (.034, .016), (0, .010)], pal('#f1ece0', True), 10), (-.12 + .10 * j, -.27 + .108 * i, .477)))
     group(o, 'espresso', (x, y, z))
 
@@ -1003,7 +1013,7 @@ def fireplace_(x, y):
         o.append(place(turn([(0, 0), (.030, 0), (.032, .34), (0, .34)], pal('#2a1a12'), 8), (-.16 + .05 * i * q.rand(), -.17 + q.uniform(-.05, .05), .17 + .035 * i), (0, 82 + q.uniform(-14, 14), q.uniform(-20, 20))))
     em = pm('emit_ember', '#ff5a18', 1, emit=7)
     for i in range(14):
-        o.append(place(ball(1, em, seg=6), (q.uniform(-.26, .26), -.17 + q.uniform(-.08, .08), .155), scale=(.034, .026, .018)))
+        o.append(ball(.03, em, (q.uniform(-.26, .26), -.17 + q.uniform(-.08, .08), .155), scale=(1.1, .85, .6)))
     fl = pm('emit_fire', '#ff9a3a', 1, emit=8)
     for i in range(9):
         h = q.uniform(.14, .34)
@@ -1073,7 +1083,7 @@ def tree(x, y, h, r, z0=0, pot=True, seed=2):
         z0 += .24
         h -= .24
     wire([(x, y, z0), (x, y, z0 + h * .96)], .03 * h / 2.4, pal('#3a2618'), 6)
-    n = int(230 * (1 if h > 1.5 else .45))
+    n = int(210 * (1 if h > 1.5 else .45))
     for i in range(n):
         t = (i / n) ** 1.0
         t = 1 - math.sqrt(1 - t * .985)                           # even cover on a cone
@@ -1087,16 +1097,16 @@ def tree(x, y, h, r, z0=0, pot=True, seed=2):
         o.rotation_euler = Euler((-droop, q.normal(0, .22), 0), 'XYZ')
         g = group([o], 'br', (x, y, z), (0, 0, math.degrees(a)))
     em = pm('emit_fairy', '#ffbe6e', 1, emit=26)
-    nb = int(260 * (h / 2.5) ** 1.3)
+    nb = int(200 * (h / 2.5) ** 1.3)
     for i in range(nb):
         t = 1 - math.sqrt(1 - (i + .5) / nb * .97)
-        a = i * 2.39996 * 1.3
+        a = i * 2.39996 + 1.9
         R = (r * (1 - t) ** .92 + .03) * q.uniform(.74, 1.0) + .02
         bulb_((x + R * math.cos(a), y + R * math.sin(a), z0 + h * (.03 + .93 * t) - .02), .0105 if h > 1.5 else .008, em)
         if i % 14 == 0:
             light('point', (x + (R + .06) * math.cos(a), y + (R + .06) * math.sin(a), z0 + h * (.03 + .93 * t)), 1.7 if h > 1.5 else .8, 2200, .04)
     cols = [pal('#a5101c', True), pm('gold_leaf', '#d9a441', .2, 1), pal('#e9e2d4', True), pal('#1f4a3a', True)]
-    nb = int(74 * (h / 2.5) ** 1.2)
+    nb = int(64 * (h / 2.5) ** 1.2)
     for i in range(nb):
         t = 1 - math.sqrt(1 - (i + .5) / nb * .92)
         a = i * 2.39996 + 1
@@ -1285,6 +1295,8 @@ def assemble():
         e = link(bpy.data.objects.new(f'seat_{i + 1}', None))
         e.location = (x, y, z)
         e.rotation_euler = (0, 0, math.radians(r))
+    e = link(bpy.data.objects.new('view_window', None))      # sitting at the bar in the window, looking out to the street
+    e.location = (2.36, .86, 1.22)
     e = link(bpy.data.objects.new('counter', None))
     e.location = (1.55, 5.45, 0)
     e.rotation_euler = (0, 0, math.radians(90))

@@ -77,7 +77,9 @@ def gwin(w,h,n=3,tiers=(.52,),m='tri_portland',glass='emit_window',z=0.,dep=.42,
 def crockets(a,b,n,s,m,taper=.6):
     if lod(): return Part()
     a=np.array(a,float);b=np.array(b,float); return join([octa(s*(1-taper*(i+.5)/n),m).at(*(a+(b-a)*(i+.5)/n)) for i in range(n)])
-def finial(h,m,n=8): return lathe(np.array([(.0,-.02),(.09,0),(.05,.10),(.045,.22),(.15,.30),(.16,.36),(.05,.42),(.035,.62),(.09,.70),(.09,.76),(.025,.82),(0,1.)])*[h,h],n,m)
+def finial(h,m,n=8):
+    if lod(): return lathe([(.07*h,0),(.13*h,.33*h),(.03*h,.55*h),(0,h)],6,m)      # lathe halves the sides again
+    return lathe(np.array([(.0,-.02),(.09,0),(.05,.10),(.045,.22),(.15,.30),(.16,.36),(.05,.42),(.035,.62),(.09,.70),(.09,.76),(.025,.82),(0,1.)])*[h,h],n,m)
 def cross(h,m): o=finial(h*.62,m,6); return o+bar((0,h*.5,0),(0,h,0),h*.05,h*.05,m,ends=True)+bar((-h*.16,h*.82,0),(h*.16,h*.82,0),h*.05,h*.05,m,ends=True)
 def spire(r,h,m,n=8,crk=5,cs=.16,fin=None,fh=1.4):
     o=Bag(); p=plan(ngon(n,r)); o+=sweep([(0,0),(-(r-.05),h)],p,m,closed=True)

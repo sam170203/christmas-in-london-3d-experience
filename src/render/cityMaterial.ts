@@ -55,6 +55,7 @@ void surfaceBase(int sid, vec2 w, vec3 tint, bool tinted, float tone){
   vec3 alb=a.rgb*(tinted?tint:vec3(tone)); gNT=vec3((b.xy*2.0-1.0)*1.0,1.0); gAO=b.z; gRough=a.a; gMetal=0.0;
   if(joint>0.0) ashlar(w,sid==13?0.52:0.41,sid==13?1.25:0.93,joint,alb,gNT,gAO);
   if(ly==0||ly==3||ly==8||ly==1||ly==2){ vec4 n=texture(uNoise,w*vec2(0.021,0.013)), s=texture(uNoise,vec2(w.x*0.19,w.y*0.017)); alb*=0.80+0.42*n.r; alb*=mix(1.0,0.62,smoothstep(0.52,0.78,s.g)*0.6); }
+  if(sid==12||sid==13||sid==0) alb*=vec3(1.24,1.22,1.18);
   if(ly==7||ly==6) gRough*=0.8;
   gAlb=alb;
 }`

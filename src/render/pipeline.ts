@@ -14,7 +14,7 @@ const rt = (w: number, h: number, o: THREE.RenderTargetOptions = {}) => new THRE
 
 export class Pipeline {
   readonly grade = {
-    uExposure: { value: 1.7 }, uBloomK: { value: 0.085 }, uFade: { value: 0 }, uVignette: { value: 0.32 }, uGrain: { value: 0.022 }, uWarm: { value: 0.0 }, uDesat: { value: 0 },
+    uExposure: { value: 1.7 }, uBloomK: { value: 0.085 }, uFade: { value: 0 }, uVignette: { value: 0.32 }, uGrain: { value: 0.022 }, uWarm: { value: -0.75 }, uDesat: { value: 0 },
   }
   readonly mist = { uDensity: { value: 0.0019 }, uMistGain: { value: 1 } }
   q: RenderQuality

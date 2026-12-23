@@ -296,7 +296,7 @@ def view(glbs,shots,out,**kw):
         r=subprocess.run(['node',os.path.join(ROOT,'tools/landmarks/test/view.mjs'),out,json.dumps(c)],capture_output=True,text=True,timeout=400)
         if r.returncode==0: break
     print(r.stdout[-3000:],r.stderr[-1500:],flush=True)
-def run(name,build,shots,world=None,yaw=0.,meta=None,light=(1024,512),rays=(10,18),ground=True,occl=None,scale=None,vk=None,lods=True):
+def run(name,build,shots,world=None,yaw=0.,meta=None,light=(1024,512),rays=(10,18),ground=True,occl=None,scale=None,vk=None,lods=True,far=None,near=None):
     """python3 x.py [fast|fast1|all|0|1|cyc] ; build(model) fills it"""
     mode=os.environ.get('LM_MODE') or (sys.argv[1] if len(sys.argv)>1 else 'fast'); vk=dict(vk or {}); mk={k:vk.pop(k) for k in ('row','only','spin') if k in vk}; res=[]
     if mode in('fast','fast1','cyc'):
@@ -306,6 +306,6 @@ def run(name,build,shots,world=None,yaw=0.,meta=None,light=(1024,512),rays=(10,1
     for L in ((0,1) if mode=='all' and lods else (1,) if mode=='1' else (0,)):
         reset(); m=Model(name,L,light[L],ground); m.occl=occl; build(m); m.finalize(); m.ao()
         if m.light: m.bake(scale=scale,rays=rays)
-        m.write(); m.meta(**({**(dict(position=[round(float(x),3) for x in world],yaw=round(math.radians(yaw),5)) if world else {}),**(meta or {})})); res.append(m)
+        m.write(budget=far if L else near); m.meta(**({**(dict(position=[round(float(x),3) for x in world],yaw=round(math.radians(yaw),5)) if world else {}),**(meta or {})})); res.append(m)
         view([dict(glb=f'{OUT}/{m.fn}.glb',**mk,**(dict(light=f'{OUT}/{m.fn}.light.webp',k=m.lightScale*math.pi) if m.light else {}))],shots if L==0 else shots[:1],f'{TMP}/{m.fn}_v.png',floorY=ground if not isinstance(ground,bool) else 0,**vk)
     return res

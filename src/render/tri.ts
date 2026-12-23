@@ -9,7 +9,7 @@ export function dressModel(root: THREE.Object3D, o: { lightmap?: THREE.Texture; 
   const done = new Map<THREE.Material, THREE.Material>()
   root.traverse((n) => {
     const m = n as THREE.Mesh; if (!m.isMesh) return
-    const fix = (mt: THREE.Material) => { let d = done.get(mt); if (!d) done.set(mt, (d = dress(mt as THREE.MeshStandardMaterial, o))); return d }
+    const lit = !!m.geometry.attributes._light, fix = (mt: THREE.Material) => { let d = done.get(mt); if (!d) done.set(mt, (d = dress(mt as THREE.MeshStandardMaterial, lit ? { ...o, vertexLight: true } : o))); return d }
     m.material = Array.isArray(m.material) ? m.material.map(fix) : fix(m.material)
   })
   return root

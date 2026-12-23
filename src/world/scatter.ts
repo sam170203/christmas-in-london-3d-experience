@@ -30,7 +30,7 @@ export function planScatter(city: City, beacons: Float32Array): { items: Item[];
   const roadSeg = city.roads.filter((r) => GRAND.has(r.c))
   const onGrand = (x: number, z: number) => isGrand(x, z) || roadSeg.some((r) => { for (let i = 0; i + 3 < r.p.length; i += 2) { const ax = r.p[i]!, az = r.p[i + 1]!, ex = r.p[i + 2]! - ax, ez = r.p[i + 3]! - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); if ((ax + ex * t - x) ** 2 + (az + ez * t - z) ** 2 < 196) return true } return false })
   city.lamps.forEach(([x, z, yaw], i) => {
-    if (yaw > 8) { put('lamp_dolphin', x, z, face(x, z, true)); heads.push([x, 4.2 + P, z, 0.8]); return }
+    if (yaw > 8) { put('lamp_dolphin', x, z, face(x, z, true)); heads.push([x, 3.12 + P, z, 0.8]); return }
     const g = onGrand(x, z); put(g ? 'lamp_regent' : 'lamp_lantern', x, z, yaw); heads.push([x, (g ? 5.6 : 4.2) + P, z, g ? 1.2 : 0.8])
     const h = hash3(i, 7, 7), tx = Math.cos(yaw), tz = -Math.sin(yaw)
     if (g && h < 0.06) for (let k = 0; k < 2; k++) put(h < 0.035 ? 'phone_box' : 'phone_box_k2', x + tx * (2.6 + k * 1.15), z + tz * (2.6 + k * 1.15), yaw + Math.PI)

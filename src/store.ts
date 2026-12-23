@@ -14,7 +14,7 @@ export interface Card { id: string; title: string; body: string; image?: string 
 interface State {
   phase: Phase; progress: number; progressText: string; error: string | null
   settings: Settings; discovered: string[]; postcards: string[]; wishFound: boolean
-  view: 'third' | 'first'; place: string; prompt: Prompt | null; card: Card | null; toast: string | null; riding: 'bus' | 'cab' | 'car' | null; auto: boolean; speed: number; seated: boolean; map: boolean; panel: 'none' | 'settings' | 'about' | 'postcards'; touch: boolean
+  view: 'third' | 'first'; place: string; prompt: Prompt | null; card: Card | null; toast: string | null; riding: 'bus' | 'cab' | 'car' | null; auto: boolean; /** the camera is having a moment: hide the furniture */ moment: boolean; speed: number; seated: boolean; map: boolean; panel: 'none' | 'settings' | 'about' | 'postcards'; touch: boolean
   /** map marker chosen by the visitor */
   target: { x: number; z: number; name: string } | null
   set: (p: Partial<State>) => void; setting: <K extends keyof Settings>(k: K, v: Settings[K]) => void; discover: (id: string) => boolean
@@ -23,7 +23,7 @@ const KEY = 'christmas-in-london', SAVED = ['settings', 'discovered', 'postcards
 type Saved = Pick<State, (typeof SAVED)[number]>
 function recall(): Partial<Saved> { try { const p = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '{}') as Partial<Saved>; return { ...p, settings: { ...DEFAULTS, ...(p.settings ?? {}) } } } catch { return {} } }
 export const useStore = create<State>()((set, get) => ({
-  phase: 'loading', progress: 0, progressText: '', error: null, settings: DEFAULTS, discovered: [], postcards: [], wishFound: false, view: 'third', place: '', prompt: null, card: null, toast: null, riding: null, auto: false, speed: 0, seated: false, map: false, panel: 'none', touch: false, target: null, ...recall(),
+  phase: 'loading', progress: 0, progressText: '', error: null, settings: DEFAULTS, discovered: [], postcards: [], wishFound: false, view: 'third', place: '', prompt: null, card: null, toast: null, riding: null, auto: false, moment: false, speed: 0, seated: false, map: false, panel: 'none', touch: false, target: null, ...recall(),
   set: (p) => set(p), setting: (k, v) => set((s) => ({ settings: { ...s.settings, [k]: v } })),
   discover: (id) => { if (get().discovered.includes(id)) return false; set((s) => ({ discovered: [...s.discovered, id] })); return true },
 }))

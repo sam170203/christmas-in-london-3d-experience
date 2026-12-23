@@ -138,6 +138,7 @@ def pier():
         o+=c.at(-4.4,0,s*18.6)
     return o.part()
 def lamp():
+    if lod(): return bar((0,0,0),(0,2.8,0),.13,.13,B)+box(.34,.6,.34,'emit_lamp',0,2.8,0)+box(.40,.3,.40,B,0,3.4,0)
     o=Bag(); o+=lathe([(.17,0),(.17,.25),(.10,.40),(.075,.8),(.09,.9),(.055,1.0),(.045,2.6),(.09,2.7),(.06,2.8)],8,B); o+=lathe([(.10,2.8),(.20,3.35),(.21,3.37)],6,'emit_lamp'); o+=lathe([(.23,3.36),(.25,3.40),(.10,3.62),(.03,3.68),(.05,3.78),(0,3.9)],6,B)
     if not lod(): o+=bar((-.35,2.62,0),(.35,2.62,0),.03,.04,B,ends=True)
     return o.part()
@@ -210,7 +211,7 @@ def sidespan():
     return o.part()
 def walkways():
     """half of the two high-level footways, x 0..tower face"""
-    o=Bag(); X=XP-HX+.1; n=14 if not lod() else 4; d=X/n; yb=lambda x:31.9-1.3*max(0,(x-19.)/(X-19.))**1.5 if x>19 else 31.9; y0,y1=33.0,37.1
+    o=Bag(); X=XP-HX+.1; n=14 if not lod() else 7; d=X/n; yb=lambda x:31.9-1.3*max(0,(x-19.)/(X-19.))**1.5 if x>19 else 31.9; y0,y1=33.0,37.1
     for zc in (-6.5,6.5):
         for s in (-1,1):
             z=zc+s*1.9; q=Bag(); xs=np.linspace(0,X,n+1); q+=quad((0,y0+.3,-.10),(X,y0+.3,-.10),(X,y1-.2,-.10),(0,y1-.2,-.10),'emit_walkway')
@@ -224,6 +225,8 @@ def walkways():
                         u0=a+k*d/2; u1=u0+d/2; q+=bar((u0,y0+1.2,.03),(u1,y1-.25,.03),.08,.10,W); q+=bar((u1,y0+1.2,.01),(u0,y1-.25,.01),.08,.10,W)
                     q+=flat(quatre(.40,m_-d/4,y0+.62,3),(),B,.02); q+=flat(quatre(.40,m_+d/4,y0+.62,3),(),B,.02)
                 q+=cresting(X,.75,'metal_crest',.85).at(X/2,y1+.05,0)
+            else:
+                for p,r_ in zip(xs,xs[1:]): q+=bar((p,yb(p),.06),(p,y1,.06),.34,.16,B); q+=bar((p,y0+1.2,.03),(r_,y1-.25,.03),.24,.10,B); q+=bar((r_,y0+1.2,.01),(p,y1-.25,.01),.24,.10,B)
             o+=q.at(0,0,1.9).x(R(0 if s>0 else 180)).at(0,0,zc) if s>0 else q.at(0,0,1.9).x(S(1,1,-1)).at(0,0,zc)
             # arched bracket at the tower
             if not lod():
@@ -299,4 +302,4 @@ def meta():
     return dict(title='Tower Bridge',collision=c,viewpoints=[dict(pos=[118,-1.,92],look=[10,17,0]),dict(pos=[96,1.7,-6.6],look=[41,22,0]),dict(pos=[41,1.7,24.5],look=[0,20,6])],
         note='Road y=0 (drawn 2 cm lower so the city ground wins), clear roadway 13.4 m under the towers, 15.8 m under the gates. Pavement centre lines: |z|=5.9 through the towers, or over the piers at |z|=13 as in reality. Land ties beyond the gates end at |x|=158, |z|=9.9.')
 if __name__=='__main__':
-    run('tower_bridge',build,[((118,-1.,92),(12,17,0),62),((96,1.7,-6.6),(41,22,0),75),((62,1.7,24),(41,24,3),88),((14,1.7,3.6),(41,13,0),80),((41,1.7,48),(41,28,0),70),((-20,14,60),(20,20,0),60),((84,6,34),(100,6,9),60)],world=(2161.15,0,214.3),yaw=-113.07,light=(2048,1024),rays=(8,14),ground=-5.0,meta=meta())
+    run('tower_bridge',build,[((118,-1.,92),(12,17,0),62),((96,1.7,-6.6),(41,22,0),75),((62,1.7,24),(41,24,3),88),((14,1.7,3.6),(41,13,0),80),((41,1.7,48),(41,28,0),70),((-20,14,60),(20,20,0),60),((84,6,34),(100,6,9),60)],world=(2161.15,0,214.3),yaw=-113.07,light=(2048,1024),rays=(8,14),far={'*':.36,'err':.3},ground=-5.0,meta=meta())

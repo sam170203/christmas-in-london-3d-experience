@@ -1,5 +1,7 @@
-"""Grade the finished renders and write public/textures/windows/.   python3 pack.py [ids...]   (no ids: everything rendered)
-Re-reads the linear .npy files, so exposure, glow and saturation in the sets can be changed without rendering again."""
+"""Grade the finished renders and write the layer strips the game loads.   python3 pack.py
+   public/textures/windows/  windows.<n>.webp  windows.<n>.d.webp  windows.<n>.b.webp  windows.json
+   public/textures/rooms/    rooms.0.webp      rooms.0.d.webp      rooms.0.b.webp      rooms.json
+Works from the linear .npy files, so exposure, glow and saturation in the sets can be changed without rendering again."""
 import json, os, sys
 import numpy as np
 from PIL import Image
@@ -7,50 +9,58 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import core, post
 from sets import registry
 
-S, OUT = f'{core.SCRATCH}/final', f'{core.REPO}/public/textures/windows'
-os.makedirs(OUT, exist_ok=True)
-BOX = dict(window=dict(size=[3.2, 2.6], box=[2.4, 2.36, .16, .28], drop=.10, px=[1024, 832]),
-           room=dict(size=[1.2, 2.0], box=[3.0, 2.95, .14, .06], drop=.30, px=[384, 640]))
-Q = dict(window=(80, 74, 76, 70), room=(78, 72, 74, 68))
+S = f'{core.SCRATCH}/final'
+KIND = dict(window=dict(name='windows', size=[3.2, 2.6], depth=2.4, box=[2.4, 2.36, .16, .28], drop=.10, layer=[768, 624], per=13, q=84),
+            room=dict(name='rooms', size=[1.2, 2.0], depth=3.0, box=[3.0, 2.95, .14, .06], drop=.30, layer=[384, 640], per=12, q=82))
 
 
-def webp(im, name, q=None):
-    p = f'{OUT}/{name}.webp'
-    im.save(p, method=6, **(dict(quality=q) if q else dict(lossless=True, quality=100, exact=True)))
-    return os.path.getsize(p)
+def strip(ims):
+    w, h = ims[0].size
+    o = Image.new('RGB', (w, h * len(ims)))
+    for i, m in enumerate(ims):
+        o.paste(m, (0, i * h))
+    return o
 
 
-ids = sys.argv[1:] or [i for i in registry.SETS if os.path.exists(f'{S}/{i}.d.png')]
-for i in ids:
-    w = registry.SETS[i]
-    a = [np.load(f'{S}/{i}{x}.npy').astype(np.float32) for x in ('', '.b')]
-    k = dict(exposure=w.get('exposure', 1.0), glow_amt=w.get('glow', .10), sat=w.get('sat', 1.0))
-    sc = a[0].shape[1] / w['spec']['rx']
-    img, white, avg = post.finish(a[0], scale=sc, white=w.get('white'), **k)
-    bk, _, _ = post.finish(a[1], scale=sc * .5, white=white, **k)
-    im, bk, d = Image.fromarray(img), Image.fromarray(bk), Image.open(f'{S}/{i}.d.png')
-    q = Q[w['kind']]
-    n = webp(im, i, q[0]) + webp(bk, i + '.b', q[1]) + webp(d, i + '.d')
-    hs = (im.width // 2, im.height // 2)
-    n2 = webp(im.resize(hs, Image.LANCZOS), i + '.half', q[2]) + webp(bk.resize((hs[0] // 2, hs[1] // 2), Image.LANCZOS), i + '.half.b', q[3]) + webp(d.resize(hs, Image.NEAREST), i + '.half.d')
-    json.dump(dict(id=i, white=white, avg=[float(x) for x in avg]), open(f'{S}/{i}.json', 'w'))
-    print(i, f'{n // 1024}+{n2 // 1024} KB  white {white:.2f}')
+def done(i):
+    return all(os.path.exists(f'{S}/{i}{x}') for x in ('.d.png', '.npy', '.b.npy', '.json'))
 
-out = dict(version=1, encoding='colour sRGB; depth linear', kinds=BOX, windows=[], rooms=[])
-for i, w in registry.SETS.items():
-    if not os.path.exists(f'{OUT}/{i}.webp'):
+
+for kind, K in KIND.items():
+    OUT = f"{core.REPO}/public/textures/{K['name']}"
+    ids = [i for i in sorted(registry.SETS) if registry.SETS[i]['kind'] == kind and done(i)]
+    if not ids:
         continue
-    j = json.load(open(f'{S}/{i}.json'))
-    avg = np.array(j['avg'])
-    lum = float(avg @ [.2126, .7152, .0722])
-    rel = avg / j['white']                       # mean of the texture in linear light, before `intensity`
-    # even out the sets: mean luminance 0.16 +- a little, never more than x3 the texture
-    inten = float(np.clip(.16 / (lum / j['white']) ** .75 / .16 ** .25, .8, 3.0)) * (1 if w['kind'] == 'window' else .6)
-    e = dict(id=i, theme=w['theme'], tags=w['tags'], intensity=round(inten, 3), avg=[round(float(x), 4) for x in rel])
-    if w['kind'] == 'window':
-        e.update(names=w['names'], fascia=w['fascia'])
-    out['windows' if w['kind'] == 'window' else 'rooms'].append(e)
-for k in ('windows', 'rooms'):
-    out[k].sort(key=lambda e: e['id'])
-json.dump(out, open(f'{OUT}/windows.json', 'w'), indent=1)
-print(len(out['windows']), 'windows', len(out['rooms']), 'rooms', sum(os.path.getsize(f'{OUT}/{f}') for f in os.listdir(OUT)) // 1024, 'KB in all')
+    os.makedirs(OUT, exist_ok=True)
+    W, H = K['layer']
+    C, D, B, L = [], [], [], []
+    for n, i in enumerate(ids):
+        w = registry.SETS[i]
+        a = [np.load(f'{S}/{i}{x}.npy').astype(np.float32) for x in ('', '.b')]
+        k = dict(exposure=w.get('exposure', 1.0), glow_amt=w.get('glow', .10), sat=w.get('sat', 1.0))
+        sc = a[0].shape[1] / w['spec']['rx']
+        img, white, avg = post.finish(a[0], scale=sc, white=w.get('white'), **k)
+        bk, _, _ = post.finish(a[1], scale=sc * .5, white=white, **k)
+        C.append(Image.fromarray(img).resize((W, H), Image.LANCZOS))
+        B.append(Image.fromarray(bk).resize((W // 2, H // 2), Image.LANCZOS))
+        D.append(Image.open(f'{S}/{i}.d.png').convert('RGB').resize((W, H), Image.NEAREST))
+        px = np.asarray(C[-1], np.float32) / 255
+        lin = np.where(px <= .04045, px / 12.92, ((px + .055) / 1.055) ** 2.4).mean((0, 1))
+        lum = float(lin @ [.2126, .7152, .0722])
+        # even the sets out towards a mean luminance of 0.16, without flattening their differences
+        gain = float(np.clip((.16 / lum) ** .75, .8, 3.0)) * (1 if kind == 'window' else .7)
+        e = dict(id=i, layer=n, theme=w['theme'], tags=w['tags'], gain=round(gain, 3), avg=[round(float(x), 4) for x in lin])
+        if kind == 'window':
+            e.update(names=w['names'], fascia=w['fascia'])
+        L.append(e)
+    for f in os.listdir(OUT):
+        os.remove(f'{OUT}/{f}')
+    files, p = [], K['per']
+    for c in range(0, len(ids), p):
+        f = f"{K['name']}.{c // p}"
+        strip(C[c:c + p]).save(f'{OUT}/{f}.webp', quality=K['q'], method=6)
+        strip(B[c:c + p]).save(f'{OUT}/{f}.b.webp', quality=76, method=6)
+        strip(D[c:c + p]).save(f'{OUT}/{f}.d.webp', lossless=True, quality=100, method=6, exact=True)
+        files.append(dict(first=c, count=len(C[c:c + p]), colour=f + '.webp', depth=f + '.d.webp', backdrop=f + '.b.webp'))
+    json.dump(dict(size=K['size'], depth=K['depth'], box=K['box'], drop=K['drop'], layer=[W, H], backdropLayer=[W // 2, H // 2], layers=len(ids), files=files, items=L), open(f"{OUT}/{K['name']}.json", 'w'), indent=1)
+    print(K['name'], len(ids), sum(os.path.getsize(f'{OUT}/{f}') for f in os.listdir(OUT)) // 1024, 'KB')

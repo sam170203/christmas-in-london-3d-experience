@@ -265,8 +265,8 @@ def high_a():
     wall = M.plaster('#a8a6a4', .9, .25)
     st = B.Stage(M.plaster('#6e6c6a', .45, .2), wall, ceil=M.plain('#1a1a1c', .9))
     # nested LED frames marching to the back
-    led = M.emit('#fff0dc', 9)
-    pk = M.emit('#ff5a78', 7)
+    led = M.emit('#fff0dc', 3.2)
+    pk = M.emit('#ff5a78', 3.2)
     for i, y in enumerate((2.30, 1.70, 1.10)):
         w, h = 2.62 - .0 * i, 2.18 - .02 * i
         z0 = st.fz(y) + .02
@@ -296,7 +296,7 @@ def high_a():
         r = float(rs.choice([.03, .045, .07]))
         y = rs.uniform(.12, .9)
         ball(r, [M.metal('silver', .05), M.lacquer('#c9354a', .05), M.lacquer('#e0632c', .05), M.lacquer('#e7a7b4', .05)][i % 4], (rs.uniform(-1.42, 1.42), y, st.fz(y) + r), 32)
-    for x, p in ((-.92, 130), (-.10, 110), (.82, 130)):
+    for x, p in ((-.92, 210), (-.10, 190), (.82, 210)):
         key(x, 1.25, 1.1, p, x + .4, .15, a=42, k=3900)
         key(x, 1.25, 1.1, p * .4, x - .6, .15, a=42, k=5200)
     for x in (-1, 0, 1):

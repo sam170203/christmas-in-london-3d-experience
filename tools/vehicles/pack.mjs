@@ -66,6 +66,15 @@ for (const n of order) {
   console.log(n, v.triangles, v.bytes)
 }
 J.vehicles = Object.fromEntries(order.filter((n) => J.vehicles[n]).map((n) => [n, J.vehicles[n]]))
+// street props that are not vehicles live under `props`
+for (const n of ['carousel']) {
+  const part = path.join(raw, n + '.prop.json')
+  if ((only.length && !only.includes(n)) || !fs.existsSync(part)) continue
+  const v = { ...JSON.parse(fs.readFileSync(part, 'utf8')), files: { lod0: n + '.glb', lod1: n + '.lod1.glb' }, bytes: {} }
+  for (const k of ['lod0', 'lod1']) v.bytes[k] = await pack(path.join(raw, v.files[k].replace('.glb', '_raw.glb')), path.join(out, v.files[k]))
+  ;(J.props ??= {})[n] = v
+  console.log(n, v.triangles, v.bytes)
+}
 const blinds = path.join(raw, 'blinds')
 if (fs.existsSync(blinds)) {
   fs.mkdirSync(path.join(out, 'blinds'), { recursive: true })

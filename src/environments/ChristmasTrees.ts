@@ -19,14 +19,21 @@ function bough(seed: number, twigs: number, needles: number, wide: number): THRE
   for (let i = 0; i < twigs; i++) { const t = 0.12 + (0.82 * i) / twigs, s = i % 2 ? 1 : -1, L = 0.52 * (1 - t * 0.72); twig(new THREE.Vector3(0, -0.12 * t * t, t), new THREE.Vector3(s * 0.8, (r() - 0.55) * 0.25, 0.62).normalize(), L, Math.round(needles * (0.4 + L))) }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g
 }
+/** the shaded inside of the tree: ragged, nearly black, so nothing shows through */
+function core(h: number, y0: number, prof: (f: number) => number, r: () => number): THREE.BufferGeometry {
+  const p: number[] = [], ix: number[] = [], rows = 34, cols = 26; for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) { const f = j / rows, a = (i / cols) * Math.PI * 2, k = (j % 2 ? 0.80 : 0.66) * (i === cols ? 0 : 1) * (0.9 + 0.2 * r()), R = i === cols ? 0 : prof(Math.min(0.995, f)) * k; p.push(Math.sin(a) * R, y0 + f * (h - y0 - 0.7) - R * (0.24 + (j % 2 ? 0.1 : 0)), Math.cos(a) * R) }
+  for (let j = 0; j <= rows; j++) for (let k = 0; k < 3; k++) p[(j * (cols + 1) + cols) * 3 + k] = p[j * (cols + 1) * 3 + k]!
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const a = j * (cols + 1) + i, b = a + cols + 1; ix.push(a, a + 1, b, b, a + 1, b + 1) } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g
+}
 interface T { near: THREE.Object3D; far: THREE.Object3D; x: number; z: number }
 /** The great trees: spruce boughs, ornaments and a few thousand lights each. */
 export class ChristmasTrees {
   readonly root = new THREE.Group(); private ts: T[] = []; private bulbs = makeBulbMaterial()
   constructor(trees: BigTree[], world: CollisionWorld) {
     this.root.name = 'christmas trees'
-    const needle = patchMaterial(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.6 }), { key: 'needle', surface: 'diffuseColor.rgb*=vec3(0.052,0.105,0.045);' })
+    const needle = patchMaterial(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.6 }), { key: 'needle', surface: 'diffuseColor.rgb*=vec3(0.030,0.062,0.030);' })
     const bark = patchMaterial(new THREE.MeshStandardMaterial({ color: 0x2a1d14, roughness: 0.95 }), { key: 'model' }), planter = patchMaterial(new THREE.MeshStandardMaterial({ color: 0x16211b, roughness: 0.4 }), { key: 'model' })
+    const dark = patchMaterial(new THREE.MeshStandardMaterial({ color: 0x0b140b, roughness: 1, side: THREE.DoubleSide }), { key: 'model' })
     const g0 = bough(1, 15, 26, 1), g1 = bough(2, 8, 9, 1.75), ball = new THREE.SphereGeometry(1, 14, 10)
     const glass = (color: number, rough = 0.12) => patchMaterial(new THREE.MeshStandardMaterial({ color, metalness: 0.95, roughness: rough, envMapIntensity: 2.2 }), { key: 'model' })
     for (const t of trees) {
@@ -38,7 +45,7 @@ export class ChristmasTrees {
         e.set(droop, a, (r() - 0.5) * 0.5); M.compose(new THREE.Vector3(Math.sin(a) * start, y - start * 0.22, Math.cos(a) * start), q.setFromEuler(e), new THREE.Vector3(len * (0.9 + 0.3 * r()), len, len)); near.setMatrixAt(i, M); far.setMatrixAt(i, M)
       }
       near.computeBoundingSphere(); far.computeBoundingSphere()
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, t.h * 0.014 + 0.08, t.h - 0.6, 10), bark); trunk.position.y = t.h / 2; const pot = new THREE.Mesh(new THREE.CylinderGeometry(t.r * 0.42, t.r * 0.46, y0 * 0.62, 28), planter); pot.position.y = y0 * 0.31; g.add(trunk, pot, near, far)
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, t.h * 0.014 + 0.08, t.h - 0.6, 10), bark); trunk.position.y = t.h / 2; const pot = new THREE.Mesh(new THREE.CylinderGeometry(t.r * 0.42, t.r * 0.46, y0 * 0.62, 28), planter); pot.position.y = y0 * 0.31; const heart = new THREE.Mesh(core(t.h, y0, prof, r), dark); g.add(trunk, pot, near, far, heart)
       const P: number[] = [], C: number[] = [], A: number[] = [], dot = (x: number, y: number, z: number, c: number[], k: number, s: number, tw: number) => { P.push(t.x + x, y + 0.12, t.z + z); C.push(c[0]! * k, c[1]! * k, c[2]! * k); A.push(s, r(), tw) }
       const W = [1, 0.74, 0.42], N = [1, 0.92, 0.8]
       if (t.style === 'trafalgar') { const lines = 26; for (let i = 0; i < lines; i++) { const a = (i / lines) * 6.283; for (let y = y0 * 0.9; y < t.h - 0.6; y += 0.34) { const f = (y - y0) / (t.h - y0), R = prof(Math.max(0, f)) + 0.1; dot(Math.sin(a) * R, y, Math.cos(a) * R, N, 17, 0.042, 0.12) } } }

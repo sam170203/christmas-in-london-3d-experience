@@ -9,8 +9,8 @@ const city = parseCity(JSON.parse(readFileSync('public/data/city.json', 'utf8'))
 /** x,y,z, r,g,b (already times intensity) */
 const L: number[] = []
 const add = (x: number, y: number, z: number, i: number, c: readonly [number, number, number]) => L.push(x, y, z, c[0] * i, c[1] * i, c[2] * i)
-const LAMP = [1, 0.73, 0.42] as const
-for (const [x, z, yaw] of city.lamps) yaw > 8 ? add(x, 4.4, z, 9, [1, 0.8, 0.55]) : add(x + Math.sin(yaw) * 0.9, 5.4, z + Math.cos(yaw) * 0.9, 15, LAMP)
+const LAMP = [1, 0.77, 0.48] as const, FLOOD = [1, 0.82, 0.58] as const, GRAND = new Set(['regent', 'dept', 'portland'])
+for (const [x, z, yaw] of city.lamps) yaw > 8 ? add(x, 3.5, z, 9, [1, 0.8, 0.55]) : add(x + Math.sin(yaw) * 0.9, 5.4, z + Math.cos(yaw) * 0.9, 15, LAMP)
 let shops = 0
 for (const b of city.buildings) {
   const plan = planBuilding(b, city.streets)
@@ -19,6 +19,8 @@ for (const b of city.buildings) {
     add(p.x + nx * 0.7, 1.9, p.z + nz * 0.7, 2.1 * r.bw * s.intensity * 0.55, s.glow); shops++
     if (k === Math.floor((s.n - 1) / 2)) add(p.x + nx * 0.6, plan.ground * 0.85, p.z + nz * 0.6, 1.4, [1, 0.78, 0.5])
   }
+  // grand stone fronts are washed with light from the ledge above the shops
+  if (GRAND.has(b.style)) for (const r of plan.runs) if (r.type === FRONT && r.bays) for (let k = 0; k < r.bays; k++) { const p = runPoint(r, (k + 0.5) * r.bw); add(p.x - p.tz * 1.25, plan.ground + 1.0, p.z + p.tx * 1.25, 3.1, FLOOD); if (plan.nf > 3 && k % 2 === 0) add(p.x - p.tz * 1.2, plan.ground + plan.fh * (plan.nf - 1) + 0.4, p.z + p.tx * 1.2, 2.2, FLOOD) }
   plan.runs.forEach((r, ri) => { if (r.type === PARTY || !r.bays) return; for (let f = 1; f <= plan.nf; f++) { let e = 0; for (let k = 0; k < r.bays; k++) e += windowLit(b, ri, k, f, plan.litFrac); if (e > 0.3) { const p = runPoint(r, r.L / 2); add(p.x - p.tz * 0.9, plan.ground + (f - 0.5) * plan.fh, p.z + p.tx * 0.9, 0.42 * e * (r.type === FRONT ? 1 : 0.7), [1, 0.68, 0.38]) } } })
 }
 const decor = planDecor(city), dl = decorLights(decor)

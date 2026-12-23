@@ -1,5 +1,7 @@
 /** Performers and their audiences, stallholders and customers, and the places where one simply stops to look. */
 import { VIEWPOINTS } from '@/config/viewpoints'
+import { WISH_VIEW } from '@/config/views'
+import { WISH } from '@/config/wish'
 import { useStore } from '@/store'
 import { TREES } from '@/world/decor'
 import { hash3 } from '@/world/random'
@@ -36,5 +38,7 @@ export function bringToLife(e: Engine, crowd: Crowd | null) {
   }
   for (const v of VIEWPOINTS) e.spots.add({ id: 'view_' + v.id, x: v.x, z: v.z, r: v.r ?? 2.4, text: v.text, use: () => { if (v.kind === 'photo') { const q = e.walls.resolve(v.x, v.z, 0.34); portrait(e, q.x, q.z, v.view) } else play(e, v) } })
   for (const it of e.items) if (it.kind.startsWith('phone_box')) { const fx = Math.sin(it.yaw), fz = Math.cos(it.yaw), x = it.x + fx * 1.0 + fz * 0.35, z = it.z + fz * 1.0 - fx * 0.35; if (!free(x, z)) continue; e.spots.add({ id: `phone${it.x | 0}_${it.z | 0}`, x, z, r: 1.5, text: 'Take a photo by the phone box', use: () => portrait(e, x, z, [it.x - fx * 2.2, 2.2, it.z - fz * 2.2], 3.1, 'wave') }) }
+  // someone waits by the river, looking at the bridge; in the wish, you stand beside them
+  if (crowd && WISH.companion) sc.push({ x: WISH_VIEW.companion[0], z: WISH_VIEW.companion[1], h: (WISH_VIEW.yaw + 14) * 0.0174533, act: 'idle', who: crowd.who(WISH.companion) })
   crowd?.scenes(sc); return sc.length
 }

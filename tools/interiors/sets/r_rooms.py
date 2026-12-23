@@ -2,6 +2,7 @@
 from .common import *
 from .common import _spot
 from .registry import room
+from lib import core
 
 
 def st_(floor, wall, ceil='#8a8378', **k):
@@ -16,7 +17,7 @@ def cornice(st, mat, z=None):
 
 def curtains(mat, y=.09, w=.30, h=1.98, tie=.62, n=6, z=0):
     for s in (-1, 1):
-        d = B.drape(w, h, mat, n, .045, 3 + s, gather=tie, side=s) if tie else B.drape(w, h, mat, n, .045, 3 + s)
+        d = B.drape(w, h, mat, n, .045, 3 + s, gather=(.85, tie), side=s) if tie else B.drape(w, h, mat, n, .045, 3 + s)
         d.location = (s * (.60 - w / 2 + .01), y, z)
 
 
@@ -208,7 +209,7 @@ def r8():
     st = st_(M.parquet('dark', 1), M.paint('#5a6468', .7, 0), '#4a5054')
     wh = M.paint('#d9d2c2', .5, .1)
     y = 2.94
-    box(.44, .012, 1.30, M.emit('#ffc98a', 1.5), 0, loc=(.22, y, .06))
+    box(.44, .012, 1.30, M.emit('#ffc98a', .5), 0, loc=(.22, y, .06))
     f = B.frame(.54, 1.40, wh, scale=1.4)
     f.location = (.22, y - .005, .74)
     dr = [box(.40, .035, 1.28, wh, .004, loc=(.20, 0, 0))]

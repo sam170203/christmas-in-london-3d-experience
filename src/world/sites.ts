@@ -72,10 +72,13 @@ export function screenPath(city: City): number[] {
   return bl > 60 ? cut(best, 13, 66) : best
 }
 const AMBER: [number, number, number] = [1, 0.68, 0.36], BLUE: [number, number, number] = [0.72, 0.82, 1]
+/** the carousel in Leicester Square */
+export const CAROUSEL = { x: 290.5, z: -21.5, r: 4.3 }
 export function siteLights(city: City): DecorLight[] {
   const p = planSites(city), out: DecorLight[] = []
   for (const s of p.stalls) { const c = s.kind === 'cart_chestnut', f = c ? 0.5 : 1.25; out.push({ x: s.x + Math.sin(s.yaw) * f, y: c ? 1.1 : 2.1, z: s.z + Math.cos(s.yaw) * f, i: c ? 6 : 13, c: AMBER }) }
   for (const [ax, y, az, bx, , bz] of p.festoons) out.push({ x: (ax + bx) / 2, y: y - 0.3, z: (az + bz) / 2, i: 5, c: AMBER })
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; out.push({ x: CAROUSEL.x + Math.sin(a) * 2.3, y: 3.3, z: CAROUSEL.z + Math.cos(a) * 2.3, i: 11, c: AMBER }, { x: CAROUSEL.x + Math.sin(a) * 5.2, y: 3.2, z: CAROUSEL.z + Math.cos(a) * 5.2, i: 7, c: AMBER }) }
   const s = p.screen; let L = 0; for (let i = 2; i < s.length; i += 2) L += Math.hypot(s[i]! - s[i - 2]!, s[i + 1]! - s[i - 1]!)
   let at = 0; for (let i = 2; i < s.length; i += 2) { const ax = s[i - 2]!, az = s[i - 1]!, ex = s[i]! - ax, ez = s[i + 1]! - az, l = Math.hypot(ex, ez), m = Math.max(1, Math.round(l / 5)); for (let k = 0; k < m; k++) { const t = (k + 0.5) / m; for (const y of [9, 16]) out.push({ x: ax + ex * t - (ez / l) * 2.2, y, z: az + ez * t + (ex / l) * 2.2, i: (150 * l) / m / Math.max(L, 1) * 3, c: (Math.floor((at + l * t) / 9) & 1) ? BLUE : [1, 0.86, 0.8] }) } at += l }
   return out

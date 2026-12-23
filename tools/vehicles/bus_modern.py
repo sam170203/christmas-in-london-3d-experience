@@ -260,7 +260,7 @@ def cabin(M):
     slab_(-1.20, 1.20, -4.90, 5.10, F2, "#3a3634")
     # linings: ceilings and side walls as simple warm surfaces just inside the shell
     cuts = [pside(w, .8, -1) for w in (OFFS, CAB)] + [pside(w, .8, 1) for w in (NEAR, NEAR2, DOOR1, DOOR2)] + [pfront(WS, lambda P: P[:, 1] < -4.7), pfront(UF, lambda P: P[:, 1] < -4.4), pfront(RW, lambda P: P[:, 1] > 4.6)]
-    g = inner_skin(B, .05, cuts, .40, h=.08, tol=.012)
+    g = inner_skin(B, .05, cuts, .40, h=.045, tol=.005)
     g.C = np.where((g.V[:, 2] > 3.70)[:, None], lin("#e6dcc6"), np.where((g.V[:, 2] > F2 - .3)[:, None], lin("#cfc3aa"), lin("#b9ab92")))
     M.add(g, "trim", I)
     M.add(quad((0, .1, F2 - .06), (1, 0, 0), (0, -1, 0), 2.3, 9.7, (0, 0, 1, 1)), "trim", I, "#e6dcc6")
@@ -269,6 +269,19 @@ def cabin(M):
             for x in (-.42, .42):
                 M.add(rbox(.075, 1.05, .022, .004, at=(x, y, z)), "emit_interior", I)
                 M.lights.append(((x, y, z - .05), 1.5))
+    # upper floor carried forward to the curved front, corner posts, and a rail under the front window
+    x = np.linspace(-1.10, 1.10, 13)
+    P = B.front(x, np.full(13, F2))
+    q = np.r_[np.c_[x, P[:, 1] + .045], [[1.10, -4.5], [-1.10, -4.5]]]
+    M.add(extrude(q, .04, at=(0, 0, F2 - .044)), "trim", I, "#3a3634")
+    for sg in (1, -1):
+        for x0, z0, z1 in ((1.09, 2.88, 3.86), (1.115, .95, 2.36)):
+            z = np.linspace(z0, z1, 6)
+            Q = B.front(np.full(6, sg * x0), z)
+            M.add(tube(Q - B.normal(Q) * .062, .052, 8), "trim_gloss", I, "#17181a")
+    x = np.linspace(-.98, .98, 9)
+    Q = B.front(x, np.full(9, 3.06))
+    M.add(tube(Q - B.normal(Q) * .14, .017, 6), "trim_gloss", I, "#d8a81c")
     def pair(x, y, z, face=1, c="#7c1420"):
         w = .86
         g = [rbox(w, .43, .12, .03, at=(0, 0, .42)), rbox(w, .09, .62, .03).rot("x", -9).move(0, .25, .78), rbox(w - .1, .10, .36, .01, at=(0, .10, .19))]

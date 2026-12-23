@@ -237,7 +237,7 @@ def make(M, tx, labels, level, shell_target, part_min, part_tol, wheels, win=Non
                 emit(out, q, ("trim", None), win, H)
                 continue
             r = reduce(q, min(part_cap, len(q.F)), part_tol, part_tol * 1.01) if len(q.F) < 40 else _shrink(q, part_tol)
-            if not len(r.F):
+            if not len(r.F) or area(r) > 1.35 * area(q):        # a thin ring that collapsed across its own opening
                 continue
             if m == "paint_body":
                 emit(out, r, ("paint_body", None), win, H)
@@ -275,6 +275,11 @@ def billboard(q):
     P = [(-1, -1), (1, -1), (1, 1), (-1, 1)] if not rd else [(np.cos(t) * 1.04, np.sin(t) * 1.04) for t in np.radians(np.arange(6) * 60)]
     V = [c + side * a * x + up * b * y + n * h * .8 for x, y in P]
     return Geo(V, [(0, i, i + 1) for i in range(1, len(P) - 1)], [n] * len(P))
+
+
+def area(g):
+    a, b, c = (g.V[g.F[:, i]] for i in range(3))
+    return np.linalg.norm(np.cross(b - a, c - a), axis=1).sum() / 2
 
 
 def _shrink(q, tol):

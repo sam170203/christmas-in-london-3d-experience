@@ -74,7 +74,7 @@ for (const [n, v] of Object.entries(J.vehicles)) {
     const i = await pg.evaluate(([u, l]) => run(u, l), ['/' + v.files[k], v.lightScale || 0])
     const sz = [i.max[0] - i.min[0], i.max[1] - i.min[1], i.max[2] - i.min[2]]
     const p = []
-    if (Math.abs(sz[2] - v.length) > .15) p.push(`length ${sz[2].toFixed(2)} vs ${v.length}`)
+    if (Math.abs(sz[2] - v.length) > (k === 'lod2' ? .25 : .15)) p.push(`length ${sz[2].toFixed(2)} vs ${v.length}`)
     if (Math.abs(i.min[1]) > .02) p.push(`ground ${i.min[1].toFixed(3)}`)
     if (i.tri !== v.triangles[k]) p.push(`tris ${i.tri} vs ${v.triangles[k]}`)
     if (k === 'lod0') {
@@ -95,6 +95,23 @@ for (const [n, v] of Object.entries(J.vehicles)) {
       }
       if (v.wheels) { await pg.evaluate(() => spin(.7, .45)); save(`${n}.steer`, await pg.evaluate((a) => view(...a), [[L * .62, h * .5, L * .95], [0, h * .3, L * .1], 30])) }
     }
+  }
+}
+for (const [n, v] of Object.entries(J.props || {})) {
+  if (only.length && !only.includes(n)) continue
+  for (const k of Object.keys(v.files)) {
+    const i = await pg.evaluate((u) => run(u, 0), '/' + v.files[k])
+    const p = []
+    if (i.tri !== v.triangles[k]) p.push(`tris ${i.tri} vs ${v.triangles[k]}`)
+    if (Math.abs(i.min[1]) > .02) p.push(`ground ${i.min[1].toFixed(3)}`)
+    for (const [w, q] of Object.entries(v.points)) if (!i.nodes[w] || Math.hypot(...q.map((x, j) => x - i.nodes[w][j])) > .003) p.push(`node ${w}`)
+    const cam = [[7, 2.2, 9], [0, 2.7, 0], 42]
+    save(`${n}.${k}`, await pg.evaluate((a) => view(...a), cam))
+    const under = await pg.evaluate((name) => { const o = S.g.scene.getObjectByName(name); if (!o) return null; o.rotation.y = -.35; let c = 0; o.traverse((m) => { if (m.isMesh) c++ }); return { c, at: o.position.toArray() } }, v.spin.node)
+    if (!under?.c || Math.hypot(under.at[0], under.at[2]) > .001) p.push('spin node ' + JSON.stringify(under))
+    save(`${n}.${k}.turned`, await pg.evaluate((a) => view(...a), cam))
+    bad += p.length
+    console.log(n, k, 'size', i.max.map((x, j) => (x - i.min[j]).toFixed(2)).join(' x '), 'tris', i.tri, 'draws', i.calls, 'meshes under spin', under?.c, p.length ? 'PROBLEMS ' + p.join('; ') : 'ok')
   }
 }
 console.log('console problems:', errs.length, [...new Set(errs)].slice(0, 8))

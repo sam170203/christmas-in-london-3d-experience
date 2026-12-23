@@ -36,18 +36,18 @@ function CardView() {
 }
 const icon = 'plate grid size-11 place-items-center transition-[filter] hover:brightness-125'
 function Hud() {
-  const { prompt, toast, riding, auto, speed, touch, settings, seated } = useStore(), [hint, setHint] = useState(true), set = useStore((s) => s.set), setting = useStore((s) => s.setting)
-  useEffect(() => { setHint(true); const t = setTimeout(() => setHint(false), riding ? 12000 : 15000); return () => clearTimeout(t) }, [riding, auto])
+  const { prompt, toast, riding, auto, speed, touch, settings, seated, moment } = useStore(), [hint, setHint] = useState(true), set = useStore((s) => s.set), setting = useStore((s) => s.setting)
+  useEffect(() => { setHint(true); const t = setTimeout(() => setHint(false), riding ? 12000 : 15000); return () => clearTimeout(t) }, [riding, auto, seated])
   const hints: [string, string][] = riding ? auto ? [['Mouse', 'Look around'], ['C', 'Seat'], ['W', 'Drive yourself'], ['E', 'Get out']] : [['W A S D', 'Drive'], ['Space', 'Handbrake'], ['C', 'Seat'], ['R', 'Be driven'], ['E', 'Get out']] : seated ? [['Mouse', 'Look around'], ['W', 'Walk on']] : [['W A S D', 'Walk'], ['Shift', 'Run'], ['C', 'View'], ['M', 'Map'], ['P', 'Photograph']]
   return <div className="pointer-events-none absolute inset-0 z-10 p-4 sm:p-7">
-    <div className="flex items-start justify-between"><Plate /><div className="pointer-events-auto flex gap-2.5">
+    <div className={`flex items-start justify-between transition-opacity duration-700 ${moment ? 'opacity-0' : ''}`}><Plate /><div className="pointer-events-auto flex gap-2.5">
       <button aria-label={settings.muted ? 'Turn sound on' : 'Mute sound'} aria-pressed={settings.muted} className={icon} onClick={() => setting('muted', !settings.muted)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />{settings.muted ? <path d="m16 9.5 5 5m0-5-5 5" /> : <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11" />}</svg></button>
       <button aria-label="Pause" className={icon} onClick={() => actions.pause()}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 7.5h14M5 12h14M5 16.5h14" /></svg></button></div></div>
     <div className={`absolute left-4 max-w-[calc(100%-2rem)] sm:left-7 ${touch ? 'top-24' : 'bottom-16 sm:bottom-20'}`}><CardView /></div>
     {settings.hints && !touch && <ul className={`soft-text absolute bottom-5 left-4 flex gap-5 text-[14px] transition-opacity duration-1000 sm:bottom-7 sm:left-7 ${hint ? 'opacity-95' : 'opacity-0'}`}>{hints.map(([k, t]) => <li key={k} className="flex items-center gap-2"><Key>{k}</Key>{t}</li>)}</ul>}
     {prompt && <button key={prompt.id} onClick={() => actions.press('KeyE')} className="arrive soft-text pointer-events-auto absolute bottom-[23%] left-1/2 flex -translate-x-1/2 items-center gap-3 text-[18px]" style={{ animationName: 'appear', animationDuration: '.3s' }}><Key>{prompt.key}</Key>{prompt.text}</button>}
     {toast && <p className="appear soft-text absolute top-24 left-1/2 -translate-x-1/2 text-center text-[17px]" style={{ animationDuration: '.4s' }} role="status">{toast}</p>}
-    <div className="absolute right-4 bottom-4 flex flex-col items-end gap-3 sm:right-7 sm:bottom-7">{riding && <p className="soft-text text-[17px] tabular-nums">{Math.round(Math.abs(speed) * 2.237)} mph</p>}<div className="pointer-events-auto"><PocketMap /></div></div>
+    <div className={`absolute right-4 bottom-4 flex flex-col items-end gap-3 transition-opacity duration-700 sm:right-7 sm:bottom-7 ${moment ? 'opacity-0' : ''}`}>{riding && <p className="soft-text text-[17px] tabular-nums">{Math.round(Math.abs(speed) * 2.237)} mph</p>}<div className="pointer-events-auto"><PocketMap /></div></div>
     {touch && <TouchPad />}<button className="sr-only" onClick={() => set({ map: true })}>Map</button>
   </div>
 }
@@ -73,7 +73,7 @@ function Wish() {
   useEffect(() => { const t = setTimeout(() => setN((k) => Math.min(shown + 1, k + 1)), n === 0 ? 6500 : WISH.pace * 1000); return () => clearTimeout(t) }, [n, shown])
   useEffect(() => { const t = setTimeout(() => setSkip(true), 4000), h = (e: KeyboardEvent) => { if (e.code === 'Escape') actions.endWish() }; window.addEventListener('keydown', h); return () => { clearTimeout(t); window.removeEventListener('keydown', h) } }, [])
   let k = 0
-  return <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-8" style={{ background: 'radial-gradient(ellipse 75% 62% at 50% 46%, rgb(6 12 26 / .58), rgb(6 12 26 / .12) 70%, transparent)' }}>
+  return <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-8" style={{ background: 'radial-gradient(ellipse 75% 62% at 50% 46%, rgb(6 12 26 / .44), rgb(6 12 26 / .10) 68%, transparent)' }}>
     <div className="soft-text max-w-[21em] text-center font-letter text-[clamp(1.5rem,3.1vw,2.6rem)] leading-[1.42]" aria-live="polite">{WISH.dedication && <p className={`mb-8 italic transition-opacity duration-[2500ms] ${n > 0 ? 'opacity-100' : 'opacity-0'}`}>{WISH.dedication}</p>}{lines.map((l, i) => { if (!l) return <br key={i} />; const me = ++k; return <p key={i} className="transition-opacity duration-[2800ms] ease-out" style={{ opacity: n >= me ? 1 : 0 }}>{l}</p> })}</div>
     <button onClick={() => actions.endWish()} className={`soft-text absolute bottom-9 rounded px-3 py-2 text-[17px] transition-opacity duration-1000 ${n > shown ? 'opacity-100' : skip ? 'opacity-45 hover:opacity-100' : 'pointer-events-none opacity-0'}`}>{n > shown ? 'Walk back into the city' : 'Leave'}</button>
   </div>

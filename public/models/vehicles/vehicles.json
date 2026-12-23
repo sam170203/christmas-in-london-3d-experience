@@ -12,7 +12,7 @@
  "attribution": "Original models made for this project (tools/vehicles). Lettering set in SIL OFL 1.1 fonts, see tools/vehicles/README.md",
  "vehicles": {
   "bus": {
-   "length": 8.4,
+   "length": 8.544,
    "width": 2.44,
    "height": 4.38,
    "wheelbase": 5.13,
@@ -374,9 +374,9 @@
     ]
    },
    "triangles": {
-    "lod0": 88012,
-    "lod1": 4721,
-    "lod2": 2258
+    "lod0": 88030,
+    "lod1": 5105,
+    "lod2": 680
    },
    "materials": {
     "lod0": [
@@ -391,19 +391,25 @@
      "emit_interior",
      "emit_side",
      "emit_tail",
-     "fabric_moquette",
-     "floor_slats",
+     "fabric_moquette_cabin",
+     "floor_slats_cabin",
      "glass_body",
      "gold_print",
      "metal_alu",
+     "metal_alu_cabin",
      "metal_chrome",
+     "metal_chrome_cabin",
      "paint_black",
      "paint_body",
      "paint_cream",
      "rubber",
+     "rubber_cabin",
      "trim",
+     "trim_cabin",
      "trim_gloss",
-     "trim_print"
+     "trim_gloss_cabin",
+     "trim_print",
+     "trim_print_cabin"
     ],
     "lod1": [
      "emit_lights",
@@ -423,14 +429,14 @@
     "lod2": "bus.lod2.glb"
    },
    "bytes": {
-    "lod0": 1284656,
-    "lod1": 79088,
-    "lod2": 52268
+    "lod0": 1285188,
+    "lod1": 79456,
+    "lod2": 35656
    },
    "lightScale": 1.6
   },
   "cab": {
-   "length": 4.58,
+   "length": 4.43,
    "width": 2.04,
    "bodyWidth": 1.78,
    "height": 1.9,
@@ -549,8 +555,8 @@
    },
    "triangles": {
     "lod0": 54972,
-    "lod1": 4180,
-    "lod2": 842
+    "lod1": 4345,
+    "lod2": 600
    },
    "materials": {
     "lod0": [
@@ -591,12 +597,12 @@
    },
    "bytes": {
     "lod0": 507328,
-    "lod1": 53896,
-    "lod2": 17656
+    "lod1": 49224,
+    "lod2": 14056
    }
   },
   "car": {
-   "length": 3.05,
+   "length": 3.052,
    "width": 1.41,
    "height": 1.35,
    "wheelbase": 2.036,
@@ -709,8 +715,8 @@
    },
    "triangles": {
     "lod0": 59345,
-    "lod1": 4346,
-    "lod2": 741
+    "lod1": 4235,
+    "lod2": 600
    },
    "materials": {
     "lod0": [
@@ -749,9 +755,757 @@
    },
    "bytes": {
     "lod0": 634240,
-    "lod1": 69272,
-    "lod2": 16324
+    "lod1": 59764,
+    "lod2": 14820
    }
+  },
+  "saloon": {
+   "length": 4.751,
+   "width": 1.83,
+   "height": 1.45,
+   "wheelbase": 2.85,
+   "track": 1.57,
+   "wheelRadius": 0.338,
+   "frontAxleZ": 1.445,
+   "rearAxleZ": -1.405,
+   "wheels": {
+    "wheel_FL": [
+     0.785,
+     0.338,
+     1.445
+    ],
+    "wheel_FR": [
+     -0.785,
+     0.338,
+     1.445
+    ],
+    "wheel_RL": [
+     0.785,
+     0.338,
+     -1.405
+    ],
+    "wheel_RR": [
+     -0.785,
+     0.338,
+     -1.405
+    ]
+   },
+   "steeringWheel": {
+    "node": "steering_wheel",
+    "position": [
+     -0.4,
+     0.82,
+     0.46
+    ],
+    "rotation": [
+     -0.5150381,
+     0,
+     0,
+     0.8571674
+    ],
+    "localAxis": [
+     0,
+     1,
+     0
+    ],
+    "axis": [
+     0,
+     0.4695,
+     -0.8829
+    ]
+   },
+   "points": {
+    "cam_driver": [
+     -0.38,
+     1.17,
+     -0.1
+    ],
+    "cam_passenger": [
+     0.38,
+     1.17,
+     -0.1
+    ],
+    "door": [
+     -1.365,
+     0,
+     0
+    ],
+    "seat_driver": [
+     -0.38,
+     0.57,
+     0.05
+    ],
+    "seat_passenger_1": [
+     0.38,
+     0.57,
+     0.05
+    ],
+    "light_head_L": [
+     0.6816,
+     0.7273,
+     2.1609
+    ],
+    "light_tail_L": [
+     0.62,
+     0.885,
+     -2.2241
+    ],
+    "light_head_R": [
+     -0.6816,
+     0.7273,
+     2.1609
+    ],
+    "light_tail_R": [
+     -0.62,
+     0.885,
+     -2.2241
+    ]
+   },
+   "triangles": {
+    "lod0": 23814,
+    "lod1": 4378,
+    "lod2": 599
+   },
+   "materials": {
+    "lod0": [
+     "emit_brake",
+     "emit_dash",
+     "emit_head",
+     "emit_indicator",
+     "emit_reverse",
+     "emit_tail",
+     "glass_body",
+     "glass_lamp",
+     "metal_alu",
+     "metal_chrome",
+     "paint_body",
+     "rubber",
+     "trim",
+     "trim_gloss",
+     "trim_print"
+    ],
+    "lod1": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ],
+    "lod2": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ]
+   },
+   "paint": "#2b3138",
+   "files": {
+    "lod0": "saloon.glb",
+    "lod1": "saloon.lod1.glb",
+    "lod2": "saloon.lod2.glb"
+   },
+   "bytes": {
+    "lod0": 252560,
+    "lod1": 48424,
+    "lod2": 14764
+   }
+  },
+  "hatch": {
+   "length": 4.112,
+   "width": 1.75,
+   "height": 1.48,
+   "wheelbase": 2.53,
+   "track": 1.49,
+   "wheelRadius": 0.312,
+   "frontAxleZ": 1.215,
+   "rearAxleZ": -1.315,
+   "wheels": {
+    "wheel_FL": [
+     0.745,
+     0.312,
+     1.215
+    ],
+    "wheel_FR": [
+     -0.745,
+     0.312,
+     1.215
+    ],
+    "wheel_RL": [
+     0.745,
+     0.312,
+     -1.315
+    ],
+    "wheel_RR": [
+     -0.745,
+     0.312,
+     -1.315
+    ]
+   },
+   "steeringWheel": {
+    "node": "steering_wheel",
+    "position": [
+     -0.36,
+     0.85,
+     0.38
+    ],
+    "rotation": [
+     -0.5150381,
+     0,
+     0,
+     0.8571674
+    ],
+    "localAxis": [
+     0,
+     1,
+     0
+    ],
+    "axis": [
+     0,
+     0.4695,
+     -0.8829
+    ]
+   },
+   "points": {
+    "cam_driver": [
+     -0.36,
+     1.2,
+     -0.08
+    ],
+    "cam_passenger": [
+     0.36,
+     1.2,
+     -0.08
+    ],
+    "door": [
+     -1.325,
+     0,
+     0.02
+    ],
+    "seat_driver": [
+     -0.36,
+     0.59,
+     0.04
+    ],
+    "seat_passenger_1": [
+     0.36,
+     0.59,
+     0.04
+    ],
+    "light_head_L": [
+     0.6474,
+     0.6856,
+     1.8305
+    ],
+    "light_tail_L": [
+     0.73,
+     0.865,
+     -1.8282
+    ],
+    "light_head_R": [
+     -0.6474,
+     0.6856,
+     1.8305
+    ],
+    "light_tail_R": [
+     -0.73,
+     0.865,
+     -1.8282
+    ]
+   },
+   "triangles": {
+    "lod0": 23156,
+    "lod1": 4390,
+    "lod2": 600
+   },
+   "materials": {
+    "lod0": [
+     "emit_brake",
+     "emit_dash",
+     "emit_head",
+     "emit_indicator",
+     "emit_reverse",
+     "emit_tail",
+     "glass_body",
+     "glass_lamp",
+     "metal_alu",
+     "metal_chrome",
+     "paint_body",
+     "rubber",
+     "trim",
+     "trim_gloss",
+     "trim_print"
+    ],
+    "lod1": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ],
+    "lod2": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ]
+   },
+   "paint": "#17406b",
+   "files": {
+    "lod0": "hatch.glb",
+    "lod1": "hatch.lod1.glb",
+    "lod2": "hatch.lod2.glb"
+   },
+   "bytes": {
+    "lod0": 249120,
+    "lod1": 48700,
+    "lod2": 14004
+   }
+  },
+  "suv": {
+   "length": 4.62,
+   "width": 1.9,
+   "height": 1.68,
+   "wheelbase": 2.705,
+   "track": 1.6,
+   "wheelRadius": 0.366,
+   "frontAxleZ": 1.375,
+   "rearAxleZ": -1.33,
+   "wheels": {
+    "wheel_FL": [
+     0.8,
+     0.366,
+     1.375
+    ],
+    "wheel_FR": [
+     -0.8,
+     0.366,
+     1.375
+    ],
+    "wheel_RL": [
+     0.8,
+     0.366,
+     -1.33
+    ],
+    "wheel_RR": [
+     -0.8,
+     0.366,
+     -1.33
+    ]
+   },
+   "steeringWheel": {
+    "node": "steering_wheel",
+    "position": [
+     -0.4,
+     0.99,
+     0.5
+    ],
+    "rotation": [
+     -0.5150381,
+     0,
+     0,
+     0.8571674
+    ],
+    "localAxis": [
+     0,
+     1,
+     0
+    ],
+    "axis": [
+     0,
+     0.4695,
+     -0.8829
+    ]
+   },
+   "points": {
+    "cam_driver": [
+     -0.4,
+     1.36,
+     -0.12
+    ],
+    "cam_passenger": [
+     0.4,
+     1.36,
+     -0.12
+    ],
+    "door": [
+     -1.4,
+     0,
+     -0.02
+    ],
+    "seat_driver": [
+     -0.4,
+     0.73,
+     0.02
+    ],
+    "seat_passenger_1": [
+     0.4,
+     0.73,
+     0.02
+    ],
+    "light_head_L": [
+     0.6898,
+     0.8498,
+     2.162
+    ],
+    "light_tail_L": [
+     0.696,
+     1.0075,
+     -2.1762
+    ],
+    "light_head_R": [
+     -0.6898,
+     0.8498,
+     2.162
+    ],
+    "light_tail_R": [
+     -0.696,
+     1.0075,
+     -2.1762
+    ]
+   },
+   "triangles": {
+    "lod0": 24626,
+    "lod1": 4370,
+    "lod2": 600
+   },
+   "materials": {
+    "lod0": [
+     "emit_brake",
+     "emit_dash",
+     "emit_head",
+     "emit_indicator",
+     "emit_reverse",
+     "emit_tail",
+     "glass_body",
+     "glass_lamp",
+     "metal_alu",
+     "metal_chrome",
+     "paint_body",
+     "rubber",
+     "trim",
+     "trim_gloss",
+     "trim_print"
+    ],
+    "lod1": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ],
+    "lod2": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ]
+   },
+   "paint": "#c9ccce",
+   "files": {
+    "lod0": "suv.glb",
+    "lod1": "suv.lod1.glb",
+    "lod2": "suv.lod2.glb"
+   },
+   "bytes": {
+    "lod0": 258120,
+    "lod1": 48248,
+    "lod2": 14164
+   }
+  },
+  "van": {
+   "length": 5.35,
+   "width": 2.02,
+   "height": 2.32,
+   "wheelbase": 3.2,
+   "track": 1.72,
+   "wheelRadius": 0.345,
+   "frontAxleZ": 1.72,
+   "rearAxleZ": -1.48,
+   "wheels": {
+    "wheel_FL": [
+     0.86,
+     0.345,
+     1.72
+    ],
+    "wheel_FR": [
+     -0.86,
+     0.345,
+     1.72
+    ],
+    "wheel_RL": [
+     0.86,
+     0.345,
+     -1.48
+    ],
+    "wheel_RR": [
+     -0.86,
+     0.345,
+     -1.48
+    ]
+   },
+   "steeringWheel": {
+    "node": "steering_wheel",
+    "position": [
+     -0.46,
+     1.26,
+     1.28
+    ],
+    "rotation": [
+     -0.4067366,
+     0,
+     0,
+     0.9135454
+    ],
+    "localAxis": [
+     0,
+     1,
+     0
+    ],
+    "axis": [
+     0,
+     0.6691,
+     -0.7431
+    ]
+   },
+   "points": {
+    "cam_driver": [
+     -0.46,
+     1.72,
+     0.82
+    ],
+    "cam_passenger": [
+     0.46,
+     1.72,
+     0.82
+    ],
+    "door": [
+     -1.46,
+     0,
+     0.92
+    ],
+    "seat_driver": [
+     -0.46,
+     1.05,
+     0.9
+    ],
+    "seat_passenger_1": [
+     0.46,
+     1.05,
+     0.9
+    ],
+    "light_head_L": [
+     0.7562,
+     0.9383,
+     2.4844
+    ],
+    "light_tail_L": [
+     0.9612,
+     1.03,
+     -2.6202
+    ],
+    "light_head_R": [
+     -0.7562,
+     0.9383,
+     2.4844
+    ],
+    "light_tail_R": [
+     -0.9612,
+     1.03,
+     -2.6202
+    ]
+   },
+   "triangles": {
+    "lod0": 22802,
+    "lod1": 4385,
+    "lod2": 599
+   },
+   "materials": {
+    "lod0": [
+     "emit_brake",
+     "emit_dash",
+     "emit_head",
+     "emit_indicator",
+     "emit_reverse",
+     "emit_tail",
+     "glass_body",
+     "glass_lamp",
+     "metal_alu",
+     "metal_chrome",
+     "paint_body",
+     "rubber",
+     "trim",
+     "trim_decal",
+     "trim_gloss",
+     "trim_print"
+    ],
+    "lod1": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ],
+    "lod2": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ]
+   },
+   "paint": "#20443a",
+   "files": {
+    "lod0": "van.glb",
+    "lod1": "van.lod1.glb",
+    "lod2": "van.lod2.glb"
+   },
+   "bytes": {
+    "lod0": 292876,
+    "lod1": 45032,
+    "lod2": 13728
+   }
+  },
+  "bus_modern": {
+   "length": 11.016,
+   "width": 2.52,
+   "height": 4.395,
+   "wheelbase": 5.88,
+   "track": 2.15,
+   "wheelRadius": 0.485,
+   "frontAxleZ": 2.86,
+   "rearAxleZ": -3.02,
+   "wheels": {
+    "wheel_FL": [
+     1.075,
+     0.485,
+     2.86
+    ],
+    "wheel_FR": [
+     -1.075,
+     0.485,
+     2.86
+    ],
+    "wheel_RL": [
+     1.075,
+     0.485,
+     -3.02
+    ],
+    "wheel_RR": [
+     -1.075,
+     0.485,
+     -3.02
+    ]
+   },
+   "steeringWheel": {
+    "node": "steering_wheel",
+    "position": [
+     -0.62,
+     1.3,
+     4.62
+    ],
+    "rotation": [
+     -0.2419219,
+     0,
+     0,
+     0.9702957
+    ],
+    "localAxis": [
+     0,
+     1,
+     0
+    ],
+    "axis": [
+     0,
+     0.8829,
+     -0.4695
+    ]
+   },
+   "points": {
+    "cam_driver": [
+     -0.62,
+     1.86,
+     4.16
+    ],
+    "cam_passenger": [
+     0.74,
+     1.56,
+     -1.33
+    ],
+    "cam_upper_front": [
+     0.74,
+     3.61,
+     4.1
+    ],
+    "door": [
+     1.75,
+     0,
+     4.24
+    ],
+    "seat_driver": [
+     -0.62,
+     0.98,
+     4.22
+    ],
+    "light_head_L": [
+     0.87,
+     0.752,
+     5.3565
+    ],
+    "light_tail_L": [
+     0.99,
+     1.3,
+     -5.3575
+    ],
+    "light_head_R": [
+     -0.87,
+     0.752,
+     5.3565
+    ],
+    "light_tail_R": [
+     -0.99,
+     1.3,
+     -5.3575
+    ]
+   },
+   "triangles": {
+    "lod0": 28995,
+    "lod1": 4932,
+    "lod2": 660
+   },
+   "materials": {
+    "lod0": [
+     "emit_blind_front",
+     "emit_blind_rear",
+     "emit_blind_side",
+     "emit_brake",
+     "emit_head",
+     "emit_indicator",
+     "emit_interior",
+     "emit_reverse",
+     "emit_side",
+     "emit_tail",
+     "glass_body",
+     "glass_lamp",
+     "metal_alu",
+     "metal_chrome",
+     "paint_body",
+     "rubber",
+     "trim",
+     "trim_cabin",
+     "trim_gloss",
+     "trim_gloss_cabin",
+     "trim_print"
+    ],
+    "lod1": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ],
+    "lod2": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ]
+   },
+   "paint": "#a80f17",
+   "files": {
+    "lod0": "bus_modern.glb",
+    "lod1": "bus_modern.lod1.glb",
+    "lod2": "bus_modern.lod2.glb"
+   },
+   "bytes": {
+    "lod0": 333296,
+    "lod1": 68000,
+    "lod2": 36260
+   },
+   "lightScale": 1.6
   }
  },
  "blinds": {
@@ -770,6 +1524,126 @@
   "159": {
    "front": "blinds/159.front.webp",
    "side": "blinds/159.side.webp"
+  }
+ },
+ "props": {
+  "carousel": {
+   "diameter": 8.08,
+   "height": 6.42,
+   "spin": {
+    "node": "spin",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "sense": "negative angle: horses move nose first"
+   },
+   "points": {
+    "seat_1": [
+     3.18,
+     1.64,
+     0
+    ],
+    "seat_2": [
+     2.573,
+     1.802,
+     -1.869
+    ],
+    "seat_3": [
+     0.983,
+     1.54,
+     -3.024
+    ],
+    "seat_4": [
+     -0.983,
+     1.54,
+     -3.024
+    ],
+    "seat_5": [
+     -2.573,
+     1.802,
+     -1.869
+    ],
+    "seat_6": [
+     -3.18,
+     1.64,
+     0
+    ],
+    "seat_7": [
+     -2.573,
+     1.478,
+     1.869
+    ],
+    "seat_8": [
+     -0.983,
+     1.74,
+     3.024
+    ],
+    "seat_9": [
+     0.983,
+     1.74,
+     3.024
+    ],
+    "seat_10": [
+     2.573,
+     1.478,
+     1.869
+    ],
+    "seat_11": [
+     1.95,
+     1.765,
+     -0.633
+    ],
+    "seat_12": [
+     0.426,
+     1.479,
+     -2.005
+    ],
+    "seat_13": [
+     -1.523,
+     1.765,
+     -1.372
+    ],
+    "seat_14": [
+     -1.95,
+     1.479,
+     0.633
+    ],
+    "seat_15": [
+     -0.426,
+     1.765,
+     2.005
+    ],
+    "seat_16": [
+     1.523,
+     1.479,
+     1.372
+    ]
+   },
+   "materials": [
+    "emit_canopy",
+    "emit_fairy",
+    "gold_leaf",
+    "metal_brass",
+    "metal_chrome",
+    "paint_horse",
+    "paint_panel",
+    "trim",
+    "trim_gloss"
+   ],
+   "triangles": {
+    "lod0": 93760,
+    "lod1": 11024
+   },
+   "files": {
+    "lod0": "carousel.glb",
+    "lod1": "carousel.lod1.glb"
+   },
+   "bytes": {
+    "lod0": 759540,
+    "lod1": 129808
+   }
   }
  }
 }

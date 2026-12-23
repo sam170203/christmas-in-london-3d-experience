@@ -251,7 +251,6 @@ def stationer():
     rs = scatter_rs(22)
     pb = R.pillar_box(1.42)
     st.put(pb, .66, 1.32, -10)
-    G.snow_drift(.62, .44, .06, 3, M.snow()).location = (.66, 1.10, st.fz(1.32) + 1.385)
     w = G.wreath(.15, 1.0, 2, 'red', REDSAT(), True)
     # spiral of envelopes rising from the slot
     cols = ['#f1e7d0', '#f7f1e4', '#d9b98a', '#a8c0cc', '#c94a42', '#e8d7b8']
