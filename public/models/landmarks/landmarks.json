@@ -2819,7 +2819,7 @@
  "covent_market": {
   "file": "covent_market.glb",
   "tris": 260414,
-  "kb": 3601,
+  "kb": 3154,
   "bounds": {
    "min": [
     -46.15,
@@ -5219,5 +5219,788 @@
     "name": "Fenn & Lark"
    }
   ]
+ },
+ "elizabeth_tower": {
+  "file": "elizabeth_tower.glb",
+  "tris": 65072,
+  "kb": 1179,
+  "bounds": {
+   "min": [
+    -7.3,
+    0.0,
+    -7.3
+   ],
+   "max": [
+    7.3,
+    96.0,
+    7.3
+   ]
+  },
+  "lightMap": "elizabeth_tower.light.webp",
+  "lightScale": 1.6479,
+  "lightMapIntensity": 5.177,
+  "position": [
+   701.6,
+   0.0,
+   1040.0
+  ],
+  "yaw": 1.46084,
+  "title": "Elizabeth Tower",
+  "collision": [
+   {
+    "name": "tower",
+    "poly": [
+     [
+      -7.3,
+      -7.3
+     ],
+     [
+      7.3,
+      -7.3
+     ],
+     [
+      7.3,
+      7.3
+     ],
+     [
+      -7.3,
+      7.3
+     ]
+    ],
+    "height": 96
+   }
+  ],
+  "dial": {
+   "y": 56.0,
+   "radius": 3.5,
+   "plane": 5.9,
+   "sides": {
+    "e": [
+     0,
+     0,
+     1
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ],
+    "w": [
+     0,
+     0,
+     -1
+    ],
+    "s": [
+     -1,
+     0,
+     0
+    ]
+   }
+  },
+  "nodes": {
+   "hands": "hand_hour_* and hand_minute_*: pivot at the dial centre, pointing to twelve. For an angle a (clockwise, radians) set quaternion.setFromAxisAngle(side normal, -a), normals in dial.sides",
+   "emit_dial": "lit dials",
+   "emit_ayrton": "lantern above the belfry"
+  },
+  "viewpoints": [
+   {
+    "pos": [
+     46,
+     1.7,
+     58
+    ],
+    "look": [
+     0,
+     46,
+     0
+    ]
+   },
+   {
+    "pos": [
+     338,
+     1.7,
+     -170
+    ],
+    "look": [
+     0,
+     48,
+     0
+    ]
+   }
+  ],
+  "lod1": "elizabeth_tower.lod1.glb",
+  "lod1Tris": 7520,
+  "lod1Kb": 310,
+  "lod1LightMap": "elizabeth_tower.lod1.light.webp",
+  "lod1LightScale": 1.6711,
+  "lod1LightMapIntensity": 5.2499
+ },
+ "parliament": {
+  "file": "parliament.glb",
+  "tris": 208338,
+  "kb": 2731,
+  "bounds": {
+   "min": [
+    -128.49,
+    -7.5,
+    -77.38
+   ],
+   "max": [
+    146.85,
+    118.9,
+    49.9
+   ]
+  },
+  "lightMap": "parliament.light.webp",
+  "lightScale": 1.5256,
+  "lightMapIntensity": 4.7928,
+  "position": [
+   700.9,
+   0.0,
+   1193.7
+  ],
+  "yaw": 1.45211,
+  "title": "Palace of Westminster",
+  "collision": [
+   {
+    "name": "palace",
+    "poly": [
+     [
+      -128,
+      -8
+     ],
+     [
+      140.6,
+      -8
+     ],
+     [
+      140.6,
+      48.4
+     ],
+     [
+      -128,
+      48.4
+     ]
+    ],
+    "height": 25
+   },
+   {
+    "name": "west range",
+    "poly": [
+     [
+      -105.8,
+      -50.9
+     ],
+     [
+      0.8,
+      -50.9
+     ],
+     [
+      0.8,
+      -8
+     ],
+     [
+      -105.8,
+      -8
+     ]
+    ],
+    "height": 25
+   },
+   {
+    "name": "victoria tower",
+    "poly": [
+     [
+      -128,
+      -31
+     ],
+     [
+      -104,
+      -31
+     ],
+     [
+      -104,
+      -8
+     ],
+     [
+      -128,
+      -8
+     ]
+    ],
+    "height": 100
+   },
+   {
+    "name": "north link",
+    "poly": [
+     [
+      94,
+      -23.3
+     ],
+     [
+      146,
+      -23.3
+     ],
+     [
+      146,
+      -8
+     ],
+     [
+      94,
+      -8
+     ]
+    ],
+    "height": 24
+   },
+   {
+    "name": "halls",
+    "poly": [
+     [
+      0,
+      -48
+     ],
+     [
+      96,
+      -48
+     ],
+     [
+      96,
+      -8
+     ],
+     [
+      0,
+      -8
+     ]
+    ],
+    "height": 20
+   },
+   {
+    "name": "westminster hall",
+    "poly": [
+     [
+      14,
+      -80
+     ],
+     [
+      96,
+      -80
+     ],
+     [
+      96,
+      -48
+     ],
+     [
+      14,
+      -48
+     ]
+    ],
+    "height": 28
+   }
+  ],
+  "viewpoints": [
+   {
+    "pos": [
+     330,
+     3,
+     280
+    ],
+    "look": [
+     20,
+     24,
+     20
+    ]
+   }
+  ],
+  "note": "The clock tower is a separate model (elizabeth_tower). Terrace at y=0, river wall face at z=47.6.",
+  "lod1": "parliament.lod1.glb",
+  "lod1Tris": 20048,
+  "lod1Kb": 276,
+  "lod1LightMap": "parliament.lod1.light.webp",
+  "lod1LightScale": 1.5241,
+  "lod1LightMapIntensity": 4.7881
+ },
+ "tower_of_london": {
+  "file": "tower_of_london.glb",
+  "tris": 24806,
+  "kb": 322,
+  "bounds": {
+   "min": [
+    -19.5,
+    -0.3,
+    -19.66
+   ],
+   "max": [
+    24.71,
+    43.6,
+    21.0
+   ]
+  },
+  "lightMap": "tower_of_london.light.webp",
+  "lightScale": 1.3719,
+  "lightMapIntensity": 4.31,
+  "position": [
+   2111.6,
+   0.0,
+   -70.0
+  ],
+  "yaw": -0.0925,
+  "title": "White Tower",
+  "collision": [
+   {
+    "name": "keep",
+    "poly": [
+     [
+      -19.2,
+      -18.4
+     ],
+     [
+      19.2,
+      -18.4
+     ],
+     [
+      19.2,
+      18.4
+     ],
+     [
+      -19.2,
+      18.4
+     ]
+    ],
+    "height": 33
+   },
+   {
+    "name": "apse",
+    "poly": [
+     [
+      18,
+      2
+     ],
+     [
+      25,
+      2
+     ],
+     [
+      25,
+      16
+     ],
+     [
+      18,
+      16
+     ]
+    ],
+    "height": 26
+   },
+   {
+    "name": "stair",
+    "poly": [
+     [
+      -11.4,
+      17
+     ],
+     [
+      -0.4,
+      17
+     ],
+     [
+      -0.4,
+      21
+     ],
+     [
+      -11.4,
+      21
+     ]
+    ],
+    "height": 5
+   }
+  ],
+  "viewpoints": [
+   {
+    "pos": [
+     -34,
+     1.7,
+     56
+    ],
+    "look": [
+     2,
+     17,
+     0
+    ]
+   }
+  ],
+  "lod1": "tower_of_london.lod1.glb",
+  "lod1Tris": 8352,
+  "lod1Kb": 127,
+  "lod1LightMap": "tower_of_london.lod1.light.webp",
+  "lod1LightScale": 1.3853,
+  "lod1LightMapIntensity": 4.352
+ },
+ "st_pauls": {
+  "file": "st_pauls.glb",
+  "tris": 38591,
+  "kb": 587,
+  "bounds": {
+   "min": [
+    -44.91,
+    -0.24,
+    -67.0
+   ],
+   "max": [
+    44.91,
+    111.0,
+    95.7
+   ]
+  },
+  "lightMap": "st_pauls.light.webp",
+  "lightScale": 1.6469,
+  "lightMapIntensity": 5.1739,
+  "title": "St Paul's Cathedral",
+  "skyline": true,
+  "yaw": -1.46346,
+  "fromWest": [
+   2521.3,
+   0,
+   -415.6
+  ],
+  "fromEast": [
+   571.3,
+   0,
+   -705.6
+  ],
+  "note": "Distant view only, no position: place it at fromWest while the walker is in the western districts and at fromEast in the eastern one."
+ },
+ "actors_church": {
+  "file": "actors_church.glb",
+  "tris": 10416,
+  "kb": 178,
+  "bounds": {
+   "min": [
+    -11.95,
+    -0.02,
+    -39.0
+   ],
+   "max": [
+    11.95,
+    15.06,
+    2.6
+   ]
+  },
+  "lightMap": "actors_church.light.webp",
+  "lightScale": 1.2012,
+  "lightMapIntensity": 3.7737,
+  "position": [
+   778.45,
+   0.0,
+   -178.4
+  ],
+  "yaw": 2.19039,
+  "title": "The actors' church",
+  "collision": [
+   {
+    "name": "column",
+    "poly": [
+     [
+      -4.0,
+      -0.7
+     ],
+     [
+      -2.6,
+      -0.7
+     ],
+     [
+      -2.6,
+      0.7
+     ],
+     [
+      -4.0,
+      0.7
+     ]
+    ],
+    "height": 9
+   },
+   {
+    "name": "column",
+    "poly": [
+     [
+      2.6,
+      -0.7
+     ],
+     [
+      4.0,
+      -0.7
+     ],
+     [
+      4.0,
+      0.7
+     ],
+     [
+      2.6,
+      0.7
+     ]
+    ],
+    "height": 9
+   },
+   {
+    "name": "pier",
+    "poly": [
+     [
+      -9.8,
+      -0.8
+     ],
+     [
+      -8.2,
+      -0.8
+     ],
+     [
+      -8.2,
+      0.8
+     ],
+     [
+      -9.8,
+      0.8
+     ]
+    ],
+    "height": 9
+   },
+   {
+    "name": "pier",
+    "poly": [
+     [
+      8.2,
+      -0.8
+     ],
+     [
+      9.8,
+      -0.8
+     ],
+     [
+      9.8,
+      0.8
+     ],
+     [
+      8.2,
+      0.8
+     ]
+    ],
+    "height": 9
+   },
+   {
+    "name": "church",
+    "poly": [
+     [
+      -9.9,
+      -38.1
+     ],
+     [
+      9.9,
+      -38.1
+     ],
+     [
+      9.9,
+      -6.2
+     ],
+     [
+      -9.9,
+      -6.2
+     ]
+    ],
+    "height": 15
+   }
+  ],
+  "viewpoints": [
+   {
+    "pos": [
+     -9,
+     1.7,
+     17
+    ],
+    "look": [
+     0,
+     6,
+     0
+    ]
+   }
+  ],
+  "note": "The whole church: it replaces the plain building of that name in the city data, whose outline includes the portico.",
+  "lod1": "actors_church.lod1.glb",
+  "lod1Tris": 3166,
+  "lod1Kb": 77,
+  "lod1LightMap": "actors_church.lod1.light.webp",
+  "lod1LightScale": 1.1724,
+  "lod1LightMapIntensity": 3.6832
+ },
+ "shard": {
+  "file": "shard.glb",
+  "tris": 748,
+  "kb": 50,
+  "bounds": {
+   "min": [
+    -35.9,
+    -0.04,
+    -45.82
+   ],
+   "max": [
+    32.03,
+    310.04,
+    27.61
+   ]
+  },
+  "title": "The Shard",
+  "skyline": true,
+  "yaw": 0.0,
+  "fromWest": [
+   3343.9,
+   0,
+   627.7
+  ],
+  "fromEast": [
+   1393.9,
+   0,
+   337.7
+  ],
+  "note": "Distant view only, no position: place it at fromWest while the walker is in the western districts and at fromEast in the eastern one."
+ },
+ "city_cluster": {
+  "file": "city_cluster.glb",
+  "tris": 6836,
+  "kb": 180,
+  "bounds": {
+   "min": [
+    -188.26,
+    -0.14,
+    -287.5
+   ],
+   "max": [
+    181.86,
+    280.3,
+    355.5
+   ]
+  },
+  "title": "City of London",
+  "skyline": true,
+  "yaw": 0.0,
+  "fromWest": [
+   3640,
+   0,
+   -450
+  ],
+  "fromEast": [
+   1690.0,
+   0,
+   -740.0
+  ],
+  "note": "Distant view only, no position: place it at fromWest while the walker is in the western districts and at fromEast in the eastern one."
+ },
+ "royal_festival_hall": {
+  "file": "royal_festival_hall.glb",
+  "tris": 3132,
+  "kb": 72,
+  "bounds": {
+   "min": [
+    -40.5,
+    0.0,
+    -39.0
+   ],
+   "max": [
+    40.5,
+    32.18,
+    38.4
+   ]
+  },
+  "lightMap": "royal_festival_hall.light.webp",
+  "lightScale": 1.5615,
+  "lightMapIntensity": 4.9056,
+  "position": [
+   1241.2,
+   0.0,
+   472.2
+  ],
+  "yaw": -2.16421,
+  "title": "Royal Festival Hall",
+  "collision": [
+   {
+    "name": "hall",
+    "poly": [
+     [
+      -41,
+      -39
+     ],
+     [
+      41,
+      -39
+     ],
+     [
+      41,
+      38.5
+     ],
+     [
+      -41,
+      38.5
+     ]
+    ],
+    "height": 26
+   }
+  ],
+  "viewpoints": [
+   {
+    "pos": [
+     -60,
+     1.7,
+     95
+    ],
+    "look": [
+     0,
+     14,
+     10
+    ]
+   }
+  ]
+ },
+ "hungerford": {
+  "file": "hungerford.glb",
+  "tris": 12098,
+  "kb": 221,
+  "bounds": {
+   "min": [
+    -160.0,
+    -9.0,
+    -41.56
+   ],
+   "max": [
+    160.0,
+    28.85,
+    41.56
+   ]
+  },
+  "lightMap": "hungerford.light.webp",
+  "lightScale": 0.9885,
+  "lightMapIntensity": 3.1055,
+  "position": [
+   1000.0,
+   0.0,
+   429.0
+  ],
+  "yaw": -0.45902,
+  "title": "Hungerford and footbridges",
+  "decks": [
+   {
+    "name": "footbridge",
+    "y": 6.6,
+    "z": -24.5,
+    "x": [
+     -160,
+     160
+    ],
+    "width": 4.6
+   },
+   {
+    "name": "footbridge",
+    "y": 6.6,
+    "z": 24.5,
+    "x": [
+     -160,
+     160
+    ],
+    "width": 4.6
+   }
+  ],
+  "note": "X runs along the bridge. Decks end in mid-air at both ends: stairs or lifts are up to the scene."
  }
 }

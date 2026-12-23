@@ -7,10 +7,11 @@ import { Fleet } from '@/vehicles/Fleet'
 import { Screens } from '@/environments/Screens'
 import { Carousel } from '@/environments/Carousel'
 import { buildMarkets } from '@/environments/Markets'
+import { loadDioramas } from '@/render/dioramas'
 import { CAROUSEL, planSites } from '@/world/sites'
 import { bringToLife } from './life'
 export async function populate(e: Engine, progress: (f: number, what: string) => void) {
-  benches(e); progress(0.8, 'Letting people in')
+  benches(e); progress(0.76, 'Dressing the windows'); await part('shop windows', () => loadDioramas(BASE, e.qn)); progress(0.8, 'Letting people in')
   const busy = (x: number, z: number) => { let k = 0.18; for (const p of PLACES) { const w = 1.3 - Math.hypot(x - p.x, z - p.z) / p.r; if (w > 0) k = Math.max(k, Math.min(1, w * 1.4)) } return k }
   const fleet = await part('traffic', () => Fleet.make(e, BASE)); if (fleet) { e.fleet = fleet; e.systems.push(fleet) } progress(0.88, 'Letting people in')
   // before the crowd: it hands its riders over to be drawn

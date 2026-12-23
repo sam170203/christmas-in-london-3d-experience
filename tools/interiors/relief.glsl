@@ -28,10 +28,12 @@
   float reliefLayer = 0.0;
   #define RELIEF_MAP highp sampler2DArray
   #define RELIEF_LOD(m, q) textureLod(m, vec3((q).x, 1.0 - (q).y, reliefLayer), 0.0)
+  #define RELIEF_SOFT(m, q, l) textureLod(m, vec3((q).x, 1.0 - (q).y, reliefLayer), l)
   #define RELIEF_GRAD(m, q, gx, gy) textureGrad(m, vec3((q).x, 1.0 - (q).y, reliefLayer), (gx) * vec2(1, -1), (gy) * vec2(1, -1))
 #else
   #define RELIEF_MAP sampler2D
   #define RELIEF_LOD(m, q) textureLod(m, q, 0.0)
+  #define RELIEF_SOFT(m, q, l) textureLod(m, q, l)
   #define RELIEF_GRAD(m, q, gx, gy) textureGrad(m, q, gx, gy)
 #endif
 
@@ -53,6 +55,7 @@ vec3 reliefWindow(RELIEF_MAP colorMap, RELIEF_MAP backMap, RELIEF_MAP depthMap, 
   float z = 0.0, zp = 0.0;
   bool found = false, behind = false;
   vec3 t;
+  vec2 inset = vec2(0.0);
   for (int i = 0; i < RELIEF_STEPS; i++) {
     dzMin *= 1.045;                                       // always reaches the back wall before the steps run out
     t = RELIEF_LOD(depthMap, uv + duv * z).rgb;
@@ -68,7 +71,12 @@ vec3 reliefWindow(RELIEF_MAP colorMap, RELIEF_MAP backMap, RELIEF_MAP depthMap, 
         }
         t = RELIEF_LOD(depthMap, uv + duv * b).rgb;
         z = b;
-        if (b - t.r * box.x <= max(t.g * 0.5, 0.012)) { found = true; break; }
+        if (b - t.r * box.x <= max(t.g * 0.5, 0.012)) {
+          // side of a thing: the texel on its outline is half background, so read the colour two texels further in
+          inset = b - t.r * box.x > 0.015 ? normalize(s) * size.x * 2.0 / (size.x > 2.0 ? 768.0 : 384.0) / size : vec2(0.0);
+          found = true;
+          break;
+        }
         behind = true;
       }
       zp = z;
@@ -89,10 +97,14 @@ vec3 reliefWindow(RELIEF_MAP colorMap, RELIEF_MAP backMap, RELIEF_MAP depthMap, 
     z = zb;
     vec2 q = clamp(uv + duv * zb, vec2(0.001), vec2(0.999));
     float h = RELIEF_LOD(depthMap, q).r * box.x;
-    float vis = zb > B - 0.02 ? smoothstep(0.16, 0.07, zb - h) : 0.0;   // floor and sides always from the empty set: polished floors carry stretched reflections
-    col = mix(RELIEF_GRAD(backMap, q, gx, gy).rgb, RELIEF_GRAD(colorMap, q, gx, gy).rgb, vis);
+    if (zb > B - 0.02) {
+      col = mix(RELIEF_GRAD(backMap, q, gx, gy).rgb, RELIEF_GRAD(colorMap, q, gx, gy).rgb, smoothstep(0.16, 0.07, zb - h));
+    } else {
+      // sides, floor, ceiling are only a few texels wide in the picture and would streak: take their soft colour instead
+      col = RELIEF_SOFT(backMap, q, mix(4.5, 1.0, smoothstep(0.75, 1.0, zb / B))).rgb;
+    }
   } else {
-    col = RELIEF_GRAD(colorMap, clamp(uv + duv * z, vec2(0.001), vec2(0.999)), gx, gy).rgb;
+    col = RELIEF_GRAD(colorMap, clamp(uv + duv * z + inset, vec2(0.001), vec2(0.999)), gx, gy).rgb;
   }
   hit = z;
   return col * mix(0.75, 1.0, smoothstep(0.10, 0.55, -rd.z));   // plate glass passes less light at a glance

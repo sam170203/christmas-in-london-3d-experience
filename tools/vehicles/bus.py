@@ -146,7 +146,7 @@ def build():
     M.info = dict(length=8.40, width=2.44, height=4.38, wheelbase=WR - WF, track=2.08, wheelRadius=RT, steeringAxis=[0, 0, 1])
     fr = tex.blind("15", "TOWER HILL", ["TRAFALGAR SQUARE", "ST PAUL'S  BANK"], 512, 128)
     si = tex.blind("15", "TOWER HILL", None, 384, 96)
-    return M, {"trim_print": at, "gold_print": dec, "emit_head": tex.head_lens(), "fabric_moquette": tex.moquette(), "floor_slats": tex.slats(),
+    return M, {"trim_print": at, "emit_dial": (at, at), "gold_print": dec, "emit_head": tex.head_lens(), "fabric_moquette": tex.moquette(), "floor_slats": tex.slats(),
                "emit_blind_front": (fr, fr), "emit_blind_side": (si, si), "emit_blind_rear": (si, si)}
 
 
@@ -700,9 +700,9 @@ def cabin(M, uv):
     lean = 24
     p = A([-.62, -3.42, 1.655])
     tilt_node(M, "steering_wheel", p, lean)
-    a, b, c = steering(.265, .014, (0, 90, 180, 270), .035, .050, 56)
+    a, b, c = steering(.265, .014, (45, 135, 225, 315), .035, .050, 56)     # spokes clear of the speedometer
     M.add(a, "trim_gloss", "steering_wheel", "#0c0c0c")
-    M.add(b, "metal_chrome", "steering_wheel")
+    M.add(b, "trim_gloss", "steering_wheel", "#101010")
     M.add(c, "trim_gloss", "steering_wheel", "#0c0c0c")
     d = A([0, np.sin(np.radians(lean)), np.cos(np.radians(lean))])
     M.add(tube([p - d * .05, p - d * .66], .030, 12), "trim_gloss", I, "#101010")

@@ -1,7 +1,7 @@
 // node view.mjs out.png '{"glb":"/abs.glb","light":"/abs.webp","k":1.2,"shots":[[[px,py,pz],[tx,ty,tz],fov]],"day":0,"w":960,"h":600}'
 // Loads a GLB in three r187 (headless Chromium, SwiftShader), applies the UV1 lightmap, prints a structural report and writes one PNG per shot.
 import { createRequire } from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-const require = createRequire('/opt/node22/lib/node_modules/'); const { chromium } = require('playwright');
+const require = createRequire(process.env.LM_NODE_MODULES ?? '/opt/node22/lib/node_modules/'); const { chromium } = require('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'); const out = process.argv[2]; const cfg = JSON.parse(process.argv[3]);
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') { r.setHeader('content-type', 'text/html'); return r.end(html); }

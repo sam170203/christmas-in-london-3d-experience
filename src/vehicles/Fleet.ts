@@ -38,9 +38,11 @@ export class Fleet implements System {
   }
   private named = new Map<string, THREE.MeshStandardMaterial>()
   private put(key: string, m: THREE.Matrix4, paint: string | null) { const f = this.flats.get(key); if (!f || f.n >= 40) return; const i = f.n++; for (const q of f.meshes) { q.mesh.setMatrixAt(i, M2.multiplyMatrices(m, q.local)); if (q.paint && paint) q.mesh.setColorAt(i, COL.set(paint)) } }
+  /** fetch the detailed model (with its cabin) before anyone gets in */
+  private fetch(k: Kind) { if (this.raw.has(k) || this.busy.has(k) || !this.pack.vehicles[k]) return; this.busy.add(k); void loadModel(this.base + this.meta(k).files.lod0).then((g) => this.raw.set(k, g.scene)).catch((err) => { console.warn('vehicle', k, err) }) }
   /** the full model with its own lamps and paint */
   private hero(k: Kind): Hero | null {
-    const src = this.raw.get(k); if (!src) { if (!this.busy.has(k)) { this.busy.add(k); void loadModel(this.base + this.meta(k).files.lod0).then((g) => this.raw.set(k, g.scene)).catch((err) => console.warn('vehicle', k, err)) } return null }
+    const src = this.raw.get(k); if (!src) { this.fetch(k); return null }
     const o = src.clone(true), root = new THREE.Group(), emit: Hero['emit'] = {}, paint: Hero['paint'] = [], own = new Map<THREE.Material, THREE.Material>(); root.add(o)
     o.traverse((n) => { const m = n as THREE.Mesh; if (!m.isMesh) return; m.layers.set(LAYER.NO_MIRROR); const one = (s: THREE.Material): THREE.Material => { const nm = s.name, solo = nm.startsWith('emit_') || (nm === 'paint_body' && !!PAINT[k]), cache = solo ? own : this.shared; let d = cache.get(s) as THREE.MeshStandardMaterial | undefined; if (!d) { d = (s as THREE.MeshStandardMaterial).clone(); d.name = nm; if (nm.startsWith('glass_')) d.side = THREE.FrontSide; dress(d, m.geometry.attributes._light ? { vertexLight: true } : {}); cache.set(s, d) } if (nm.startsWith('emit_') && !(emit[nm] ??= []).includes(d)) emit[nm]!.push(d); if (solo && nm === 'paint_body' && !paint.includes(d)) paint.push(d); return d }; m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material as THREE.Material); if ((Array.isArray(m.material) ? m.material[0]! : m.material).name.startsWith('glass_')) m.renderOrder = 4 })
     const wheels = Object.keys(this.meta(k).wheels).map((n) => o.getObjectByName(n)).filter((n): n is THREE.Object3D => !!n); for (const w of wheels) w.rotation.order = 'YXZ'; const steer = this.meta(k).steeringWheel ? o.getObjectByName(this.meta(k).steeringWheel!.node) ?? null : null
@@ -82,7 +84,7 @@ export class Fleet implements System {
     for (const { b, d } of wants) { if (near.size < most && (b.mine || d < (this.heroes.some((h) => h.body === b.id) ? 19 : 15)) && this.pack.vehicles[b.kind]) near.add(b.id) }
     for (const h of this.heroes) if (!near.has(h.body)) h.body = -1
     for (const { b, d } of wants) {
-      if (!this.pack.vehicles[b.kind]) continue; const lit = !b.parked, m = this.meta(b.kind); E3.set(b.pitch, Math.PI - b.h, b.bank); M.compose(P.set(b.x, b.y, b.z), Q.setFromEuler(E3), ONE); const paint = PAINT[b.kind]?.[Math.floor(b.tint * PAINT[b.kind]!.length)] ?? null
+      if (!this.pack.vehicles[b.kind]) continue; if (d < 60 && (b.kind === 'bus' || b.kind === 'cab' || b.kind === 'car')) this.fetch(b.kind); const lit = !b.parked, m = this.meta(b.kind); E3.set(b.pitch, Math.PI - b.h, b.bank); M.compose(P.set(b.x, b.y, b.z), Q.setFromEuler(E3), ONE); const paint = PAINT[b.kind]?.[Math.floor(b.tint * PAINT[b.kind]!.length)] ?? null
       let h: Hero | null = null; if (near.has(b.id)) { h = this.heroes.find((q) => q.body === b.id) ?? this.heroes.find((q) => q.body === -1 && q.kind === b.kind) ?? (this.heroes.length < 9 ? this.hero(b.kind) : null); if (h) h.body = b.id }
       if (h) { h.seen = this.frame; h.root.position.copy(P); h.root.quaternion.copy(Q); for (const q of h.paint) if (paint) q.color.set(paint); h.wheels.forEach((w) => { w.rotation.x = (b.roll / m.wheelRadius) % 6.28319; if (w.position.z > 0) w.rotation.y = -b.steer }); if (h.steer) h.steer.quaternion.copy(h.rest).multiply(Q2.setFromAxisAngle(Y, -b.steer * 9)); const on = (n: string, k: number) => h!.emit[n]?.forEach((q) => { q.userData.emit.value = k }); on('emit_brake', b.brake && lit ? 1 : 0); on('emit_reverse', b.reverse); on('emit_head', lit ? 1 : 0.0); on('emit_tail', lit ? 1 : 0.35); on('emit_indicator', (b.left || b.right) && e.time % 0.8 < 0.4 ? 1 : 0); this.put(b.kind + '1m', M, paint) }
       else if (d < 230) this.put(b.kind + (d < (e.qn === 'low' ? 26 : 46) ? '1' : '2'), M, paint)
@@ -160,11 +162,11 @@ export class Fleet implements System {
   }
   private hit = false
   private camera(c: THREE.PerspectiveCamera, dt: number) {
-    const b = this.mine; if (!b) return; const m = this.meta(b.kind), name = this.cams[this.view]!; c.rotation.order = 'YXZ'; const fov = useStore.getState().settings.fov
+    const b = this.mine; if (!b) return; const m = this.meta(b.kind), cabin = this.heroes.some((h) => h.body === b.id), name = cabin ? this.cams[this.view]! : 'chase'; if (cabin && !this.cabin && this.view) this.e.glide(0.9); this.cabin = cabin; c.rotation.order = 'YXZ'; const fov = useStore.getState().settings.fov
     if (name === 'chase') { const big = b.kind === 'bus', D = (big ? 11.5 : b.kind === 'cab' ? 6.4 : 5) * this.dist, H = big ? 3.6 : 1.75, a = b.h + this.yaw, cp = Math.cos(this.pitch), fx = Math.sin(a) * cp, fz = -Math.cos(a) * cp, px = b.x, pz = b.z, py = H - 0.15 + b.y, free = this.e.walls.ray(px, pz, -Math.sin(a), Math.cos(a), D + 0.6) - 0.5, d = Math.max(big ? 6.2 : 3, Math.min(D, free)); this.camD += (d - this.camD) * (1 - Math.exp(-dt * (d < this.camD ? 14 : 3))); c.position.set(px - fx * this.camD, Math.max(0.4, py - Math.sin(this.pitch) * this.camD), pz - fz * this.camD); c.rotation.set(this.pitch, -a, 0) }
     else { const p = m.points[name]!; E3.set(b.pitch, Math.PI - b.h, b.bank); M.compose(P.set(b.x, b.y, b.z), Q.setFromEuler(E3), ONE); this.camP.set(p[0], p[1], p[2]).applyMatrix4(M); c.position.copy(this.camP); c.rotation.set(this.pitch + b.pitch * -0.5, -(b.h + this.yaw), b.bank * 0.5) }
     const f = fov + (this.view ? 6 : 2) + Math.min(6, Math.abs(b.v) * 0.45); if (Math.abs(c.fov - f) > 0.05) { c.fov += (f - c.fov) * (1 - Math.exp(-dt * 3)); c.updateProjectionMatrix() } c.updateMatrixWorld()
   }
-  private camD = 8
+  private camD = 8; /** is the detailed inside on show? */ private cabin = false
 }
 const M2 = new THREE.Matrix4(), Q2 = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0)

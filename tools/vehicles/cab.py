@@ -237,7 +237,38 @@ def build():
     put_wheels(M, [(ty, "rubber", None), (rm, "trim_gloss", "#b9bcc0"), (dark, "trim", "#101010"), (hubcap(.050, .066, .016, 20), "metal_chrome", None)], WF, WR, TRK, TRK, RT)
     interior(M, uv)
     M.info = dict(length=4.58, width=2.04, bodyWidth=1.78, height=1.90, wheelbase=WR - WF, track=2 * TRK, wheelRadius=RT, steeringAxis=[0, 0, 1])
-    return M, {"trim_print": at, "emit_head": tex.head_lens(), "emit_sign": taxi_sign(), "emit_meter": (fare(), fare())}
+    return M, {"trim_print": at, "emit_dial": (at, at), "emit_head": tex.head_lens(), "emit_sign": taxi_sign(), "emit_meter": (fare(), fare())}
+
+
+def window_linings(M, I, c):
+    """returns between glass and lining, and solid windscreen pillars: at lining depth the screen and door openings
+    overlap, so the offset skin alone leaves no pillar between them"""
+    wsp = lambda x, z: B.front(x, z, y0=-1.5)
+    for w, pl, mir in ((WSC, wsp, 0), (WD1, lambda y, z: B.side(y, z), 1), (WD2, lambda y, z: B.side(y, z), 1)):
+        q = simplify_path(np.c_[offset2(w, .004), 0 * w[:, 0]], .001, True)[:, :2]
+        P = pl(q[:, 0], q[:, 1])
+        N = B.normal(P)
+        Po, Pi = P - N * .011, P - N * .042
+        m = len(P)
+        n = unit(np.cross(np.roll(Pi, -1, 0) - np.roll(Pi, 1, 0), Po - Pi))
+        if ((Pi.mean(0) - Pi) * n).sum() < 0:
+            n = -n
+        i, j = np.arange(m), (np.arange(m) + 1) % m
+        g = fix(Geo(np.r_[Pi, Po], np.r_[np.c_[i, j, m + j], np.c_[i, m + j, m + i]], np.r_[n, n]))
+        M.add(both(g) if mir else g, "trim", I, c)
+    z = np.linspace(1.09, 1.61, 12)
+    a = wsp(.700 - (z - 1.128) * .254 + .001, z)
+    d = B.side(np.interp(z, [1.09, 1.118, 1.438, 1.580, 1.61], [-.925, -.905, -.640, -.480, -.450]) + .001, z)
+    na, nd = B.normal(a), B.normal(d)
+    k = np.interp(z, [1.09, 1.40, 1.52, 1.61], [.043, .043, .038, .034])[:, None]      # sinks behind the roof lining at the top
+    P, N = [a - na * .010], [unit(d - a) * -1]
+    for u in np.linspace(0, 1, 7):
+        q = B.project(a * (1 - u) + d * u, it=8)
+        n = B.normal(q)
+        P.append(q - n * k)
+        N.append(-n)
+    P.append(d - nd * .010), N.append(unit(d - a))
+    M.add(both(fix(grid(np.stack(P), np.stack(N)))), "trim", I, c)
 
 
 def interior(M, uv):
@@ -246,6 +277,7 @@ def interior(M, uv):
     g = inner_skin(B, .040, cuts, .30, h=.032, extra=lambda P: np.maximum(P[:, 2] - 1.035, np.minimum(P[:, 1] + 1.02, 1.80 - P[:, 1])))
     g.C = np.where((g.V[:, 2] > 1.09)[:, None], lin("#b9b5aa"), lin("#2b2d30"))
     M.add(g, "trim", I)
+    window_linings(M, I, "#b9b5aa")
     M.add(rbox(1.60, 2.75, .02, .005, at=(0, .35, .315)), "trim", I, "#17181a")
     M.add(rbox(1.60, .04, .72, .01, at=(0, -1.02, .68)), "trim", I, "#111214")
     # dash: long shelf with a hooded binnacle on the right

@@ -4,7 +4,7 @@
  */
 import { FRONT, PARTY, REAR, SIDE, type Building, type StyleName } from './city'
 import { clamp, hash3, mulberry, pick, type Rand } from './random'
-import { FASCIAS, PAINTS, SHOP_KINDS, STREET_MIX, type ShopTag } from '../config/shops'
+import { PAINTS, SHOPS, SHOP_KINDS, STREET_MIX, type ShopTag } from '../config/shops'
 
 export const PAVE_Y = 0.12
 
@@ -122,14 +122,15 @@ export function planBuilding(b: Building, streets: string[]): Plan {
     if (run.type !== FRONT || !run.bays || run.bw < 1.9) return
     const st = run.street >= 0 ? streets[run.street]! : ''
     const share = COMMERCIAL.has(st) ? 1 : b.style === 'modern' || b.style === 'glass' ? 0.45 : 0.62
-    let k = 0
+    let k = 0, last = -1
     while (k < run.bays) {
       const want = Math.max(1, Math.round((5.5 + rnd() * 6) / run.bw)), left = run.bays - k
-      const c = left <= want + 1 && left * run.bw < 13 ? left : Math.min(want, left)
+      let c = left <= want + 1 && left * run.bw < 13 ? left : Math.min(want, left)
       if (rnd() < share && ground > 2.8) {
-        const tag = chooseShop(st, rnd), kd = SHOP_KINDS[tag]
-        const paint = plan.shopKind === U.SHOP_TIMBER ? pick(rnd(), PAINTS) : pick(rnd(), FASCIAS)
-        plan.shops.push({ run: ri, bay: k, n: c, tag, win: pick(rnd(), kd.windows), sign: pick(rnd(), kd.signs), paint: srgb(paint), glow: kd.glow, intensity: 0.75 + rnd() * 0.5, door: c > 2 ? Math.floor(c / 2) : rnd() < 0.5 ? 0 : c - 1, dressed: rnd() < (st === 'Regent Street' || st === 'Covent Garden' || st === 'Carnaby Street' ? 0.8 : 0.42) })
+        // never the same shop twice in a row, and no longer front than it has windows to fill
+        const tag = chooseShop(st, rnd), kd = SHOP_KINDS[tag]; let sign = pick(rnd(), kd.shops); if (sign === last) sign = kd.shops[(kd.shops.indexOf(sign) + 1) % kd.shops.length]!; last = sign
+        const shop = SHOPS[sign]!; c = Math.min(c, shop.windows.length + 1); const paint = plan.shopKind === U.SHOP_TIMBER && rnd() < 0.5 ? pick(rnd(), PAINTS) : shop.board
+        plan.shops.push({ run: ri, bay: k, n: c, tag, win: pick(rnd(), shop.windows), sign, paint: srgb(paint), glow: kd.glow, intensity: 0.75 + rnd() * 0.5, door: c > 2 ? Math.floor(c / 2) : rnd() < 0.5 ? 0 : c - 1, dressed: rnd() < (st === 'Regent Street' || st === 'Covent Garden' || st === 'Carnaby Street' ? 0.8 : 0.42) })
       }
       k += c
     }

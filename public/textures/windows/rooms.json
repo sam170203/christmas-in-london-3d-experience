@@ -1,0 +1,183 @@
+{
+ "size": [
+  1.2,
+  2.0
+ ],
+ "depth": 3.0,
+ "box": [
+  3.0,
+  2.95,
+  0.14,
+  0.06
+ ],
+ "drop": 0.3,
+ "layer": [
+  384,
+  640
+ ],
+ "backdropLayer": [
+  192,
+  320
+ ],
+ "layers": 10,
+ "files": [
+  {
+   "first": 0,
+   "count": 10,
+   "colour": "rooms.0.webp",
+   "depth": "rooms.0.d.webp",
+   "backdrop": "rooms.0.b.webp",
+   "lo": {
+    "colour": "rooms.lo.0.webp",
+    "depth": "rooms.lo.0.d.webp",
+    "backdrop": "rooms.lo.0.b.webp"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "room_01",
+   "layer": 0,
+   "theme": "Living room with tree and lamp",
+   "tags": [
+    "home"
+   ],
+   "gain": 1.566,
+   "avg": [
+    0.0833,
+    0.0499,
+    0.0181
+   ]
+  },
+  {
+   "id": "room_02",
+   "layer": 1,
+   "theme": "Half-drawn curtains",
+   "tags": [
+    "home"
+   ],
+   "gain": 0.919,
+   "avg": [
+    0.1978,
+    0.0926,
+    0.0405
+   ]
+  },
+  {
+   "id": "room_03",
+   "layer": 2,
+   "theme": "Office with desk lamps, working late",
+   "tags": [
+    "office"
+   ],
+   "gain": 1.071,
+   "avg": [
+    0.09,
+    0.0915,
+    0.086
+   ]
+  },
+  {
+   "id": "room_04",
+   "layer": 3,
+   "theme": "Drawing room under a chandelier",
+   "tags": [
+    "home",
+    "grand"
+   ],
+   "gain": 1.133,
+   "avg": [
+    0.1208,
+    0.0781,
+    0.0366
+   ]
+  },
+  {
+   "id": "room_05",
+   "layer": 4,
+   "theme": "Study lined with books",
+   "tags": [
+    "home",
+    "book"
+   ],
+   "gain": 1.486,
+   "avg": [
+    0.098,
+    0.0509,
+    0.0199
+   ]
+  },
+  {
+   "id": "room_06",
+   "layer": 5,
+   "theme": "Hotel room",
+   "tags": [
+    "hotel"
+   ],
+   "gain": 1.023,
+   "avg": [
+    0.1517,
+    0.0866,
+    0.0314
+   ]
+  },
+  {
+   "id": "room_07",
+   "layer": 6,
+   "theme": "Venetian blinds with the light on",
+   "tags": [
+    "plain",
+    "office"
+   ],
+   "gain": 1.048,
+   "avg": [
+    0.1622,
+    0.0804,
+    0.0205
+   ]
+  },
+  {
+   "id": "room_08",
+   "layer": 7,
+   "theme": "Dim room, door ajar to a lit hall",
+   "tags": [
+    "plain",
+    "dim"
+   ],
+   "gain": 0.833,
+   "avg": [
+    0.1577,
+    0.1211,
+    0.0918
+   ]
+  },
+  {
+   "id": "room_09",
+   "layer": 8,
+   "theme": "Candle arch and paper star on the sill",
+   "tags": [
+    "home"
+   ],
+   "gain": 1.803,
+   "avg": [
+    0.0904,
+    0.0352,
+    0.0129
+   ]
+  },
+  {
+   "id": "room_10",
+   "layer": 9,
+   "theme": "Kitchen table under a pendant",
+   "tags": [
+    "home"
+   ],
+   "gain": 1.247,
+   "avg": [
+    0.1069,
+    0.0689,
+    0.0288
+   ]
+  }
+ ]
+}

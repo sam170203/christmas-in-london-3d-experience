@@ -145,7 +145,7 @@ export class Engine {
     G.uPx.value = G.uResolution.value.y / (2 * Math.tan((cam.fov * Math.PI) / 360))
     this.shadows.begin(); for (const y of this.systems) y.update(dt, this); this.shadows.end()
     G.uVolGain.value = this.volBase * this.volGain
-    this.stream.update(cam); this.hangings.update(cam); this.furniture.update(cam); this.landmarks.update(cam.position); this.trees.update(cam.position)
+    this.stream.update(cam); this.hangings.update(cam); this.furniture.update(cam); this.landmarks.update(cam.position, 17.5 * 60 + G.uTime.value / 60); this.trees.update(cam.position)
     // One mirror: the wet street while there is a street to see, the Thames once you stand at its edge or above it.
     G.uMirrorY.value = this.mirrorLevel()
     this.fade = this.fadeTo > this.fade ? Math.min(this.fadeTo, this.fade + dt * this.fadeK) : Math.max(this.fadeTo, this.fade - dt * this.fadeK); this.pipeline.grade.uFade.value = this.flash > 0 ? 0.85 : this.fade * this.fade * (3 - 2 * this.fade); this.flash -= dt

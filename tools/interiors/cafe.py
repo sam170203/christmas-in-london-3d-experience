@@ -414,7 +414,7 @@ def candle_(x, y, z, h=.09, holder=True):
 
 def sprig(x, y, z, s, r):
     quad(s, s, fir_(), (x, y, z + .012), (-84, 0, r), nm='leaf')
-    for k in range(3):
+    for k in range(2):
         ball(.006, pal('#b3101c', True), (x + .012 * math.cos(k * 2), y + .012 * math.sin(k * 2), z + .014), 6)
 
 
@@ -448,7 +448,7 @@ def garland(pts, w=.22, bulbs=.11, baub=.42, seed=0, col=('#b3101c', '#d9a441'))
         uv = np.stack([np.repeat(L / (w / .36 * 2) + k * .37, 2), np.tile([0, 1], len(P))], 1)
         mesh('leaf', V, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(len(P) - 1)], garl_(), None, uv)
     em = pm('emit_fairy', '#ffbe6e', 1, emit=26)
-    for s in np.arange(.04, L[-1], bulbs * 1.6):
+    for s in np.arange(.04, L[-1], bulbs * 1.8):
         c = np.array([np.interp(s, L, P[:, i]) for i in range(3)]) + q.normal(0, 1, 3) * w * .23
         bulb_(c, .0095, em)
     for s in np.arange(.2, L[-1], baub):

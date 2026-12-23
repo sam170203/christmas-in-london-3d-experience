@@ -17,6 +17,7 @@ ap.add_argument('--scale', type=float, default=None)
 ap.add_argument('--samples', type=int, default=None)
 ap.add_argument('--threads', type=int, default=2)
 ap.add_argument('--crop', default=None)
+ap.add_argument('--depth-only', action='store_true')
 ap.add_argument('--nodepth', action='store_true')
 ap.add_argument('--skip-done', action='store_true')
 a = ap.parse_args()
@@ -38,6 +39,11 @@ for i in ids:
         core.bake_modifiers()
         t1 = time.time()
         m1 = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+        if a.depth_only:
+            d, rear = [core.render_depth(f'{S}/exr/{i}_{os.getpid()}_d.exr', core.SPEC, sc, a.threads, rear=r) for r in (False, True)]
+            Image.fromarray(post.pack_depth(post.depth8(d), core.SPEC.w, core.SPEC.depth, rear=rear)).save(f'{S}/final/{i}.d.png')
+            print('DEPTH', i, f'{time.time() - t0:.0f}s', flush=True)
+            continue
         lin = core.render_color(f'{S}/exr/{i}_{os.getpid()}.exr', core.SPEC, sp, sc, a.threads)
         t2 = time.time()
         img, white, avg = post.finish(lin, w.get('exposure', 1.0), w.get('glow', .10), scale=sc, sat=w.get('sat', 1.0), white=w.get('white'))

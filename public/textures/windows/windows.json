@@ -1,0 +1,79 @@
+{
+ "size": [
+  3.2,
+  2.6
+ ],
+ "depth": 2.4,
+ "box": [
+  2.4,
+  2.36,
+  0.16,
+  0.28
+ ],
+ "drop": 0.1,
+ "layer": [
+  768,
+  624
+ ],
+ "backdropLayer": [
+  384,
+  312
+ ],
+ "layers": 2,
+ "files": [
+  {
+   "first": 0,
+   "count": 2,
+   "colour": "windows.0.webp",
+   "depth": "windows.0.d.webp",
+   "backdrop": "windows.0.b.webp",
+   "lo": {
+    "colour": "windows.lo.0.webp",
+    "depth": "windows.lo.0.d.webp",
+    "backdrop": "windows.lo.0.b.webp"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "win_01",
+   "layer": 0,
+   "theme": "Couture coats beneath cut-paper snow",
+   "tags": [
+    "luxury",
+    "fashion"
+   ],
+   "gain": 1.544,
+   "avg": [
+    0.1291,
+    0.082,
+    0.0492
+   ],
+   "names": [
+    "Pemberton & Vale",
+    "Marlow & Finch"
+   ],
+   "fascia": "#0b1626"
+  },
+  {
+   "id": "win_02",
+   "layer": 1,
+   "theme": "Toy shop with train, teddy bears and nutcrackers",
+   "tags": [
+    "toy",
+    "luxury"
+   ],
+   "gain": 1.646,
+   "avg": [
+    0.132,
+    0.072,
+    0.0387
+   ],
+   "names": [
+    "Hartley's Toys",
+    "The Tin Soldier"
+   ],
+   "fascia": "#7a0f16"
+  }
+ ]
+}

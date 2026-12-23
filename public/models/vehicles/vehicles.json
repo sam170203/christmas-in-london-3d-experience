@@ -385,6 +385,7 @@
      "emit_blind_side",
      "emit_brake",
      "emit_dash",
+     "emit_dial",
      "emit_fairy",
      "emit_head",
      "emit_indicator",
@@ -429,9 +430,9 @@
     "lod2": "bus.lod2.glb"
    },
    "bytes": {
-    "lod0": 1285188,
-    "lod1": 79456,
-    "lod2": 35656
+    "lod0": 1283144,
+    "lod1": 79448,
+    "lod2": 35364
    },
    "lightScale": 1.6
   },
@@ -554,13 +555,14 @@
     ]
    },
    "triangles": {
-    "lod0": 54972,
+    "lod0": 55568,
     "lod1": 4345,
     "lod2": 600
    },
    "materials": {
     "lod0": [
      "emit_brake",
+     "emit_dial",
      "emit_head",
      "emit_indicator",
      "emit_interior",
@@ -596,7 +598,7 @@
     "lod2": "cab.lod2.glb"
    },
    "bytes": {
-    "lod0": 507328,
+    "lod0": 511736,
     "lod1": 49224,
     "lod2": 14056
    }
@@ -721,6 +723,7 @@
    "materials": {
     "lod0": [
      "emit_brake",
+     "emit_dial",
      "emit_fairy",
      "emit_head",
      "emit_indicator",
@@ -754,7 +757,7 @@
     "lod2": "car.lod2.glb"
    },
    "bytes": {
-    "lod0": 634240,
+    "lod0": 632944,
     "lod1": 59764,
     "lod2": 14820
    }

@@ -2,7 +2,7 @@
 import { MeshBuilder, type MeshArrays } from './meshBuilder'
 import { FRONT, M, PARTY, PAVE_Y, REAR, SIDE, U, planBuilding, runPoint, windowLit, type Plan, type Run, type Shop } from './layout'
 import { hash3, mulberry } from './random'
-import { SHOP_KINDS } from '../config/shops'
+import { SHOPS } from '../config/shops'
 import type { Building } from './city'
 import { ShapeUtils, Vector2 } from 'three'
 
@@ -172,7 +172,7 @@ const paintOf = (h: number): [number, number, number] => { const P: [number, num
 
 function emitShop(plan: Plan, un: Units, c: Chord, k: number, sh: Shop, ground: number, bulbs: number[], hv: number) {
   const base = plan.shopKind, d = DEF[base]!, door = k - sh.bay === sh.door, mid = c.w / 2, sx = c.w / d[0], sy = ground / d[1]
-  const wins = SHOP_KINDS[sh.tag].windows, win = k === sh.bay ? sh.win : wins[Math.floor(hv * wins.length) % wins.length]!
+  const wins = SHOPS[sh.sign]!.windows, win = wins[(wins.indexOf(sh.win) + k - sh.bay) % wins.length]!
   un.add(base + (door ? 4 : 0), c, mid, 0, 0, sx, sy, 1, [hv, sh.intensity, win, plan.tone], sh.paint)
   const stone = base === U.SHOP_STONE || base === U.SHOP_ARCH
   if (k - sh.bay === Math.floor((sh.n - 1) / 2)) {

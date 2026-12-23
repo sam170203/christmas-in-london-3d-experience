@@ -10,10 +10,12 @@ export INTERIORS_SCRATCH=/tmp/christmas-in-london/interiors      # caches, never
 #   $INTERIORS_SCRATCH/fonts_npm : npm install of the @fontsource packages listed below
 python3 render.py win_01                       # quick preview -> $INTERIORS_SCRATCH/prev
 python3 render.py --final win_01 --scale .75 --samples 40     # linear render, empty set, depth -> .../final
-python3 pack.py                                # grade + write public/textures/windows and public/textures/rooms
+python3 pack.py                                # grade + write public/textures/windows (windows.* and rooms.*)
+node view.mjs $MODULES windows 0,3,7 out.png   # look at the strips at 0, 30, 60 degrees (MODULES: folder with playwright)
 python3 screens.py --samples 40                # public/textures/screens
 python3 signs.py                               # public/textures/signs.webp + signs.json
 python3 cafe.py build && python3 cafe.py look && python3 cafe.py bake 48 && python3 cafe.py export
+node compress.mjs $MODULES $INTERIORS_SCRATCH/cafe/raw.glb public/models/interiors/cafe.glb   # @gltf-transform/{core,extensions,functions}, sharp, meshoptimizer
 ```
 `lib/` holds the prop library (`lib/props`), materials (`mats.py`), clothed figures (`figure.py`), depth packing and grading
 (`post.py`). A set is one function in `sets/` with an `@window` or `@room` line above it. To add one, copy a function, give it
@@ -26,6 +28,7 @@ Floor, sides and ceiling taper by fixed amounts (`box`, `drop` in the json) so t
 `windows.json` / `rooms.json`: `layer` = [width, height] of one layer, `files` = strips with `first` and `count`,
 `items[]` = `id`, `layer` (index over all strips), `theme`, `tags`, `gain`, `avg`, and for windows `names` and `fascia`.
 Layers are stacked top to bottom, at most 13 to a file so that no image is taller than 8192.
+`files[].lo` names the same strips at half size.
 
 | file | content |
 |---|---|

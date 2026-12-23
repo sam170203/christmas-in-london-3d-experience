@@ -434,7 +434,7 @@ def seat(M, x, y, z, w=.50, d=.50, hb=.58, lean=12, c="#222", mat="trim_gloss", 
 def dial_face(M, uvr, at, r, node="interior", tilt=7, ring="metal_chrome"):
     d = dome(r, .001, 28, 1, "y", 1)
     d.UV = np.stack([uvr[0] + (uvr[2] - uvr[0]) * (.5 - d.V[:, 0] / (2 * r)), uvr[1] + (uvr[3] - uvr[1]) * (.5 - d.V[:, 2] / (2 * r))], 1)
-    M.add(d.rot("x", tilt).move(at), "trim_print", node)
+    M.add(d.rot("x", tilt).move(at), "emit_dial", node)        # printed face, softly lit from behind
     if ring:
         M.add(ring_torus(r * 1.04, .004, 28, 6, "y").rot("x", tilt).move(A(at) + [0, .003, 0]), ring, node)
 

@@ -378,7 +378,7 @@ def build():
     M.add(fol.move(0, q[1] - .022, .612), "trim")
     M.add(bl.move(0, q[1] - .022, .612), "emit_fairy")
     M.info = dict(length=3.05, width=1.41, height=1.35, wheelbase=WR - WF, track=2 * TRK, wheelRadius=RT, steeringAxis=[0, 0, 1])
-    return M, {"trim_print": at, "emit_head": tex.head_lens()}
+    return M, {"trim_print": at, "emit_dial": (at, at), "emit_head": tex.head_lens()}
 
 
 def badge():
@@ -438,7 +438,7 @@ def interior(M, uv, s):
         d.UV = np.stack([.5 - d.V[:, 0] / (2 * r), .5 - d.V[:, 2] / (2 * r)], 1)
         u = uv[k]
         d.UV = np.stack([u[0] + (u[2] - u[0]) * d.UV[:, 0], u[1] + (u[3] - u[1]) * d.UV[:, 1]], 1)
-        M.add(d.rot("x", 7).move(x, -.638, z), "trim_print", I)
+        M.add(d.rot("x", 7).move(x, -.638, z), "emit_dial", I)
         M.add(ring_torus(r * 1.04, .005, 32, 8, "y").rot("x", 7).move(x, -.634, z), "metal_chrome", I)
     gauge(0, .832, .070, "dial")
     gauge(-.128, .815, .036, "dial2")

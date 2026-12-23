@@ -86,7 +86,17 @@ def pack_depth(d8, opening_w=3.2, depth=2.4, tmax=.34, rear=None):
     T = cv2.resize(T, (W, H), interpolation=cv2.INTER_NEAREST)
     if rear is not None:                    # never thicker than the thing really is
         R = cv2.dilate(rear.astype(np.float32), np.ones((3, 3), np.uint8)) * depth
-        T = np.where(R > 0, np.minimum(T, np.maximum(R - D, .012)), np.minimum(T, .03))
+        t = np.where(R > 0, np.maximum(R - D, .012), .03)
+        # a big gap means a second object stands behind this one: borrow the thickness from the nearest honest pixel of the same surface
+        bad = (t > .42) | wall
+        _, lab = cv2.distanceTransformWithLabels(bad.astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+        good = np.zeros(lab.max() + 1, np.int64)
+        idx = np.flatnonzero(~bad)
+        good[lab.ravel()[idx]] = idx
+        near_ = good[lab]
+        same = np.abs(D.ravel()[near_] - D) < .15
+        t = np.where(bad, np.where(same, t.ravel()[near_], .10), t)
+        T = np.minimum(T, t)
     G = np.round(T / .5 * 255 / 4) * 4
     G[wall] = 255
     # cone ratios on a coarse grid, conservative

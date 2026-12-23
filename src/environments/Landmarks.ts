@@ -4,8 +4,8 @@ import { dressModel } from '@/render/tri'
 import type { CollisionWorld } from '@/world/collide'
 import { LAYER } from '@/render/pipeline'
 
-export interface LandmarkMeta { file: string; tris: number; position?: [number, number, number]; yaw?: number; lightMap?: string; lightScale?: number; lightMapIntensity?: number; lod1?: string; lod1LightMap?: string; lod1LightScale?: number; collision?: { poly: [number, number][]; height?: number }[]; viewpoints?: { pos: number[]; look: number[] }[]; bounds: { min: number[]; max: number[] }; kit?: boolean; title?: string }
-interface L { id: string; m: LandmarkMeta; root: THREE.Group; hi?: THREE.Object3D; lo?: THREE.Object3D; busyHi?: boolean; busyLo?: boolean; r: number; near: number }
+export interface LandmarkMeta { dial?: { sides: Record<string, [number, number, number]> }; file: string; tris: number; position?: [number, number, number]; yaw?: number; lightMap?: string; lightScale?: number; lightMapIntensity?: number; lod1?: string; lod1LightMap?: string; lod1LightScale?: number; collision?: { poly: [number, number][]; height?: number }[]; viewpoints?: { pos: number[]; look: number[] }[]; bounds: { min: number[]; max: number[] }; kit?: boolean; title?: string }
+interface L { id: string; m: LandmarkMeta; root: THREE.Group; hi?: THREE.Object3D; lo?: THREE.Object3D; busyHi?: boolean; busyLo?: boolean; r: number; near: number; hands?: { o: THREE.Object3D; axis: THREE.Vector3; hour: boolean }[] }
 /** Monuments: a light version is always there on the skyline, the full one arrives as you walk up to it. */
 export class Landmarks {
   readonly root = new THREE.Group(); private list: L[] = []; meta: Record<string, LandmarkMeta> = {}; onLoad: ((id: string, o: THREE.Object3D) => void) | null = null
@@ -26,12 +26,14 @@ export class Landmarks {
       const [g, t] = await Promise.all([loadModel(this.base + 'models/landmarks/' + file), lm ? new THREE.TextureLoader().loadAsync(this.base + 'models/landmarks/' + lm) : null])
       if (t) { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace }
       const o = dressModel(g.scene, t ? { lightmap: t, lightScale: (scale ?? 1) * 1.0 } : {}); o.traverse((n) => { if (!hi && l.m.lod1) n.layers.enable(LAYER.MAIN) })
-      if (hi) l.hi = o; else l.lo = o; l.root.add(o); this.onLoad?.(l.id, o)
+      if (hi) l.hi = o; else l.lo = o; if (l.m.dial) o.traverse((n) => { const q = /^hand_(hour|minute)_([nesw])$/.exec(n.name); if (q) (l.hands ??= []).push({ o: n, axis: new THREE.Vector3(...l.m.dial!.sides[q[2]!]!), hour: q[1] === 'hour' }) }); l.root.add(o); this.onLoad?.(l.id, o)
     } catch (e) { console.warn('landmark', l.id, e) }
   }
   pending(x: number, z: number) { return this.list.some((l) => { const d = Math.hypot(l.root.position.x - x, l.root.position.z - z); return (!l.lo && d < 1500) || (d < l.near && l.m.lod1 && !l.hi) }) }
-  update(p: THREE.Vector3) {
+  /** `minutes` past midnight, for the great clock */
+  update(p: THREE.Vector3, minutes = 17.5 * 60) {
     for (const l of this.list) {
+      for (const h of l.hands ?? []) h.o.quaternion.setFromAxisAngle(h.axis, -(h.hour ? minutes / 720 : minutes / 60) * Math.PI * 2)
       const d = Math.hypot(l.root.position.x - p.x, l.root.position.z - p.z), near = d < l.near && !!l.m.lod1
       if (!l.lo && !l.busyLo && d < 1500) void this.load(l, false)
       if (near && !l.hi && !l.busyHi) void this.load(l, true)

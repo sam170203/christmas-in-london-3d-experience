@@ -393,6 +393,8 @@ os.makedirs(OUT, exist_ok=True)
 from shapely.geometry.polygon import orient
 # exterior rings counter-clockwise (map view), holes clockwise: the inside is always on the left of the direction of travel
 rings = lambda g: [[int(round(v*100)) for c in r.coords[:-1] for v in (c[0], -c[1])] for p in map(orient, parts(g)) for r in [p.exterior, *p.interiors]]
+# the Queen's Walk is mapped as an area, not a path
+W.append(dict(p=[1082, 625, 1077, 646, 1073, 667, 1069, 689, 1066, 711, 1063, 733, 1060, 755, 1057, 776, 1054, 798, 1051, 820, 1049, 842, 1045, 856, 1040, 866, 1039, 880], t=2, w=5))
 city = dict(v=1, streets=streets, styles=STY, buildings=out, lamps=[[round(a, 2), round(-b, 2), round(c, 3)] for a, b, c in lamps],
             points={k: [[round(p.x, 2), round(-p.y, 2)] for p in v] for k, v in pts.items() if k not in ('crossing', 'street_lamp')},
             crossings=[[round(a, 2), round(-b, 2), round(c, 3), w] for a, b, c, w in cross], roads=G, walks=W,

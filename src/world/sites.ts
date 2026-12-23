@@ -50,6 +50,8 @@ export function planSites(city: City): SitePlan {
   // Tower Bridge: by the river at Potters Fields
   lane('towerbridge', 1956, 284, 2016, 316, 3.0, 4.4, [1])
   for (const [site, x, z, yaw] of [['regent', -297, -150.5, -1.9], ['regent', -392, -286, 1.2], ['oxford', -452, -590, 3.1], ['oxford', -140, -633, 3.1], ['piccadilly', 30, 27, -0.6], ['trafalgar', 520, 196, -1.4], ['covent', 772, -232, 2.4], ['towerbridge', 2076, 338, 2.6], ['southbank', 1150, 474, -0.8]] as [string, number, number, number][]) for (const [ox, oz] of [[0, 0], [1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5], [2.5, 2.5], [-2.5, -2.5], [2.5, -2.5], [-2.5, 2.5], [4, 0], [-4, 0], [0, 4], [0, -4], [6, 0], [-6, 0], [0, 6], [0, -6], [8, 3], [-8, 3], [8, -3], [-8, -3]]) if (put(site, x + ox!, z + oz!, yaw, CHESTNUT)) break
+  // both banks of the river: bulbs strung from lamp to lamp
+  { const d = city.lamps.filter((l) => l[2] > 8); for (let i = 1; i < d.length; i++) { const a = d[i - 1]!, b = d[i]!; if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 29) festoons.push([a[0], 3.42, a[1], b[0], 3.42, b[1]]) } }
   const [tx, tz] = sq(-4.4, 69.5), troupes: Troupe[] = [
     { id: 'carols', kind: 'choir', x: tx, z: tz, h: Math.PI - NG.yaw, sound: 'carol_choir', radius: 62, audience: 22, text: 'Listen to the carols' },
     { id: 'violin', kind: 'violin', x: 797, z: -176, h: 0.85, sound: 'busker_violin', radius: 42, audience: 12, text: 'Listen for a while' },
@@ -79,6 +81,9 @@ export function siteLights(city: City): DecorLight[] {
   for (const s of p.stalls) { const c = s.kind === 'cart_chestnut', f = c ? 0.5 : 1.25; out.push({ x: s.x + Math.sin(s.yaw) * f, y: c ? 1.1 : 2.1, z: s.z + Math.cos(s.yaw) * f, i: c ? 6 : 13, c: AMBER }) }
   for (const [ax, y, az, bx, , bz] of p.festoons) out.push({ x: (ax + bx) / 2, y: y - 0.3, z: (az + bz) / 2, i: 5, c: AMBER })
   for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; out.push({ x: CAROUSEL.x + Math.sin(a) * 2.3, y: 3.3, z: CAROUSEL.z + Math.cos(a) * 2.3, i: 11, c: AMBER }, { x: CAROUSEL.x + Math.sin(a) * 5.2, y: 3.2, z: CAROUSEL.z + Math.cos(a) * 5.2, i: 7, c: AMBER }) }
+  // inside Covent Garden Market: globe lamps down both halls and the middle avenue (model space, turned like the building)
+  for (const lz of [-15.7, 0, 15.7]) for (let lx = -29; lx < 29; lx += 5.8) { const c = Math.cos(0.62134), n = Math.sin(0.62134); out.push({ x: 830.4 + lx * c + lz * n, y: lz ? 4.6 : 3.8, z: -215.7 - lx * n + lz * c, i: lz ? 20 : 12, c: AMBER }) }
+  for (const lz of [-33, 33]) for (let lx = -36; lx < 40; lx += 6) { const c = Math.cos(0.62134), n = Math.sin(0.62134); out.push({ x: 830.4 + lx * c + lz * n, y: 3.6, z: -215.7 - lx * n + lz * c, i: 9, c: AMBER }) }
   const s = p.screen; let L = 0; for (let i = 2; i < s.length; i += 2) L += Math.hypot(s[i]! - s[i - 2]!, s[i + 1]! - s[i - 1]!)
   let at = 0; for (let i = 2; i < s.length; i += 2) { const ax = s[i - 2]!, az = s[i - 1]!, ex = s[i]! - ax, ez = s[i + 1]! - az, l = Math.hypot(ex, ez), m = Math.max(1, Math.round(l / 5)); for (let k = 0; k < m; k++) { const t = (k + 0.5) / m; for (const y of [9, 16]) out.push({ x: ax + ex * t - (ez / l) * 2.2, y, z: az + ez * t + (ex / l) * 2.2, i: (150 * l) / m / Math.max(L, 1) * 3, c: (Math.floor((at + l * t) / 9) & 1) ? BLUE : [1, 0.86, 0.8] }) } at += l }
   return out
