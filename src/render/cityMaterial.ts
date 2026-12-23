@@ -42,6 +42,19 @@ ${RELIEF_GLSL}
 vec3 scene(highp sampler2DArray C, highp sampler2DArray B, highp sampler2DArray D, float ly, vec2 uv, vec2 gx, vec2 gy, vec3 vt, vec2 size, vec4 box, float drop, float far){
   float d=distance(vWP,cameraPosition), k=smoothstep(far*0.7,far,d); vec3 c=vec3(0.0); if(k>0.0) c=textureGrad(C,vec3(uv.x,1.0-uv.y,ly),gx*vec2(1.0,-1.0),gy*vec2(1.0,-1.0)).rgb*0.9;
   if(k<1.0){ float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715)))); c=mix(reliefWindow(C,B,D,ly,uv,gx,gy,vec3(vt.xy,-vt.z),size,box,drop,j),c,k); } return c; }
+/** through the door of a shop: shelves of things down both sides, lamps in the ceiling, the back of the window's own set */
+vec3 shopInside(vec2 uv, vec3 vt, float seed, float win){
+  vec3 p=vec3((uv.x-0.5)*1.9,uv.y*2.9,0.0), v=vec3(vt.xy,max(vt.z,0.05)), W=vec3(2.6,3.3,5.4);
+  vec3 t=(mix(vec3(-W.x,0.0,0.0),W,step(0.0,v))-p)/v; float m=min(t.x,min(t.y,t.z)); vec3 q=p+v*m, a, warm=vec3(1.0,0.80,0.55), e=vec3(0.0); float near=smoothstep(34.0,10.0,distance(vWP,cameraPosition));
+  float pool=0.30+0.85*exp(-pow((fract(q.z*0.55)-0.5)*2.6,2.0))*(0.5+0.5*smoothstep(3.2,0.6,abs(q.x)*0.6));
+  if(m==t.y){ if(v.y>0.0){ a=vec3(0.40,0.36,0.30); vec2 g=fract(vec2(q.x*0.5+0.5,q.z*0.55))-0.5; e+=warm*7.0*smoothstep(0.075,0.05,length(g*vec2(1.0,0.9))); } else { float b=h11(floor(q.x*7.0)); a=mix(vec3(0.26,0.145,0.075),vec3(0.36,0.21,0.11),b)*1.1; } }
+  else { bool back=m==t.z; float x=back?q.x:q.z; vec3 wall=mix(vec3(0.16,0.20,0.17),mix(vec3(0.34,0.24,0.16),vec3(0.30,0.12,0.11),step(0.5,h11(seed+3.0))),step(0.35,h11(seed+1.0)));
+    vec2 c=vec2(x*8.0,q.y*2.1), id=floor(c), f=fract(c); float h=h21(id+seed), on=step(f.y,0.30+0.55*h)*step(0.06,f.x)*step(f.x,0.72+0.25*h)*step(0.08,f.y)*step(0.3,q.y)*step(q.y,2.4)*step(0.12,h);
+    vec3 g=h<0.35?vec3(0.55,0.10,0.10):h<0.5?vec3(0.72,0.55,0.24):h<0.68?vec3(0.12,0.28,0.20):h<0.84?vec3(0.70,0.64,0.54):vec3(0.14,0.18,0.32);
+    a=mix(wall,vec3(0.36,0.23,0.13),step(f.y,0.08)*step(q.y,2.5)*near); a=mix(a,g,on*0.9*near); a+=vec3(0.10,0.07,0.04)*(1.0-near); pool*=1.25;
+    if(back&&uHasWin>0.5&&win>0.5&&uWinGain[int(win+0.5)].x>-0.5){ vec2 w=uWinGain[int(win+0.5)]; e+=textureLod(uWinB,vec3(q.x/(2.0*W.x)+0.5,1.0-clamp(q.y/W.y,0.0,1.0),w.x),0.5).rgb*w.y*1.1; a*=0.0; } }
+  return (e+a*warm*pool*0.95)*(0.75+0.5*h11(seed+5.0))*mix(1.0,0.5,smoothstep(2.35,2.6,p.y));
+}
 void ashlar(vec2 w, float bh, float bw, float groove, inout vec3 alb, inout vec3 nt, inout float ao){
   float r=floor(w.y/bh); vec2 f=vec2(w.x/bw+mod(r,2.0)*0.5,w.y/bh); vec2 id=floor(f); f-=id; vec2 e=min(f,1.0-f)*vec2(bw,bh); float px=max(fwidth(w.x)+fwidth(w.y),1e-4);
   float vis=clamp(1.4-px/groove*0.5,0.0,1.0); float jx=smoothstep(groove,groove*0.35,e.x), jy=smoothstep(groove,groove*0.35,e.y), j=max(jx,jy)*vis;
@@ -76,12 +89,12 @@ const CITY_SURFACE = /* glsl */ `
   if(sid<=13) { surfaceBase(sid,w,vTint,tinted,vData.w); diffuseColor.rgb=gAlb*vColor.rgb*1.275; }
   else if(sid==20||sid==24){ float s=floor(vData.x*997.0)+floor(vUvw.x-1e-4)*17.0; vec2 uv=vec2(fract(vUvw.x-1e-4),vUvw.y); diffuseColor.rgb=vec3(0.012); gRough=0.06; vec3 c;
     float lit=vData.y; vec2 dim=sid==24?vec2(1.6,2.9):vec2(1.25,2.05);
-    if(lit>0.01){ if(uHasRoom>0.5&&sid==20){ float ly=floor(h11(s)*uHasRoom); c=scene(uRoomA,uRoomB,uRoomD,ly,uv,gx,gy,vt,vec2(1.2,2.0),vec4(3.0,2.95,0.14,0.06),0.3,26.0)*uRoomGain[int(ly)]*lit*1.9; } else c=roomColor(uv,dim,vt,s,lit)*(sid==24?1.1:1.15); } else c=vec3(0.010,0.009,0.008)*(0.5+uv.y);
+    if(lit>0.01){ if(sid==20&&vData.z>0.5) c=shopInside(uv,vt,floor(vData.x*997.0),vData.z)*min(lit,1.3); else if(uHasRoom>0.5&&sid==20){ float ly=floor(h11(s)*uHasRoom); c=scene(uRoomA,uRoomB,uRoomD,ly,uv,gx,gy,vt,vec2(1.2,2.0),vec4(3.0,2.95,0.14,0.06),0.3,26.0)*uRoomGain[int(ly)]*lit*1.9; } else c=roomColor(uv,dim,vt,s,lit)*(sid==24?1.1:1.15); } else c=vec3(0.010,0.009,0.008)*(0.5+uv.y);
     gEmit=c*uLamps; }
   else if(sid==21){ diffuseColor.rgb=vec3(0.01); gRough=0.04; float ly=vData.z; vec2 uv=vUvw; vec3 c;
-    if(ly<-0.5){ c=roomColor(uv,vec2(3.2,2.6),vt,floor(vData.x*997.0),0.9)*0.9; }
+    if(ly<-0.5) c=shopInside(uv,vt,floor(vData.x*997.0),0.0)*0.6;
     else if(uHasWin>0.5&&uWinGain[int(ly+0.5)].x>-0.5){ vec2 w=uWinGain[int(ly+0.5)]; c=scene(uWinA,uWinB,uWinD,w.x,uv,gx,gy,vt,vec2(3.2,2.6),vec4(2.4,2.36,0.16,0.28),0.1,48.0)*w.y*vData.y*1.9; }
-    else { c=roomColor(uv,vec2(3.2,2.6),vt,floor(vData.x*997.0),3.2); }
+    else c=shopInside(uv,vt,floor(vData.x*997.0),0.0)*1.1;
     gEmit=c*uLamps; }
   else if(sid==22){ float tw=0.8+0.2*sin(uTime*(1.0+3.0*h21(vLP.xy))+h21(vLP.yz)*40.0); diffuseColor.rgb=vec3(0.02); gEmit=vColor.rgb*1.275*(vData.y>0.0?14.0:0.3)*tw*uLamps; }
   else if(sid==23){ float m=0.0; if(uHasSigns>0.5){ vec2 c=vec2(mod(vData.z,uSignGrid.x),floor(vData.z/uSignGrid.x)); vec2 q=(c+vec2(vUvw.x,1.0-vUvw.y))/uSignGrid; m=texture(uSigns,q).r; } if(m<0.35) discard; diffuseColor.rgb=vec3(0.9,0.66,0.3); gMetal=1.0; gRough=0.3; gEmit=vec3(1.0,0.74,0.42)*vData.y*0.85*smoothstep(0.35,0.6,m)*uLamps; }

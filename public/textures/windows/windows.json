@@ -19,11 +19,11 @@
   384,
   312
  ],
- "layers": 2,
+ "layers": 15,
  "files": [
   {
    "first": 0,
-   "count": 2,
+   "count": 13,
    "colour": "windows.0.webp",
    "depth": "windows.0.d.webp",
    "backdrop": "windows.0.b.webp",
@@ -31,6 +31,18 @@
     "colour": "windows.lo.0.webp",
     "depth": "windows.lo.0.d.webp",
     "backdrop": "windows.lo.0.b.webp"
+   }
+  },
+  {
+   "first": 13,
+   "count": 2,
+   "colour": "windows.1.webp",
+   "depth": "windows.1.d.webp",
+   "backdrop": "windows.1.b.webp",
+   "lo": {
+    "colour": "windows.lo.1.webp",
+    "depth": "windows.lo.1.d.webp",
+    "backdrop": "windows.lo.1.b.webp"
    }
   }
  ],
@@ -74,6 +86,267 @@
     "The Tin Soldier"
    ],
    "fascia": "#7a0f16"
+  },
+  {
+   "id": "win_03",
+   "layer": 2,
+   "theme": "Chocolatier with copper, cocoa and towers of boxes",
+   "tags": [
+    "luxury",
+    "food"
+   ],
+   "gain": 1.653,
+   "avg": [
+    0.1314,
+    0.0717,
+    0.0361
+   ],
+   "names": [
+    "Ashcombe & Rye",
+    "Delafield Chocolatiers"
+   ],
+   "fascia": "#2a130c"
+  },
+  {
+   "id": "win_04",
+   "layer": 3,
+   "theme": "Bookshop: green velvet armchair by lamplight",
+   "tags": [
+    "book",
+    "luxury"
+   ],
+   "gain": 2.06,
+   "avg": [
+    0.0961,
+    0.0545,
+    0.0222
+   ],
+   "names": [
+    "Whitlock & Daughters",
+    "Candlewick Books"
+   ],
+   "fascia": "#14281e"
+  },
+  {
+   "id": "win_05",
+   "layer": 4,
+   "theme": "Perfumer: crystal flacons among roses",
+   "tags": [
+    "luxury",
+    "beauty"
+   ],
+   "gain": 0.945,
+   "avg": [
+    0.2852,
+    0.1452,
+    0.111
+   ],
+   "names": [
+    "Rosalind Thorne",
+    "Maison Everleigh"
+   ],
+   "fascia": "#6d3f45"
+  },
+  {
+   "id": "win_08",
+   "layer": 5,
+   "theme": "Tea merchant: tins, china and rising steam",
+   "tags": [
+    "food",
+    "tea",
+    "luxury"
+   ],
+   "gain": 1.844,
+   "avg": [
+    0.0993,
+    0.0662,
+    0.0318
+   ],
+   "names": [
+    "Quillfeather Tea Co.",
+    "Singleton & Brae"
+   ],
+   "fascia": "#123a34"
+  },
+  {
+   "id": "win_10",
+   "layer": 6,
+   "theme": "Patisserie: cakes under glass and a gingerbread terrace",
+   "tags": [
+    "food",
+    "patisserie",
+    "cafe"
+   ],
+   "gain": 1.565,
+   "avg": [
+    0.1074,
+    0.0863,
+    0.0486
+   ],
+   "names": [
+    "Butterwick Patisserie",
+    "Clementine Bakehouse"
+   ],
+   "fascia": "#4b6a72"
+  },
+  {
+   "id": "win_11",
+   "layer": 7,
+   "theme": "Florist: wreath wall, amaryllis and frosted eucalyptus",
+   "tags": [
+    "florist"
+   ],
+   "gain": 2.09,
+   "avg": [
+    0.0923,
+    0.0538,
+    0.0243
+   ],
+   "names": [
+    "Fern & Hellebore",
+    "Posy Whitlow"
+   ],
+   "fascia": "#24392c"
+  },
+  {
+   "id": "win_13",
+   "layer": 8,
+   "theme": "Cashmere and knitwear: a wall of folded colour",
+   "tags": [
+    "clothing",
+    "cashmere",
+    "luxury"
+   ],
+   "gain": 1.93,
+   "avg": [
+    0.1044,
+    0.0591,
+    0.0291
+   ],
+   "names": [
+    "Loom & Lantern",
+    "Fenella Ashby"
+   ],
+   "fascia": "#3a2a22"
+  },
+  {
+   "id": "win_18",
+   "layer": 9,
+   "theme": "Winter wood: a fox under the stars",
+   "tags": [
+    "luxury",
+    "department"
+   ],
+   "gain": 1.444,
+   "avg": [
+    0.1081,
+    0.0949,
+    0.0985
+   ],
+   "names": [
+    "Winterbourne",
+    "Hawthorne Lane"
+   ],
+   "fascia": "#0e1f1a"
+  },
+  {
+   "id": "win_22",
+   "layer": 10,
+   "theme": "Pub: etched glass and a glowing bar",
+   "tags": [
+    "pub"
+   ],
+   "gain": 1.729,
+   "avg": [
+    0.1166,
+    0.0697,
+    0.0339
+   ],
+   "names": [
+    "The Gilded Stag",
+    "The Lamplighter",
+    "The Robin & Crown"
+   ],
+   "fascia": "#16251c"
+  },
+  {
+   "id": "win_23",
+   "layer": 11,
+   "theme": "Restaurant: candlelit tables",
+   "tags": [
+    "restaurant"
+   ],
+   "gain": 1.728,
+   "avg": [
+    0.1149,
+    0.0703,
+    0.0334
+   ],
+   "names": [
+    "Juniper & Thyme",
+    "Osteria Bellwether"
+   ],
+   "fascia": "#202a26"
+  },
+  {
+   "id": "win_24",
+   "layer": 12,
+   "theme": "Cafe counter: pastry case, espresso machine, pendants",
+   "tags": [
+    "cafe",
+    "food"
+   ],
+   "gain": 1.663,
+   "avg": [
+    0.1065,
+    0.0779,
+    0.04
+   ],
+   "names": [
+    "The Copper Kettle",
+    "Clementine Bakehouse"
+   ],
+   "fascia": "#1f3a33"
+  },
+  {
+   "id": "win_25",
+   "layer": 13,
+   "theme": "Cafe parlour: armchairs, books and a fire",
+   "tags": [
+    "cafe",
+    "book"
+   ],
+   "gain": 2.122,
+   "avg": [
+    0.1056,
+    0.0491,
+    0.0158
+   ],
+   "names": [
+    "Milk & Marmalade",
+    "The Copper Kettle"
+   ],
+   "fascia": "#8a4a1e"
+  },
+  {
+   "id": "win_26",
+   "layer": 14,
+   "theme": "Boutique interior: rails, tree and chandelier",
+   "tags": [
+    "clothing",
+    "luxury"
+   ],
+   "gain": 1.443,
+   "avg": [
+    0.1585,
+    0.0863,
+    0.037
+   ],
+   "names": [
+    "Isolde Wren",
+    "Marlow & Finch"
+   ],
+   "fascia": "#2a1a20"
   }
  ]
 }

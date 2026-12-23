@@ -15,7 +15,7 @@ async function pack(base: string, name: 'windows' | 'rooms', small: boolean) {
 }
 /** Shop windows, the rooms upstairs and the names over the doors. Until they are here the shader makes up simple rooms. */
 export async function loadDioramas(base: string, q: QualityName) {
-  const small = q === 'low' || q === 'medium'; U.uReliefSteps.value = q === 'low' ? 16 : q === 'medium' ? 26 : 40
+  const small = q === 'low'; U.uReliefSteps.value = q === 'low' ? 16 : q === 'medium' ? 30 : 44
   const signs = new THREE.TextureLoader().loadAsync(base + 'textures/signs.webp').then((t) => { t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.anisotropy = 8; t.minFilter = THREE.LinearMipmapLinearFilter; U.uSigns.value = t; U.uHasSigns.value = 1 })
   const windows = pack(base, 'windows', small).then(({ p, a, d, b }) => { U.uWinA.value = a; U.uWinD.value = d; U.uWinB.value = b; for (const i of p.items) U.uWinGain.value[Number(i.id.slice(4))]?.set(i.layer, i.gain); U.uHasWin.value = 1 })
   const rooms = pack(base, 'rooms', true).then(({ p, a, d, b }) => { U.uRoomA.value = a; U.uRoomD.value = d; U.uRoomB.value = b; for (const i of p.items) U.uRoomGain.value[i.layer] = i.gain; U.uHasRoom.value = p.layers })
