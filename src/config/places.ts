@@ -21,6 +21,7 @@ export const PLACES: Place[] = [
 export interface Landmark { id: string; name: string; body: string; x: number; z: number; r: number }
 export const LANDMARKS: Landmark[] = [
   { id: 'eros', name: 'Eros', body: 'He is really Anteros, the god of love returned. London decided long ago that it preferred his brother.', x: 14.8, z: 17.2, r: 13 },
+  { id: 'hungerford', name: 'The Golden Jubilee Footbridge', body: 'Lovers, buskers and people late for the theatre. Stop halfway: there is no better place in London to do nothing at all.', x: 989, z: 451, r: 14 },
   { id: 'nelson', name: "Nelson's Column", body: 'Fifty-two metres of granite. The four bronze lions were cast by Landseer; children have climbed them ever since.', x: 469, z: 255, r: 20 },
   { id: 'gallery', name: 'The National Gallery', body: 'Two thousand paintings behind that portico, and it costs nothing to come in out of the cold and look at them.', x: 443, z: 176, r: 26 },
   { id: 'stmartin', name: 'St Martin-in-the-Fields', body: 'When it was built, these really were fields. On December evenings there are carols by candlelight.', x: 531, z: 138, r: 20 },

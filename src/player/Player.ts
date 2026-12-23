@@ -16,7 +16,7 @@ export class Player {
   /** a gesture for the camera (waving, posing) instead of standing about */
   act: string | null = null
   /** metres walked since the last footstep */ private stride = 0; onStep: ((run: boolean) => void) | null = null
-  constructor(private world: CollisionWorld, private ground: (x: number, z: number) => number) {}
+  constructor(/** what one bumps into: the city, or the room one is in */ public walls: CollisionWorld, private ground: (x: number, z: number) => number) {}
   place(x: number, z: number, yaw: number) { this.pos.set(x, this.ground(x, z), z); this.floor = this.pos.y; this.yaw = this.heading = yaw; this.pitch = 0.02; this.vx = this.vz = this.vy = 0; this.eye.set(x, this.pos.y + 1.6, z) }
   look(input: Input, sens: number, invert: boolean) { const [lx, ly] = input.takeLook(); this.yaw = wrap(this.yaw + lx * 0.0022 * sens); this.pitch = Math.max(-1.15, Math.min(1.25, this.pitch - ly * 0.0020 * sens * (invert ? -1 : 1))); if (input.wheel) this.dist = Math.max(1.6, Math.min(6, this.dist + input.wheel * 0.35)) }
   /** `blocked` lets other systems (cars, crowds) push the walker */
@@ -26,7 +26,7 @@ export class Player {
     if (l > 1) { mx /= l; my /= l }
     const top = (input.run ? RUN : WALK) * Math.min(1, l), s = Math.sin(this.yaw), c = Math.cos(this.yaw), tx = (c * mx - s * my) * top, tz = (s * mx + c * my) * top, k = this.air ? 1.5 : l > 0.05 ? 7 : 9
     this.vx = damp(this.vx, tx, k, dt); this.vz = damp(this.vz, tz, k, dt); const x0 = this.pos.x, z0 = this.pos.z
-    let q: { x: number; z: number } = this.world.sweep(x0, z0, this.vx * dt, this.vz * dt, R); if (blocked) { q = blocked(q.x, q.z, R); q = this.world.resolve(q.x, q.z, R) }
+    let q: { x: number; z: number } = this.walls.sweep(x0, z0, this.vx * dt, this.vz * dt, R); if (blocked) { q = blocked(q.x, q.z, R); q = this.walls.resolve(q.x, q.z, R) }
     const moved = Math.hypot(q.x - x0, q.z - z0); this.pos.x = q.x; this.pos.z = q.z
     this.floor = damp(this.floor, this.ground(q.x, q.z), 14, dt)
     if (input.hit('Space') && !this.air) { this.vy = 3.0; this.air = true }
@@ -44,7 +44,7 @@ export class Player {
     this.eye.x = damp(this.eye.x, this.pos.x, 22, dt); this.eye.z = damp(this.eye.z, this.pos.z, 22, dt); this.eye.y = damp(this.eye.y, ey, 12, dt)
     const side = 0.42 * b, px = this.eye.x + cy * side, pz = this.eye.z + sy * side, py = this.eye.y + 0.06 * b
     // pull the camera in when a wall is behind it
-    const hx = -fx, hz = -fz, hl = Math.hypot(hx, hz) || 1, free = this.world.ray(px, pz, hx / hl, hz / hl, this.dist * hl + 0.4) - 0.28, want = Math.max(0.35, Math.min(this.dist, free / hl))
+    const hx = -fx, hz = -fz, hl = Math.hypot(hx, hz) || 1, free = this.walls.ray(px, pz, hx / hl, hz / hl, this.dist * hl + 0.4) - 0.28, want = Math.max(0.35, Math.min(this.dist, free / hl))
     this.camD = want < this.camD ? damp(this.camD, want, 24, dt) : damp(this.camD, want, 4, dt); const d = this.camD * b
     cam.position.set(px - fx * d, Math.max(this.floor + 0.22, py - sp * d), pz - fz * d); cam.rotation.order = 'YXZ'; cam.rotation.set(this.pitch, -this.yaw, 0)
     const f = fov + (1 - b) * 5 + Math.min(1, Math.max(0, this.speed - 2.4) / 3) * 3; if (Math.abs(cam.fov - f) > 0.05) { cam.fov = damp(cam.fov, f, 6, dt); cam.updateProjectionMatrix() }

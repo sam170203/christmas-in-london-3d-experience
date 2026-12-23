@@ -14,7 +14,7 @@ for name, m in marks.items():
 keep = []
 for b in city['buildings']:
     p = b['p']; poly = Polygon([(p[i]/100, p[i+1]/100) for i in range(0, len(p), 2)]).buffer(0)
-    hit = next((n for n, a in area.items() if not a.is_empty and a.intersects(poly) and a.intersection(poly).area > 0.4*poly.area and 'Portrait' not in (b.get('n') or '')), None)
+    hit = 'actors_church' if b.get('n') == "St Paul's Church" else next((n for n, a in area.items() if not a.is_empty and a.intersects(poly) and a.intersection(poly).area > 0.4*poly.area and 'Portrait' not in (b.get('n') or '')), None)
     if hit: print('removed', b.get('n') or 'unnamed', f"{poly.area:.0f} m2, h {b['h']}: under", hit)
     else: keep.append(b)
 city['buildings'] = keep; open(CITY, 'w').write(json.dumps(city, separators=(',', ':'), ensure_ascii='\\u' in raw))

@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseCity } from '../../src/world/city'
 import { planBuilding, runPoint, windowLit, FRONT, PARTY } from '../../src/world/layout'
 import { decorLights, planDecor } from '../../src/world/decor'
+import { footbridge, onFootbridge } from '../../src/world/bridges'
 import { siteLights } from '../../src/world/sites'
 
 const city = parseCity(JSON.parse(readFileSync('public/data/city.json', 'utf8')))
@@ -11,6 +12,8 @@ const L: number[] = []
 const add = (x: number, y: number, z: number, i: number, c: readonly [number, number, number]) => L.push(x, y, z, c[0] * i, c[1] * i, c[2] * i)
 const LAMP = [1, 0.77, 0.48] as const, FLOOD = [1, 0.82, 0.58] as const, GRAND = new Set(['regent', 'dept', 'portland'])
 for (const [x, z, yaw] of city.lamps) yaw > 8 ? add(x, 3.5, z, 14, [1, 0.8, 0.55]) : add(x + Math.sin(yaw) * 0.9, 5.4, z + Math.cos(yaw) * 0.9, 15, LAMP)
+// lamps along Hungerford's footbridges
+for (const s of [1, -1] as const) for (let a = -122; a <= 142; a += 16.5) { const [x, z] = onFootbridge(a, s), y = footbridge(x, z)!; add(x, y + 3.2, z, 12, LAMP) }
 let shops = 0
 for (const b of city.buildings) {
   const plan = planBuilding(b, city.streets)

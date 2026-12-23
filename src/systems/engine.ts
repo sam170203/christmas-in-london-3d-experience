@@ -8,7 +8,8 @@ import { loadVolume } from '@/render/volume'
 import { makeSky } from '@/render/sky'
 import { parseCity, type City } from '@/world/city'
 import { CityStream } from '@/world/CityStream'
-import { loadGround } from '@/world/Ground'
+import { cullGround, loadGround } from '@/world/Ground'
+import { clearOfFootbridges, footbridge, RAILS } from '@/world/bridges'
 import { planDecor } from '@/world/decor'
 import { CAROUSEL, planSites } from '@/world/sites'
 import { CollisionWorld } from '@/world/collide'
@@ -37,14 +38,14 @@ import type { Fleet } from '@/vehicles/Fleet'
 
 export const BASE = new URL('./', document.baseURI).href
 const HARD: Record<string, number> = { lamp_regent: 0.2, lamp_lantern: 0.18, lamp_dolphin: 0.3, phone_box: 0.55, phone_box_k2: 0.6, pillar_box: 0.28, bus_stop: 0.2, advert_column: 0.7, bollard: 0.14, litter_bin: 0.3, belisha_beacon: 0.1, traffic_signal: 0.12, tree0: 0.25, tree1: 0.25, tree2: 0.25 }
-export interface Sitter { id: number; x: number; y: number; z: number; h: number; me?: boolean; clip: 'drive' | 'sit' }
+export interface Sitter { id: number; x: number; y: number; z: number; h: number; me?: boolean; clip: 'drive' | 'sit' | 'sell' }
 /** Something with a frame of its own: crowds, traffic, weather, sound... */
 export interface System { update(dt: number, e: Engine): void; dispose?(): void }
 export type Director = (dt: number, cam: THREE.PerspectiveCamera) => void
 
 /** Owns the world. React mounts it; everything that moves is stepped from update(). */
 export class Engine {
-  city!: City; stream!: CityStream; hangings!: Hangings; furniture!: ScatterSet; landmarks!: Landmarks; kerbs!: Kerbs; trees!: ChristmasTrees; graph!: PathGraph; items: Item[] = []
+  ground!: THREE.Group; city!: City; stream!: CityStream; hangings!: Hangings; furniture!: ScatterSet; landmarks!: Landmarks; kerbs!: Kerbs; trees!: ChristmasTrees; graph!: PathGraph; items: Item[] = []
   weather!: Weather; sound!: Sound; crowd: Crowd | null = null; fleet: Fleet | null = null; spots = new Interactions(); guide!: Guide
   pipeline: Pipeline; q: Quality; qn: QualityName; time = 0; volGain = 1.12; private volBase = 1; readonly walls = new CollisionWorld(); readonly shadows = new ContactShadows(); input: Input; player: Player; systems: System[] = []
   /** when set, nobody else touches the camera (screenshots, wish scene, title) */
@@ -61,17 +62,18 @@ export class Engine {
   keepUnlocked = false; shutter = false; private fade = 0; private fadeTo = 0; private fadeK = 3; private blend: { p: THREE.Vector3; q: THREE.Quaternion; fov: number; t: number; d: number } | null = null
   constructor(readonly gl: THREE.WebGLRenderer, readonly scene: THREE.Scene, readonly camera: THREE.PerspectiveCamera, qn: QualityName) {
     this.qn = qn; this.q = QUALITY[qn]; this.pipeline = new Pipeline(gl, this.q); gl.toneMapping = THREE.NoToneMapping; gl.info.autoReset = false
-    camera.near = 0.08; camera.far = 3000; camera.updateProjectionMatrix()
+    camera.near = 0.08; camera.far = 5000; camera.updateProjectionMatrix()
     this.input = new Input(gl.domElement, (locked) => { const s = useStore.getState(); if (!locked && s.phase === 'playing' && !s.map && !this.keepUnlocked) this.pause() })
     this.player = new Player(this.walls, (x, z) => this.floor(x, z))
   }
-  floor(x: number, z: number): number { if (this.indoors) return 0.14; const k = this.kerbs?.nearest(x, z); return k && k.d < 0 ? 0 : 0.12 }
+  floor(x: number, z: number): number { if (this.indoors) return 0.14; const b = footbridge(x, z); if (b !== null) return b; const k = this.kerbs?.nearest(x, z); return k && k.d < 0 ? 0 : 0.12 }
   async load(progress: (f: number, what: string) => void) {
     progress(0.04, 'Unfolding the map')
     const city = (this.city = parseCity(await (await fetch(BASE + 'data/city.json')).json())); drawMap(city)
     this.stream = new CityStream(city, this.q); this.kerbs = new Kerbs(city); this.landmarks = new Landmarks(BASE)
     for (const b of city.buildings) if (b.chains.length) this.walls.addRing(b.p, 1, b.h)
-    for (const r of city.river) this.walls.addRing(r, 0.01, 1.2)
+    for (const r of city.river) for (let i = 0, n = r.length; i < n; i += 2) { const ax = r[i]! / 100, az = r[i + 1]! / 100, dx = r[(i + 2) % n]! / 100 - ax, dz = r[(i + 3) % n]! / 100 - az; for (const [s, t] of clearOfFootbridges(ax, az, ax + dx, az + dz)) this.walls.addSegment(ax + dx * s, az + dz * s, ax + dx * t, az + dz * t, 1.2) }
+    for (const r of RAILS) this.walls.addSegment(...r, 1.2)
     for (const r of city.region) this.walls.addRing(r, 0.01)
     const noise = new THREE.TextureLoader().loadAsync(BASE + 'textures/noise.png').then((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; G.uNoise.value = t })
     const surf = Promise.all([loadStripArray(BASE + 'textures/surf_a.webp', true), loadStripArray(BASE + 'textures/surf_b.webp', false)]).then(([a, b]) => { cityUniforms.uSurfA.value = a; cityUniforms.uSurfB.value = b })
@@ -79,7 +81,7 @@ export class Engine {
     await Promise.all([noise, surf, loadVolume(BASE).then(() => { this.volBase = G.uVolGain.value }), this.landmarks.init(this.walls)])
     progress(0.4, 'Raising the shopfronts')
     const { ground } = await this.stream.ready
-    this.scene.add(this.stream.root, await loadGround(BASE, ground), makeSky(), this.landmarks.root)
+    this.ground = await loadGround(BASE, ground); this.scene.add(this.stream.root, this.ground, makeSky(), this.landmarks.root)
     progress(0.6, 'Hanging the angels')
     const decor = planDecor(city); this.hangings = new Hangings(decor); this.trees = new ChristmasTrees(decor.trees, this.walls); this.scene.add(this.hangings.root, this.trees.root)
     const f = await buildStreetFurniture(BASE, city, ground.beacons, 1); this.furniture = f.set; this.items = f.items; this.scene.add(f.set.root)
@@ -110,7 +112,7 @@ export class Engine {
   glide(d = 0.9) { this.blend = { p: this.camera.position.clone(), q: this.camera.quaternion.clone(), fov: this.camera.fov, t: 0, d } }
   async curtain(down: boolean, seconds = 0.6) { this.fadeTo = down ? 1 : 0; this.fadeK = 1 / seconds; await new Promise((r) => setTimeout(r, seconds * 1000 + 40)) }
   private async wait(x: number, z: number, most = 9000) { const t = performance.now(); do await new Promise((r) => setTimeout(r, 120)); while (!this.settled(x, z) && performance.now() - t < most) }
-  async travel(x: number, z: number, deg: number) { await this.curtain(true); this.ride?.leave?.(); this.ride = null; this.indoors = false; useStore.getState().set({ riding: null, seated: false, card: null }); this.player.place(x, z, deg * 0.0174533); this.guide.clear(); this.blend = null; await this.wait(x, z); await this.curtain(false, 1) }
+  async travel(x: number, z: number, deg: number) { await this.curtain(true); this.ride?.leave?.(); this.ride = null; this.indoors = false; this.player.walls = this.walls; useStore.getState().set({ riding: null, seated: false, card: null }); this.player.place(x, z, deg * 0.0174533); this.guide.clear(); this.blend = null; await this.wait(x, z); await this.curtain(false, 1) }
   hintWish() { const s = useStore.getState(); s.set({ wishFound: true }); setTimeout(() => { s.set({ toast: 'Something is waiting for you by the river. You will find it on the pause page.' }); setTimeout(() => s.set({ toast: null }), 9000) }, 14000) }
   async wish() {
     const s = useStore.getState(); this.input.unlock(); await this.curtain(true, 1.2); s.set({ phase: 'wish', panel: 'none', map: false, card: null, prompt: null, wishFound: true }); void this.sound.unlock(); this.sound.wish(true); this.weather.boost = 0.62
@@ -143,9 +145,9 @@ export class Engine {
     }
     const b = this.blend; if (b) { b.t += dt; const k = Math.min(1, b.t / b.d), u = k * k * k * (k * (k * 6 - 15) + 10); cam.position.lerpVectors(b.p, cam.position.clone(), u); cam.quaternion.copy(b.q.clone().slerp(cam.quaternion.clone(), u)); cam.fov = b.fov + (cam.fov - b.fov) * u; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); if (k >= 1) this.blend = null }
     G.uPx.value = G.uResolution.value.y / (2 * Math.tan((cam.fov * Math.PI) / 360))
-    this.shadows.begin(); for (const y of this.systems) y.update(dt, this); this.shadows.end()
+    this.sitters.length = 0; this.shadows.begin(); for (const y of this.systems) y.update(dt, this); this.shadows.end()
     G.uVolGain.value = this.volBase * this.volGain
-    this.stream.update(cam); this.hangings.update(cam); this.furniture.update(cam); this.landmarks.update(cam.position, 17.5 * 60 + G.uTime.value / 60); this.trees.update(cam.position)
+    this.stream.update(cam); cullGround(this.ground, cam.position.x, cam.position.z); this.hangings.update(cam); this.furniture.update(cam); this.landmarks.update(cam.position, 17.5 * 60 + G.uTime.value / 60); this.trees.update(cam.position)
     // One mirror: the wet street while there is a street to see, the Thames once you stand at its edge or above it.
     G.uMirrorY.value = this.mirrorLevel()
     this.fade = this.fadeTo > this.fade ? Math.min(this.fadeTo, this.fade + dt * this.fadeK) : Math.max(this.fadeTo, this.fade - dt * this.fadeK); this.pipeline.grade.uFade.value = this.flash > 0 ? 0.85 : this.fade * this.fade * (3 - 2 * this.fade); this.flash -= dt
@@ -154,7 +156,7 @@ export class Engine {
   }
   private flash = 0; private mirrorAt = 0.12
   private mirrorLevel(): number {
-    const c = this.camera, k = this.kerbs?.nearest(c.position.x, c.position.z), d = c.getWorldDirection(new THREE.Vector3()), l = Math.hypot(d.x, d.z) || 1, free = this.water(c.position.x + (d.x / l) * 9, c.position.z + (d.z / l) * 9) || this.water(c.position.x + (d.x / l) * 26, c.position.z + (d.z / l) * 26)
+    if (this.indoors) return this.mirrorAt; const c = this.camera, k = this.kerbs?.nearest(c.position.x, c.position.z), d = c.getWorldDirection(new THREE.Vector3()), l = Math.hypot(d.x, d.z) || 1, free = this.water(c.position.x + (d.x / l) * 9, c.position.z + (d.z / l) * 9) || this.water(c.position.x + (d.x / l) * 26, c.position.z + (d.z / l) * 26)
     this.mirrorAt = free ? -5 : k && k.d < 1.2 ? 0 : 0.12; return this.mirrorAt
   }
   /** is this point over the Thames? */

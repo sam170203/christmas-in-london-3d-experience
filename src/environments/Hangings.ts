@@ -10,7 +10,7 @@ type C3 = [number, number, number]
 /** Everything strung across the streets: angels, stars, lanterns, festoons, curtains of light. */
 export class Hangings {
   readonly root = new THREE.Group(); readonly mat = makeBulbMaterial(); readonly angelMat = makeBulbMaterial(true)
-  private angels: Hanging[]; private near!: THREE.InstancedBufferGeometry; private far!: THREE.InstancedBufferGeometry; private last = new THREE.Vector3(1e9, 0, 0)
+  private angels: Hanging[]; private near!: THREE.InstancedBufferGeometry; private far!: THREE.InstancedBufferGeometry; private last = new THREE.Vector3(1e9, 0, 0); private lanterns: THREE.InstancedMesh[] = []
   constructor(plan: DecorPlan) {
     this.root.name = 'hangings'
     const cells = new Map<string, { p: number[]; c: number[]; a: number[] }>(), cable: number[] = [], lanterns: { p: C3; c: C3; s: number }[] = []
@@ -43,10 +43,14 @@ export class Hangings {
     for (const e of cells.values()) { const m = new THREE.Points(bulbGeometry(e), this.mat); m.matrixAutoUpdate = false; this.root.add(m) }
     const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cable, 3)); const cm = new THREE.LineSegments(cg, new THREE.LineBasicMaterial({ color: 0x050506, transparent: true, opacity: 0.7 })); cm.layers.set(LAYER.NO_MIRROR); this.root.add(cm)
     if (lanterns.length) {
-      const g = new THREE.SphereGeometry(1, 20, 14), pos = g.attributes.position!; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i), k = 1 - 0.05 * Math.abs(Math.sin(y * 14)); pos.setXYZ(i, pos.getX(i) * k * 1.12, y * 0.86, pos.getZ(i) * k * 1.12) }
+      const base = new THREE.SphereGeometry(1, 14, 10), pos = base.attributes.position!; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i), k = 1 - 0.05 * Math.abs(Math.sin(y * 14)); pos.setXYZ(i, pos.getX(i) * k * 1.12, y * 0.86, pos.getZ(i) * k * 1.12) }
       const mt = new THREE.ShaderMaterial({ uniforms: G as never, vertexShader: 'attribute vec3 tone; varying vec3 vN,vP,vC; varying float vY; void main(){ vC=tone; vY=position.y; vN=normalize(mat3(instanceMatrix)*normal); vec4 w=instanceMatrix*vec4(position,1.0); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: 'varying vec3 vN,vP,vC; varying float vY; uniform float uLamps; void main(){ float f=max(dot(normalize(vN),normalize(cameraPosition-vP)),0.0); float rib=0.82+0.18*smoothstep(0.0,0.35,abs(sin(vY*14.0))); float cap=smoothstep(0.8,0.76,abs(vY)); gl_FragColor=vec4(mix(vec3(0.02,0.015,0.01),vC*(0.35+1.5*pow(f,1.6))*rib,cap)*uLamps*1.25,1.0); }' })
-      const im = new THREE.InstancedMesh(g, mt, lanterns.length), M = new THREE.Matrix4(), tone = new Float32Array(lanterns.length * 3)
-      lanterns.forEach((l, i) => { M.makeScale(l.s, l.s, l.s).setPosition(...l.p); im.setMatrixAt(i, M); tone.set(l.c, i * 3) }); g.setAttribute('tone', new THREE.InstancedBufferAttribute(tone, 3)); im.frustumCulled = false; this.root.add(im)
+      // one batch per block of streets, so that lanterns on the other side of town cost nothing
+      const M = new THREE.Matrix4(), blocks = new Map<string, typeof lanterns>(); for (const l of lanterns) { const k = `${Math.floor(l.p[0] / 90)}_${Math.floor(l.p[2] / 90)}`; blocks.set(k, [...(blocks.get(k) ?? []), l]) }
+      for (const ls of blocks.values()) {
+        const g = base.clone(), im = new THREE.InstancedMesh(g, mt, ls.length), tone = new Float32Array(ls.length * 3)
+        ls.forEach((l, i) => { M.makeScale(l.s, l.s, l.s).setPosition(...l.p); im.setMatrixAt(i, M); tone.set(l.c, i * 3) }); g.setAttribute('tone', new THREE.InstancedBufferAttribute(tone, 3)); im.computeBoundingSphere(); this.lanterns.push(im); this.root.add(im)
+      }
     }
     this.buildAngels()
   }
@@ -58,7 +62,7 @@ export class Hangings {
   }
   update(cam: THREE.Camera) {
     if (cam.position.distanceToSquared(this.last) < 16) return
-    this.last.copy(cam.position); let a = 0, b = 0
+    this.last.copy(cam.position); let a = 0, b = 0; for (const m of this.lanterns) { const s = m.boundingSphere!; m.visible = Math.hypot(s.center.x - cam.position.x, s.center.z - cam.position.z) < s.radius + 420 }
     for (const h of this.angels) { const near = Math.hypot(h.x - cam.position.x, h.z - cam.position.z) < 75, g = near ? this.near : this.far, i = near ? a++ : b++; (g.attributes.iA as THREE.BufferAttribute).setXYZW(i, h.x, h.y, h.z, h.tx); (g.attributes.iB as THREE.BufferAttribute).setXYZW(i, hash3(h.seed, 1, 1), 1, angelScale(h), h.tz) }
     this.near.instanceCount = a; this.far.instanceCount = b; for (const g of [this.near, this.far]) { g.attributes.iA!.needsUpdate = true; g.attributes.iB!.needsUpdate = true }
   }

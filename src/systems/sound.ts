@@ -12,6 +12,7 @@ export class Sound implements System {
   play(id: string, x?: number, z?: number, gain = 1) { try { audio.play(id, x === undefined ? { gain } : { x, y: 1.4, z: z!, gain }) } catch { /* silence is fine */ } }
   wish(on: boolean) { try { if (on) audio.playWish(); else audio.endWish() } catch { /* */ } }
   emitter(id: string, sound: string, x: number, y: number, z: number, radius: number, gain = 1) { try { audio.addEmitter({ id, sound, x, y, z, radius, gain }) } catch { /* */ } }
+  silence(id: string) { try { audio.removeEmitter(id) } catch { /* */ } }
   update(dt: number, e: Engine) {
     const st = useStore.getState().settings, k = `${st.programme}|${st.music}|${st.ambience}|${st.muted}`
     if (k !== this.last) { this.last = k; audio.setProgramme(st.programme === 'ambient' ? 'none' : st.programme); audio.setVolumes({ music: st.music, ambience: st.ambience }); audio.setMuted(st.muted) }

@@ -261,7 +261,8 @@ class Model:
         with open(raw,'wb') as f: f.write(struct.pack('<III',0x46546C67,2,28+len(j)+len(B))+struct.pack('<II',len(j),0x4E4F534A)+j+struct.pack('<II',len(B),0x004E4942)+bytes(B))
         out=dest or f'{OUT}/{s.fn}.glb'; r=subprocess.run(['node',os.path.join(os.path.dirname(__file__),'pack.mjs'),raw,out],capture_output=True,text=True,env={**os.environ,'LM_SCRATCH':SCR,**(dict(LM_BUDGET=json.dumps(budget)) if budget else {})})
         if r.returncode: print(r.stdout,r.stderr); raise SystemExit('pack failed')
-        s.info=dict(tris=int(len(lt)),kb=os.path.getsize(out)//1024); log('wrote',out,s.info,r.stdout.strip())
+        cut=json.loads(r.stdout.split('simplified ',1)[1].splitlines()[0]) if 'simplified ' in r.stdout else {}      # {mesh: [before, after]}
+        s.info=dict(tris=int(len(lt)-sum(x-y for x,y in cut.values())),kb=os.path.getsize(out)//1024); log('wrote',out,s.info,r.stdout.strip())
     def meta(s,**kw):
         """merge into landmarks.json"""
         import fcntl

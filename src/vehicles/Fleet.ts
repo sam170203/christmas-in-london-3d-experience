@@ -63,7 +63,7 @@ export class Fleet implements System {
   danger = (x: number, z: number) => this.bodies.some((b) => { const v = Math.abs(b.v); if (v < 0.8) return false; const dx = x - b.x, dz = z - b.z, f = dx * Math.sin(b.h) - dz * Math.cos(b.h), l = Math.abs(dx * Math.cos(b.h) + dz * Math.sin(b.h)); return f > -3 && f < v * 3.4 + 6 && l < 3.2 })
   private solidsFor(self: Body): Solid[] { const out: Solid[] = []; for (const b of this.bodies) { if (b === self || b.traffic === self.traffic && b.traffic) continue; if (Math.hypot(b.x - self.x, b.z - self.z) > 16) continue; const { o, r } = circles(...SIZE[b.kind]); for (const k of o) out.push({ x: b.x + Math.sin(b.h) * k, z: b.z - Math.cos(b.h) * k, r }) } return out }
   update(dt: number, e: Engine) {
-    this.frame++; dt = Math.min(dt, 0.1); const S = useStore.getState(), f = e.focus, T = this.traffic, live = S.phase === 'playing' || S.phase === 'title' || S.phase === 'wish' || this.first; this.root.visible = !e.indoors
+    this.frame++; dt = Math.min(dt, 0.1); const S = useStore.getState(), f = e.focus, T = this.traffic, live = S.phase === 'playing' || S.phase === 'title' || S.phase === 'wish' || this.first; 
     const jump = this.first || Math.hypot(f.x - this.fx, f.z - this.fz) > 90; this.fx = f.x; this.fz = f.z; this.first = false; if (jump) for (let i = T.cars.length - 1; i >= 0; i--) if (!T.cars[i]!.mine) T.cars.splice(i, 1)
     if (live) {
       const ob = T.obstacles; ob.length = 0; const m = this.mine; if (!S.riding && S.phase === 'playing' && e.player.pos.y < 0.07) ob.push({ x: e.player.pos.x, z: e.player.pos.z, r: 0.45 })
@@ -119,7 +119,7 @@ export class Fleet implements System {
   }
   /** drivers and passengers of the vehicles close by */
   private sit(e: Engine) {
-    e.sitters.length = 0; for (const h of this.heroes) { if (h.seen !== this.frame) continue; const b = this.bodies.find((q) => q.id === h.body); if (!b) continue; const m = this.meta(b.kind); h.root.updateMatrixWorld()
+    for (const h of this.heroes) { if (h.seen !== this.frame) continue; const b = this.bodies.find((q) => q.id === h.body); if (!b) continue; const m = this.meta(b.kind); h.root.updateMatrixWorld()
       for (const [n, p] of Object.entries(m.points)) { if (!n.startsWith('seat_')) continue; const drv = n === 'seat_driver', me = !!b.mine && (this.auto ? n === this.mySeat : drv), i = Number(n.replace(/\D/g, '')) || 0; if (!drv && !me && (b.parked || hash3(b.id, i, 5) > (b.kind.startsWith('bus') ? 0.42 : 0.3))) continue; if (drv && !me && b.parked) continue; if (b.mine && !drv && !me && b.kind !== 'bus') continue; if (e.sitters.length > 26) break
         P.set(p[0], p[1], p[2]).applyMatrix4(h.root.matrixWorld); if (P.distanceTo(e.camera.position) > 26 || (me && this.view > 0)) continue; e.sitters.push({ id: b.id * 100 + i + (drv ? 99 : 0), x: P.x, y: P.y - 0.45, z: P.z, h: b.h + (Math.abs(p[0]) > 0.2 && /side/.test(n) ? 1.57 : 0), me, clip: drv ? 'drive' : 'sit' }) } }
   }

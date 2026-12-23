@@ -205,6 +205,7 @@ def royal_festival_hall(m):
     for s in (-1,1):
         for q in (-24,-4,16): m.flood((s*(W/2+3.4),4.8,q),(s*W/2,16,q),.9,3000,110)
 # ------------------------------------------------------------------ Hungerford railway bridge with the two footbridges: X along the bridge
+DECK_X=(-113.,132.)
 def hungerford(m):
     o=Bag(); L=300.; yd=6.6; wh='metal_sk_white'
     # railway: lattice girders on brick and iron piers
@@ -214,22 +215,53 @@ def hungerford(m):
     o+=box(L,.7,20,'metal_sk_iron',0,yd-1.6,0,bottom=True)
     piers=[-125,-78,-31,16,63,110]
     for x in piers: o+=join([lathe([(2.3,-9),(2.2,yd-2.4),(2.7,yd-2),(2.7,yd-1.5)],14,'tri_granite_sk').at(x,0,z) for z in (-9.5,9.5)]); o+=box(2.6,3.0,16,'tri_granite_sk',x,yd-5,0,bottom=True)
-    for s in (-1,1):       # footbridge: 4.7 m deck hung from leaning masts by fans of rods
-        z=s*24.5; o+=box(L+20,.35,5.0,'tri_paving_sk',0,yd-.35,z); o+=box(L+20,.5,4.2,'metal_sk_white',0,yd-.85,z,bottom=True)
-        for e in (-1,1):
-            o+=bar((-L/2-10,yd+1.1,z+e*2.4),(L/2+10,yd+1.1,z+e*2.4),.09,.09,wh)+bar((-L/2-10,yd+.35,z+e*2.42),(L/2+10,yd+.35,z+e*2.42),.04,.05,'emit_blue' if e==s else wh); o+=join([bar((x,yd,z+e*2.4),(x,yd+1.1,z+e*2.4),.05,.07,wh,up=(1,0,0)) for x in np.arange(-L/2-9,L/2+10,2.6)])+join([bar((-L/2-10,yd+y,z+e*2.4),(L/2+10,yd+y,z+e*2.4),.02,.02,wh) for y in (.6,.85)])
-        for x in piers+[-L/2-6]:
-            if x<-L/2: continue
+    # footbridges: 5 m decks hung from leaning masts by fans of rods, a flight of stairs at each end
+    X0,X1,RUN,RISE,yg,N=DECK_X[0],DECK_X[1],14.,6.48,.12,40; go,ri=RUN/N,RISE/N; ln=lambda u:yd-RISE*u/RUN; pav='tri_paving_sk'
+    def lampost(x,y,z): return lathe([(.09,0),(.09,.12),(.05,.16),(.04,3.6),(.14,3.7),(.14,4.0),(0,4.1)],6,wh).at(x,y,z)+box(.26,.20,.26,'emit_lamp',x,y+3.65,z)
+    def rail(a,b,z,n,blue,out=0):
+        """handrail, wires, lit rail and posts between a=(x,y) and b; out = side of the string of bulbs"""
+        q=Bag(); f=lambda t,h,dz=0.:(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+h,z+dz); k=1 if z>0 else -1
+        q+=bar(f(0,1.1),f(1,1.1),.09,.09,wh)+bar(f(0,.35,.02*k),f(1,.35,.02*k),.04,.05,'emit_blue' if blue else wh)+join([bar(f(0,h),f(1,h),.02,.02,wh) for h in (.6,.85)])
+        q+=join([bar(f(i/n,-.02),f(i/n,1.1),.05,.07,wh,up=(1,0,0)) for i in range(n+1)])
+        if out:
+            dip=lambda t:-.03-.15*4*(t%1)*(1-t%1); ts=np.arange(n*4+1)/4; q+=bulbs([f(t/n,1.1+dip(t),.075*k) for t in ts],.022,'emit_lamp'); q+=tube([f(t/n,1.115+dip(t),.075*k) for t in ts[::2]],.006,3,'metal_sk_iron',caps=False)
+        return q.part()
+    def flight(side):
+        """straight stairs going down along +X from the deck edge at x=0; steps follow the straight line within half a riser; side = z sign of the bulbs"""
+        q=Bag(); w=2.5; q+=quad((0,yd,w),(go/2,yd,w),(go/2,yd,-w),(0,yd,-w),pav)
+        for i in range(1,N+1):
+            u=go*(i-.5); y1,y0=yd-ri*(i-1),(yd-ri*i if i<N else 0.); q+=quad((u,y0,w),(u,y0,-w),(u,y1,-w),(u,y1,w),pav); q+=quad((u-.055,y1+.004,w-.12),(u+.004,y1+.004,w-.12),(u+.004,y1+.004,-w+.12),(u-.055,y1+.004,-w+.12),wh)
+            if i<N: q+=quad((u,y0,w),(u+go,y0,w),(u+go,y0,-w),(u,y0,-w),pav)
+        st=np.array([(0,yd-.85),(12.6,0),(RUN,0),(RUN,yg+.14),(.3,yd),(0,yd)]); q+=panel(st,.10,wh,back=True).at(0,0,w)+panel(st,.10,wh,back=True).at(0,0,-w-.10); q+=quad((0,yd-.85,-w),(12.6,0,-w),(12.6,0,w),(0,yd-.85,w),wh)
+        for e in (-1,1): q+=rail((0,yd),(RUN-.12,ln(RUN-.12)),e*2.4,8,True,e==side); q+=lampost(RUN-.12,0,e*2.47)
+        for e in (-1,1): q+=lathe([(.17,-9),(.17,yd-RISE*6./RUN-.80)],10,wh).at(6.,0,e*1.75)
+        q+=box(.30,.22,4.4,wh,6.,yd-RISE*6./RUN-.96,0,bottom=True); return q.part()
+    masts=piers[1:]; lx=np.linspace(X0+.5,X1-.5,17); np_=int(round((X1-X0)/12.25)); pw_=(X1-X0)/np_
+    for s in (-1,1):
+        z=s*24.5; o+=join([box(pw_,.35,5.0,pav,X0+pw_*(i+.5),yd-.35,z)+box(pw_,.5,4.2,wh,X0+pw_*(i+.5),yd-.85,z,bottom=True) for i in range(np_)])
+        for e in (-1,1): o+=rail((X0,yd),(X1,yd),z+e*2.4,int(round((X1-X0)/2.6)),e==s,e==s)
+        o+=flight(s).at(X1,0,z)+flight(-s).x(R(180)).at(X0,0,z)
+        for x in (X0+1.1,X1-1.1): o+=lathe([(1.25,-9),(1.05,yd-1.45)],14,'tri_granite_sk').at(x,0,z)+box(1.3,.60,4.4,'tri_granite_sk',x,yd-1.45,z,bottom=True)
+        for x in masts:
             b=np.array([x,yd-3.,z+s*4.2]); t=np.array([x,yd+20.5,z+s*11.0]); o+=lathe([(2.4,-9),(2.2,yd-4.4),(1.4,yd-3.2)],12,'tri_granite_sk').at(x,0,z+s*4.2)
-            o+=tube([b,b*.55+t*.45,t],.44,8,wh); o+=tube([t,t+[0,1.2,.35*s]],.10,5,wh); o+=beacon(*t) if False else sphere(.25,6,'emit_crown').at(*(t+[0,1.5,.4*s]))
-            for k in (-1,1):
-                for d in (7.,14.5,22.): o+=tube([t-[0,.4,0],(x+k*d,yd-.2,z+s*2.3)],.05,4,wh,caps=False)
-                o+=tube([t-[0,.4,0],(x+k*3.,yd-2.4,z-s*2.)],.05,4,wh,caps=False)
+            o+=tube([b,b*.55+t*.45,t],.44,8,wh); o+=tube([t,t+[0,1.2,.35*s]],.10,5,wh); o+=sphere(.25,6,'emit_crown').at(*(t+[0,1.5,.4*s]))
+            for k in (-1,1):       # every rod is fixed on the outer edge, so none crosses the walk
+                for d in (7.,14.5,22.): o+=tube([t-[0,.4,0],(x+k*d,yd-.2,z+s*2.56)],.05,4,wh,caps=False)
+                o+=tube([t-[0,.4,0],(x+k*3.,yd-.6,z+s*2.56)],.05,4,wh,caps=False)
             o+=tube([t-[0,.6,0],(x,-1.5,z+s*17.)],.06,4,wh,caps=False)
-        o+=join([lathe([(.05,0),(.04,3.6),(.14,3.7),(.14,4.0),(0,4.1)],5,'emit_crown' if False else wh).at(x,yd,z-s*2.35)+box(.26,.20,.26,'emit_lamp',x,yd+3.65,z-s*2.35) for x in np.arange(-L/2,L/2+1,15.)])
+        o+=join([lampost(x,yd,z-s*2.47) for x in lx]); o+=lampost(lx[0],yd,z+s*2.47)+lampost(lx[-1],yd,z+s*2.47)
     m.add(o.part(),'body')
+    W_=(1,.72,.45)
     for x in piers:
-        for s in (-1,1): m.flood((x+4,yd+.2,s*24.5),(x,yd+14,s*33),1.0,4200,80,.5,.3); m.flood((x-4,yd+.2,s*24.5),(x,yd+14,s*33),1.0,4200,80,.5,.3); m.flood((x,1.5,s*20),(x,-1,s*10),.6,3000,110)
+        for s in (-1,1): m.flood((x,1.5,s*20),(x,-1,s*10),.6,3000,110)
+    for s in (-1,1):
+        z=s*24.5
+        for x in masts: m.flood((x+4,yd+.2,z),(x,yd+14,s*33),1.0,4200,80,.5,.3); m.flood((x-4,yd+.2,z),(x,yd+14,s*33),1.0,4200,80,.5,.3)
+        for x in lx: m.point((x,yd+3.35,z-s*2.2),230,W_,.12)
+        for d,x0 in ((1,X1),(-1,X0)):
+            for e in (-1,1):
+                m.point((x0+d*(RUN-.35),3.35,z+e*2.2),130,W_,.12)
+                for u in (2.,5.,8.,11.): m.point((x0+d*u,ln(u)+.95,z+e*2.25),20,W_,.10)      # small lights under the handrail
 # ------------------------------------------------------------------ The actors' church: Tuscan portico over the piazza, +Z = the piazza
 def actors_church(m):
     set_det(2); o=Bag(); W=19.6; S1=P; mat('tri_brick_sk',(.36,.19,.125),.85)
@@ -269,7 +301,7 @@ ALL=dict(
  city_cluster=dict(build=city_cluster,shots=[((520,2,560),(-10,110,0),45),((-420,2,420),(-20,100,0),48),((-60,220,760),(0,90,0),45)],light=(0,0),meta=far_(3640,-450,0,'City of London')),
  tower_of_london=dict(build=tower_of_london,shots=[((-34,1.7,56),(2,17,0),58),((48,1.7,44),(0,17,0),58),((-14,1.7,33),(-8,8,17),62),((40,34,52),(4,24,0),48)],world=(2111.6,0,-70.0),yaw=-5.3,light=(1024,512),near={'*':.8,'err':.02},far={'*':.25,'err':.25},meta=dict(title='White Tower',collision=[rc('keep',-19.2,19.2,-18.4,18.4,33),rc('apse',18,25,2,16,26),rc('stair',-11.4,-.4,17,21,5)],viewpoints=[dict(pos=[-34,1.7,56],look=[2,17,0])])),
  royal_festival_hall=dict(build=royal_festival_hall,shots=[((-60,1.7,95),(0,14,10),58),((70,1.7,70),(0,14,0),62),((0,60,130),(0,12,0),45)],world=(1241.2,0,472.2),yaw=-124.,light=(512,256),meta=dict(title='Royal Festival Hall',collision=[rc('hall',-41,41,-39,38.5,26)],viewpoints=[dict(pos=[-60,1.7,95],look=[0,14,10])])),
- hungerford=dict(build=hungerford,shots=[((-150,1.7,130),(0,8,0),60),((-60,8.3,24.5),(60,14,27),66),((20,-2,95),(16,8,20),60)],world=(1000.,0,429.),yaw=-26.3,light=(1024,256),ground=-6.,meta=dict(title='Hungerford and footbridges',decks=[dict(name='footbridge',y=6.6,z=s*24.5,x=[-160,160],width=4.6) for s in (-1,1)],note='X runs along the bridge. Decks end in mid-air at both ends: stairs or lifts are up to the scene.')),
+ hungerford=dict(build=hungerford,shots=[((60,8.3,24.5),(-60,7.4,24.5),66),((152,1.8,24.5),(134,5.6,24.5),66),((156,1.8,44),(136,3.6,24.5),60),((-150,1.7,130),(0,8,0),60)],world=(1000.,0,429.),yaw=-26.3,light=(1024,256),ground=-6.,meta=dict(title='Hungerford and footbridges',decks=[dict(name='footbridge',y=6.6,z=s*24.5,x=list(DECK_X),width=4.6) for s in (-1,1)],stairs=[dict(name=n,z=s*24.5,x=[x0,x1],y=[6.6,.12],width=4.6) for s in (-1,1) for n,x0,x1 in (('north',-113.,-127.),('south',132.,146.))],note='X runs along the bridge. Walking height on the stairs is the straight line from (x[0],y[0]) to (x[1],y[1]).')),
  actors_church=dict(build=actors_church,shots=[((-9,1.7,17),(0,6,0),62),((13,1.7,9),(0,6,-1),66),((3,1.7,4.5),(0,4.5,-4),74),((-34,9,-52),(0,5,-20),58)],world=(778.45,0,-178.4),yaw=125.5,light=(512,256),near={'*':.9,'err':.003},far={'*':.35,'err':.05},meta=dict(title="The actors' church",collision=[rc('column',-4.0,-2.6,-.7,.7,9),rc('column',2.6,4.0,-.7,.7,9),rc('pier',-9.8,-8.2,-.8,.8,9),rc('pier',8.2,9.8,-.8,.8,9),rc('church',-9.9,9.9,-38.1,-6.2,15)],viewpoints=[dict(pos=[-9,1.7,17],look=[0,6,0])],note="The whole church: it replaces the plain building of that name in the city data, whose outline includes the portico.")))
 if __name__=='__main__':
     os.environ.setdefault('LM_MODE',sys.argv[1] if len(sys.argv)>1 else 'fast')

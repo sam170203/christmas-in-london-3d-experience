@@ -3,6 +3,7 @@ import type { City } from './city'
 import { MeshBuilder, type MeshArrays } from './meshBuilder'
 import { M } from './layout'
 import { pointInRing } from './collide'
+import { clearOfFootbridges } from './bridges'
 type V3 = [number, number, number]
 export function buildEmbankment(city: City): MeshArrays[] {
   const cells = new Map<string, MeshBuilder>(), P = 0.12
@@ -11,7 +12,9 @@ export function buildEmbankment(city: City): MeshArrays[] {
   for (const ring of city.river) {
     const n = ring.length / 2; let s0 = 0, on = false
     for (let i = 0; i < n; i++) {
-      const ax = ring[i * 2]! / 100, az = ring[i * 2 + 1]! / 100, bx = ring[((i + 1) % n) * 2]! / 100, bz = ring[((i + 1) % n) * 2 + 1]! / 100, L = Math.hypot(bx - ax, bz - az); if (L < 0.05) continue
+      const px = ring[i * 2]! / 100, pz = ring[i * 2 + 1]! / 100, ex = ring[((i + 1) % n) * 2]! / 100 - px, ez = ring[((i + 1) % n) * 2 + 1]! / 100 - pz
+      for (const [f0, f1] of clearOfFootbridges(px, pz, px + ex, pz + ez, 2.62)) {
+      const ax = px + ex * f0, az = pz + ez * f0, bx = px + ex * f1, bz = pz + ez * f1, L = Math.hypot(bx - ax, bz - az); if (L < 0.05) continue
       if (ax < -900 || ax > 2900) { continue }
       const wx = (bz - az) / L, wz = -(bx - ax) / L, mx = (ax + bx) / 2 - wx * 1.5, mz = (az + bz) / 2 - wz * 1.5, bridge = bridges.findIndex((b) => pointInRing(b, mx, mz))
       if (bridge >= 0 && !on) s0 = 0; on = bridge >= 0; const isWaterloo = bridge === 0 || (bridge >= 0 && L > 100), big = on && isWaterloo
@@ -29,6 +32,7 @@ export function buildEmbankment(city: City): MeshArrays[] {
         b.tint = [0.85, 0.84, 0.8]; q(at(x0, z0, T - 0.06, P + H), at(x1, z1, T - 0.06, P + H), at(x1, z1, T - 0.06, P + H + 0.13), at(x0, z0, T - 0.06, P + H + 0.13), wm, w, 0.13); q(at(x1, z1, 0.1, P + H), at(x0, z0, 0.1, P + H), at(x0, z0, 0.1, P + H + 0.13), at(x1, z1, 0.1, P + H + 0.13), wm, w, 0.13); q(at(x0, z0, T - 0.06, P + H + 0.13), at(x1, z1, T - 0.06, P + H + 0.13), at(x1, z1, 0.1, P + H + 0.13), at(x0, z0, 0.1, P + H + 0.13), wm, w, 0.5)
       }
       s0 += L
+      }
     }
   }
   return [...cells.values()].map((b) => b.build())

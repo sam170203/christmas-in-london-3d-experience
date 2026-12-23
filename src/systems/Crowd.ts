@@ -5,6 +5,7 @@ import { hash3 } from '@/world/random'
 import { useStore } from '@/store'
 import { CrowdPack, CrowdRenderer, type PersonState } from './crowd'
 import { CrowdSim, type Act, type Person, type Scene } from './crowdSim'
+import { portraitLight, ROOM_LIGHT_GLSL, roomLight } from '@/render/room'
 import type { Engine, System } from './engine'
 /** Winter wool, waxed cotton and denim: linear rgb */
 const hex = (h: string) => { const c = new THREE.Color(h); return [c.r, c.g, c.b] as [number, number, number] }
@@ -22,7 +23,7 @@ export class Crowd implements System {
   }
   static async make(e: Engine, base: string, busy: (x: number, z: number) => number, progress?: (f: number) => void) {
     const pack = await CrowdPack.load(base + 'models/people/', progress)
-    const draw = new CrowdRenderer(pack, { max: 640, castShadow: false, receiveShadow: false, patch: (m) => patchMaterial(m, { key: 'crowd', final: 'outgoingLight*=1.35;' }), layers: { main: LAYER.NO_MIRROR, mirror: LAYER.MIRROR_ONLY }, lodDistances: [e.qn === 'low' ? 3.2 : 8, e.qn === 'low' ? 16 : 28], far: 105, mirrorFar: 34 })
+    const draw = new CrowdRenderer(pack, { max: 640, castShadow: false, receiveShadow: false, patch: (m) => patchMaterial(m, { key: 'crowd', fragmentPars: 'uniform vec3 uRoom; uniform float uFill;', uniforms: { uRoom: roomLight, uFill: portraitLight }, final: 'outgoingLight*=1.35;' + ROOM_LIGHT_GLSL }), layers: { main: LAYER.NO_MIRROR, mirror: LAYER.MIRROR_ONLY }, lodDistances: [e.qn === 'low' ? 3.2 : 8, e.qn === 'low' ? 16 : 28], far: 105, mirrorFar: 34 })
     e.scene.add(draw.group); return new Crowd(pack, draw, e, busy)
   }
   scenes(l: Scene[]) { this.sim.scenes.push(...l) }
@@ -42,7 +43,7 @@ export class Crowd implements System {
   private play(v: View, clip: number, dt: number, metres: number) { if (clip !== v.clip) { v.from = v.clip; v.tFrom = v.t; v.clip = clip; v.mix = 0 } const a = this.pack.clipInfo(v.body, v.clip), b = this.pack.clipInfo(v.body, v.from), run = (i: typeof a) => (i.speed ? metres / (i.speed * v.scale) : dt); v.t += run(a); v.tFrom += run(b); v.mix = Math.min(1, v.mix + dt * 3.6) }
   private put(v: View, x: number, y: number, z: number, h: number, visible = true) { const s = this.st, u = v.mix * v.mix * (3 - 2 * v.mix); s.x = x; s.y = y; s.z = z; s.yaw = Math.PI - h; s.scale = v.scale; s.clip = v.clip; s.time = v.t; s.clipB = v.from; s.timeB = v.tFrom; s.blend = 1 - u; s.visible = visible; this.draw.set(v.slot, s) }
   update(dt: number, e: Engine) {
-    this.frame++; const S = useStore.getState(), f = e.focus, cam = e.camera, sim = this.sim, live = S.phase === 'playing' || S.phase === 'title' || S.phase === 'wish' || this.first, step = live ? Math.min(dt, 0.1) : 0; this.draw.group.visible = !e.indoors
+    this.frame++; const S = useStore.getState(), f = e.focus, cam = e.camera, sim = this.sim, live = S.phase === 'playing' || S.phase === 'title' || S.phase === 'wish' || this.first, step = live ? Math.min(dt, 0.1) : 0; 
     cam.updateMatrixWorld(); this.fr.setFromProjectionMatrix(this.pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const cx = cam.position.x, cz = cam.position.z, hidden = (x: number, z: number) => !this.fr.containsPoint(this.pt.set(x, 1, z)) || Math.hypot(x - cx, z - cz) > 70
     const jump = this.first || Math.hypot(f.x - this.lx, f.z - this.lz) > 60; if (jump) { for (const v of this.view.values()) this.draw.release(v.slot); this.view.clear(); sim.clear() } this.lx = f.x; this.lz = f.z
     if (step > 0 || jump) { const onFoot = !S.riding, want = Math.round(e.q.crowd * Math.min(1, 0.55 + 0.45 * this.density(f.x, f.z))); sim.update(step || 0.016, onFoot ? f.x : 1e6, onFoot ? f.z : 1e6, want, hidden, jump, f.x, f.z) } this.first = false

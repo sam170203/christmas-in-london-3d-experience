@@ -16,7 +16,7 @@ export class Carousel implements System {
   /** where a seat is now, and which way its horse faces */
   private seat(i: number) { const s = this.seats[i]!, c = Math.cos(this.a), n = Math.sin(this.a), x = s.x * c + s.z * n, z = -s.x * n + s.z * c; return { x: CAROUSEL.x + x, y: FLOOR + s.y, z: CAROUSEL.z + z, h: Math.atan2(-z, -x), ox: x, oz: z, r: Math.hypot(x, z) } }
   update(dt: number, e: Engine) {
-    this.a = (this.a + dt * TURN) % (Math.PI * 2); const d = Math.hypot(e.camera.position.x - CAROUSEL.x, e.camera.position.z - CAROUSEL.z); this.root.visible = d < 260 && !e.indoors; if (!this.root.visible) return
+    this.a = (this.a + dt * TURN) % (Math.PI * 2); const d = Math.hypot(e.camera.position.x - CAROUSEL.x, e.camera.position.z - CAROUSEL.z); this.root.visible = d < 260; if (!this.root.visible) return
     const close = d < (e.qn === 'low' ? 13 : 24); this.near.visible = close; this.far.visible = !close; for (const s of this.spins) s.rotation.y = this.a; if (d > 45) return
     for (const i of this.mine >= 0 ? [...TAKEN.filter((k) => k !== this.mine), this.mine] : TAKEN) { if (!this.seats[i]) continue; const s = this.seat(i), me = i === this.mine; if (me && this.view === 1) continue; e.sitters.push({ id: 9e6 + i, x: s.x, y: s.y - 0.45, z: s.z, h: s.h, clip: 'sit', ...(me ? { me } : {}) }) }
   }
