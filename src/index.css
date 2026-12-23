@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "@fontsource/im-fell-double-pica/latin-400.css";
+@import "@fontsource/im-fell-double-pica/latin-400-italic.css";
+@import "@fontsource/im-fell-double-pica-sc/latin-400.css";
+@import "@fontsource-variable/cabin/wght.css";
+/* Street-sign enamel, lamplight, pillar-box red, and the paper of a letter. */
+@theme {
+  --font-letter: "IM Fell Double Pica", Georgia, serif;
+  --font-title: "IM Fell Double Pica SC", Georgia, serif;
+  --font-sign: "Cabin Variable", "Gill Sans", "Trebuchet MS", sans-serif;
+  --color-enamel: #142544;
+  --color-enamel-deep: #0c1830;
+  --color-enamel-lit: #274069;
+  --color-snowlight: #f6f1e6;
+  --color-lamp: #f2c37a;
+  --color-pillar: #b3262e;
+  --color-paper: #efe7d6;
+  --color-ink: #20242f;
+}
+@layer base {
+html, body, #root { height: 100%; margin: 0; background: #0c1830; color: var(--color-snowlight); overflow: hidden; font-family: var(--font-sign); -webkit-font-smoothing: antialiased; }
+canvas { display: block; }
+#root { position: relative; user-select: none; -webkit-user-select: none; touch-action: none; }
+button { cursor: pointer; font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--color-lamp); outline-offset: 4px; border-radius: 3px; }
+}
+/* the vitreous enamel street plate */
+.plate { background: linear-gradient(178deg, #1c3158, #11203d); box-shadow: 0 0 0 1px rgb(0 0 0 / .35), 0 6px 22px rgb(0 0 0 / .35), inset 0 0 0 3px #142544, inset 0 0 0 4.5px rgb(246 241 230 / .82), inset 0 1px 14px rgb(160 190 240 / .14); border-radius: 5px; }
+.sheet { background: linear-gradient(176deg, rgb(24 42 76 / .93), rgb(12 24 48 / .95)); backdrop-filter: blur(14px); }
+.paper { background: var(--color-paper); color: var(--color-ink); box-shadow: 0 14px 44px rgb(0 0 0 / .5); }
+.dusk { background: linear-gradient(to top, rgb(6 12 26 / .86), rgb(6 12 26 / .42) 34%, transparent 62%); }
+.soft-text { text-shadow: 0 1px 2px rgb(4 8 18 / .65), 0 2px 18px rgb(4 8 18 / .55); }
+input[type="range"] { appearance: none; height: 28px; background: transparent; width: 100%; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, var(--color-lamp) var(--v, 50%), rgb(246 241 230 / .22) var(--v, 50%)); }
+input[type="range"]::-moz-range-track { height: 3px; border-radius: 3px; background: rgb(246 241 230 / .22); }
+input[type="range"]::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--color-lamp); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6df, #f2c37a 60%, #b98238); box-shadow: 0 0 12px rgb(242 195 122 / .55); }
+input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6df, #f2c37a 60%, #b98238); }
+.quiet-scroll { scrollbar-width: thin; scrollbar-color: rgb(246 241 230 / .3) transparent; }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hang { 0% { transform: rotate(-5deg); opacity: 0; } 35% { opacity: 1; } 55% { transform: rotate(2.2deg); } 78% { transform: rotate(-.9deg); } 100% { transform: none; opacity: 1; } }
+.arrive { animation: arrive .7s cubic-bezier(.2,.7,.2,1) both; }
+.appear { animation: appear 1.4s ease both; }
+.hang { transform-origin: 20% -14px; animation: hang 1.5s cubic-bezier(.3,.6,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .arrive, .hang { animation: appear .3s both; } }

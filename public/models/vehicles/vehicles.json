@@ -1,0 +1,775 @@
+{
+ "version": 1,
+ "units": "metres, radians; glTF axes: +Y up, front of the vehicle +Z, +X is the vehicle's left (UK kerb side), origin on the ground at the centre",
+ "notes": {
+  "wheels": "wheel_FL/FR/RL/RR: origin at the hub. Roll = rotation about local X (positive drives forwards); steer = rotation about Y, use order YXZ",
+  "steeringWheel": "steering_wheel: multiply its rest rotation by a turn about its own local Y (localAxis); `axis` is that column axis in vehicle space, pointing at the driver",
+  "points": "empties, also present as nodes in the full model. Cameras look along +Z",
+  "lods": "lod0 = full model with named nodes; lod1/lod2 = one node `body`, at most three materials, colours in COLOR_0 (linear)",
+  "color0": "COLOR_0 is linear (glTF standard): baked occlusion, multiplied by the part colour on trim and trim_gloss",
+  "light": "buses only: vertex attribute _LIGHT (`_light` in three.js), linear RGB irradiance of the saloon lamps on interior meshes: add baseColor * COLOR_0 * _light * lightScale while the interior lights are on"
+ },
+ "attribution": "Original models made for this project (tools/vehicles). Lettering set in SIL OFL 1.1 fonts, see tools/vehicles/README.md",
+ "vehicles": {
+  "bus": {
+   "length": 8.4,
+   "width": 2.44,
+   "height": 4.38,
+   "wheelbase": 5.13,
+   "track": 2.08,
+   "wheelRadius": 0.5,
+   "frontAxleZ": 3.46,
+   "rearAxleZ": -1.67,
+   "wheels": {
+    "wheel_FL": [
+     1.03,
+     0.5,
+     3.46
+    ],
+    "wheel_FR": [
+     -1.03,
+     0.5,
+     3.46
+    ],
+    "wheel_RL": [
+     0.985,
+     0.5,
+     -1.67
+    ],
+    "wheel_RR": [
+     -0.985,
+     0.5,
+     -1.67
+    ]
+   },
+   "steeringWheel": {
+    "node": "steering_wheel",
+    "position": [
+     -0.62,
+     1.655,
+     3.42
+    ],
+    "rotation": [
+     -0.2079117,
+     0,
+     0,
+     0.9781476
+    ],
+    "localAxis": [
+     0,
+     1,
+     0
+    ],
+    "axis": [
+     0,
+     0.9135,
+     -0.4067
+    ]
+   },
+   "points": {
+    "light_head_L": [
+     0.845,
+     0.93,
+     4.1623
+    ],
+    "light_head_R": [
+     -0.845,
+     0.93,
+     4.1574
+    ],
+    "light_tail_R": [
+     -1.045,
+     0.74,
+     -4.1512
+    ],
+    "light_tail_L": [
+     1.02,
+     0.74,
+     -4.1512
+    ],
+    "cam_driver": [
+     -0.62,
+     2.06,
+     3.02
+    ],
+    "cam_upper_front": [
+     0.62,
+     3.69,
+     3.24
+    ],
+    "cam_upper_front_R": [
+     -0.62,
+     3.69,
+     3.24
+    ],
+    "cam_passenger": [
+     0.68,
+     1.85,
+     0.6
+    ],
+    "cam_platform": [
+     0.45,
+     2.04,
+     -3.55
+    ],
+    "door": [
+     1.95,
+     0,
+     -3.6
+    ],
+    "stairs_bottom": [
+     0.1,
+     0.44,
+     -3.62
+    ],
+    "stairs_top": [
+     0,
+     2.52,
+     -2.05
+    ],
+    "seat_driver": [
+     -0.62,
+     1.47,
+     2.98
+    ],
+    "seat_upper_1": [
+     0.49,
+     3.02,
+     3.22
+    ],
+    "seat_upper_2": [
+     0.91,
+     3.02,
+     3.22
+    ],
+    "seat_upper_3": [
+     -0.91,
+     3.02,
+     3.22
+    ],
+    "seat_upper_4": [
+     -0.49,
+     3.02,
+     3.22
+    ],
+    "seat_upper_5": [
+     0.49,
+     3.02,
+     2.505
+    ],
+    "seat_upper_6": [
+     0.91,
+     3.02,
+     2.505
+    ],
+    "seat_upper_7": [
+     -0.91,
+     3.02,
+     2.505
+    ],
+    "seat_upper_8": [
+     -0.49,
+     3.02,
+     2.505
+    ],
+    "seat_upper_9": [
+     0.49,
+     3.02,
+     1.79
+    ],
+    "seat_upper_10": [
+     0.91,
+     3.02,
+     1.79
+    ],
+    "seat_upper_11": [
+     -0.91,
+     3.02,
+     1.79
+    ],
+    "seat_upper_12": [
+     -0.49,
+     3.02,
+     1.79
+    ],
+    "seat_upper_13": [
+     0.49,
+     3.02,
+     1.075
+    ],
+    "seat_upper_14": [
+     0.91,
+     3.02,
+     1.075
+    ],
+    "seat_upper_15": [
+     -0.91,
+     3.02,
+     1.075
+    ],
+    "seat_upper_16": [
+     -0.49,
+     3.02,
+     1.075
+    ],
+    "seat_upper_17": [
+     0.49,
+     3.02,
+     0.36
+    ],
+    "seat_upper_18": [
+     0.91,
+     3.02,
+     0.36
+    ],
+    "seat_upper_19": [
+     -0.91,
+     3.02,
+     0.36
+    ],
+    "seat_upper_20": [
+     -0.49,
+     3.02,
+     0.36
+    ],
+    "seat_upper_21": [
+     0.49,
+     3.02,
+     -0.355
+    ],
+    "seat_upper_22": [
+     0.91,
+     3.02,
+     -0.355
+    ],
+    "seat_upper_23": [
+     -0.91,
+     3.02,
+     -0.355
+    ],
+    "seat_upper_24": [
+     -0.49,
+     3.02,
+     -0.355
+    ],
+    "seat_upper_25": [
+     0.49,
+     3.02,
+     -1.07
+    ],
+    "seat_upper_26": [
+     0.91,
+     3.02,
+     -1.07
+    ],
+    "seat_upper_27": [
+     -0.91,
+     3.02,
+     -1.07
+    ],
+    "seat_upper_28": [
+     -0.49,
+     3.02,
+     -1.07
+    ],
+    "seat_upper_29": [
+     0.49,
+     3.02,
+     -1.785
+    ],
+    "seat_upper_30": [
+     0.91,
+     3.02,
+     -1.785
+    ],
+    "seat_upper_31": [
+     0.49,
+     3.02,
+     -2.5
+    ],
+    "seat_upper_32": [
+     0.91,
+     3.02,
+     -2.5
+    ],
+    "seat_lower_1": [
+     -0.91,
+     1.18,
+     1.98
+    ],
+    "seat_lower_2": [
+     -0.49,
+     1.18,
+     1.98
+    ],
+    "seat_lower_3": [
+     0.49,
+     1.18,
+     1.98
+    ],
+    "seat_lower_4": [
+     0.91,
+     1.18,
+     1.98
+    ],
+    "seat_lower_5": [
+     -0.91,
+     1.18,
+     1.265
+    ],
+    "seat_lower_6": [
+     -0.49,
+     1.18,
+     1.265
+    ],
+    "seat_lower_7": [
+     0.49,
+     1.18,
+     1.265
+    ],
+    "seat_lower_8": [
+     0.91,
+     1.18,
+     1.265
+    ],
+    "seat_lower_9": [
+     -0.91,
+     1.18,
+     0.55
+    ],
+    "seat_lower_10": [
+     -0.49,
+     1.18,
+     0.55
+    ],
+    "seat_lower_11": [
+     0.49,
+     1.18,
+     0.55
+    ],
+    "seat_lower_12": [
+     0.91,
+     1.18,
+     0.55
+    ],
+    "seat_lower_13": [
+     -0.91,
+     1.18,
+     -0.165
+    ],
+    "seat_lower_14": [
+     -0.49,
+     1.18,
+     -0.165
+    ],
+    "seat_lower_15": [
+     0.49,
+     1.18,
+     -0.165
+    ],
+    "seat_lower_16": [
+     0.91,
+     1.18,
+     -0.165
+    ]
+   },
+   "triangles": {
+    "lod0": 88012,
+    "lod1": 4721,
+    "lod2": 2258
+   },
+   "materials": {
+    "lod0": [
+     "emit_blind_front",
+     "emit_blind_rear",
+     "emit_blind_side",
+     "emit_brake",
+     "emit_dash",
+     "emit_fairy",
+     "emit_head",
+     "emit_indicator",
+     "emit_interior",
+     "emit_side",
+     "emit_tail",
+     "fabric_moquette",
+     "floor_slats",
+     "glass_body",
+     "gold_print",
+     "metal_alu",
+     "metal_chrome",
+     "paint_black",
+     "paint_body",
+     "paint_cream",
+     "rubber",
+     "trim",
+     "trim_gloss",
+     "trim_print"
+    ],
+    "lod1": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ],
+    "lod2": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ]
+   },
+   "paint": "#a3121b",
+   "files": {
+    "lod0": "bus.glb",
+    "lod1": "bus.lod1.glb",
+    "lod2": "bus.lod2.glb"
+   },
+   "bytes": {
+    "lod0": 1284656,
+    "lod1": 79088,
+    "lod2": 52268
+   },
+   "lightScale": 1.6
+  },
+  "cab": {
+   "length": 4.58,
+   "width": 2.04,
+   "bodyWidth": 1.78,
+   "height": 1.9,
+   "wheelbase": 2.886,
+   "track": 1.496,
+   "wheelRadius": 0.336,
+   "frontAxleZ": 1.49,
+   "rearAxleZ": -1.396,
+   "wheels": {
+    "wheel_FL": [
+     0.748,
+     0.336,
+     1.49
+    ],
+    "wheel_FR": [
+     -0.748,
+     0.336,
+     1.49
+    ],
+    "wheel_RL": [
+     0.748,
+     0.336,
+     -1.396
+    ],
+    "wheel_RR": [
+     -0.748,
+     0.336,
+     -1.396
+    ]
+   },
+   "steeringWheel": {
+    "node": "steering_wheel",
+    "position": [
+     -0.38,
+     1.005,
+     0.5
+    ],
+    "rotation": [
+     -0.4848097,
+     0,
+     0,
+     0.8746197
+    ],
+    "localAxis": [
+     0,
+     1,
+     0
+    ],
+    "axis": [
+     0,
+     0.5299,
+     -0.848
+    ]
+   },
+   "points": {
+    "light_head_L": [
+     0.64,
+     0.785,
+     2.1349
+    ],
+    "light_tail_L": [
+     0.7,
+     0.8,
+     -2.0844
+    ],
+    "light_head_R": [
+     -0.64,
+     0.785,
+     2.1349
+    ],
+    "light_tail_R": [
+     -0.7,
+     0.8,
+     -2.0844
+    ],
+    "cam_driver": [
+     -0.38,
+     1.42,
+     0.05
+    ],
+    "cam_passenger": [
+     0.4,
+     1.36,
+     -1.12
+    ],
+    "door": [
+     1.35,
+     0,
+     -0.5
+    ],
+    "door_driver": [
+     -1.35,
+     0,
+     0.45
+    ],
+    "seat_driver": [
+     -0.38,
+     0.73,
+     0.16
+    ],
+    "seat_passenger_1": [
+     0.45,
+     0.71,
+     -1.1
+    ],
+    "seat_passenger_2": [
+     0,
+     0.71,
+     -1.1
+    ],
+    "seat_passenger_3": [
+     -0.45,
+     0.71,
+     -1.1
+    ]
+   },
+   "triangles": {
+    "lod0": 54972,
+    "lod1": 4180,
+    "lod2": 842
+   },
+   "materials": {
+    "lod0": [
+     "emit_brake",
+     "emit_head",
+     "emit_indicator",
+     "emit_interior",
+     "emit_meter",
+     "emit_reverse",
+     "emit_sign",
+     "emit_tail",
+     "glass_body",
+     "glass_lamp",
+     "metal_alu",
+     "metal_chrome",
+     "paint_body",
+     "rubber",
+     "trim",
+     "trim_gloss",
+     "trim_print"
+    ],
+    "lod1": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ],
+    "lod2": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ]
+   },
+   "paint": "#0a0a0c",
+   "files": {
+    "lod0": "cab.glb",
+    "lod1": "cab.lod1.glb",
+    "lod2": "cab.lod2.glb"
+   },
+   "bytes": {
+    "lod0": 507328,
+    "lod1": 53896,
+    "lod2": 17656
+   }
+  },
+  "car": {
+   "length": 3.05,
+   "width": 1.41,
+   "height": 1.35,
+   "wheelbase": 2.036,
+   "track": 1.2,
+   "wheelRadius": 0.254,
+   "frontAxleZ": 1.018,
+   "rearAxleZ": -1.018,
+   "wheels": {
+    "wheel_FL": [
+     0.6,
+     0.254,
+     1.018
+    ],
+    "wheel_FR": [
+     -0.6,
+     0.254,
+     1.018
+    ],
+    "wheel_RL": [
+     0.58,
+     0.254,
+     -1.018
+    ],
+    "wheel_RR": [
+     -0.58,
+     0.254,
+     -1.018
+    ]
+   },
+   "steeringWheel": {
+    "node": "steering_wheel",
+    "position": [
+     -0.31,
+     0.775,
+     0.415
+    ],
+    "rotation": [
+     -0.2756374,
+     0,
+     0,
+     0.9612617
+    ],
+    "localAxis": [
+     0,
+     1,
+     0
+    ],
+    "axis": [
+     0,
+     0.848,
+     -0.5299
+    ]
+   },
+   "points": {
+    "light_head_L": [
+     0.492,
+     0.64,
+     1.4927
+    ],
+    "light_tail_L": [
+     0.552,
+     0.59,
+     -1.4066
+    ],
+    "light_head_R": [
+     -0.492,
+     0.64,
+     1.4927
+    ],
+    "light_tail_R": [
+     -0.552,
+     0.59,
+     -1.4066
+    ],
+    "cam_driver": [
+     -0.31,
+     1.115,
+     -0.1
+    ],
+    "cam_passenger": [
+     0.31,
+     1.105,
+     -0.12
+    ],
+    "door": [
+     -1.05,
+     0,
+     0.05
+    ],
+    "seat_driver": [
+     -0.31,
+     0.5,
+     -0.02
+    ],
+    "seat_passenger_1": [
+     0.31,
+     0.5,
+     -0.02
+    ],
+    "seat_passenger_2": [
+     -0.28,
+     0.54,
+     -0.82
+    ],
+    "seat_passenger_3": [
+     0.28,
+     0.54,
+     -0.82
+    ]
+   },
+   "triangles": {
+    "lod0": 59345,
+    "lod1": 4346,
+    "lod2": 741
+   },
+   "materials": {
+    "lod0": [
+     "emit_brake",
+     "emit_fairy",
+     "emit_head",
+     "emit_indicator",
+     "emit_interior",
+     "emit_tail",
+     "glass_body",
+     "metal_alu",
+     "metal_chrome",
+     "paint_body",
+     "paint_roof",
+     "rubber",
+     "trim",
+     "trim_gloss",
+     "trim_print"
+    ],
+    "lod1": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ],
+    "lod2": [
+     "emit_lights",
+     "paint_body",
+     "trim"
+    ]
+   },
+   "paint": "#0a3a22",
+   "files": {
+    "lod0": "car.glb",
+    "lod1": "car.lod1.glb",
+    "lod2": "car.lod2.glb"
+   },
+   "bytes": {
+    "lod0": 634240,
+    "lod1": 69272,
+    "lod2": 16324
+   }
+  }
+ },
+ "blinds": {
+  "9": {
+   "front": "blinds/9.front.webp",
+   "side": "blinds/9.side.webp"
+  },
+  "12": {
+   "front": "blinds/12.front.webp",
+   "side": "blinds/12.side.webp"
+  },
+  "15": {
+   "front": "blinds/15.front.webp",
+   "side": "blinds/15.side.webp"
+  },
+  "159": {
+   "front": "blinds/159.front.webp",
+   "side": "blinds/159.side.webp"
+  }
+ }
+}

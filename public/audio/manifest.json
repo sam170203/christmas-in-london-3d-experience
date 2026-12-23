@@ -1,0 +1,748 @@
+{
+ "version": 1,
+ "music": {
+  "jazz": [
+   {
+    "id": "jazz_jingle_bells",
+    "file": "music/jazz_jingle_bells.mp3",
+    "title": "Jingle Bells",
+    "composer": "James Pierpont, 1857",
+    "seconds": 121.49,
+    "lufs": -16.0
+   },
+   {
+    "id": "jazz_god_rest",
+    "file": "music/jazz_god_rest.mp3",
+    "title": "God Rest You Merry, Gentlemen",
+    "composer": "English traditional",
+    "seconds": 118.463,
+    "lufs": -16.0
+   },
+   {
+    "id": "jazz_three_kings",
+    "file": "music/jazz_three_kings.mp3",
+    "title": "We Three Kings",
+    "composer": "John Henry Hopkins Jr., 1857",
+    "seconds": 109.483,
+    "lufs": -16.0
+   },
+   {
+    "id": "jazz_christmas_tree",
+    "file": "music/jazz_christmas_tree.mp3",
+    "title": "O Christmas Tree",
+    "composer": "German traditional",
+    "seconds": 111.139,
+    "lufs": -16.0
+   }
+  ],
+  "peaceful": [
+   {
+    "id": "peaceful_bleak_midwinter",
+    "file": "music/peaceful_bleak_midwinter.mp3",
+    "title": "In the Bleak Midwinter",
+    "composer": "Gustav Holst, 1906",
+    "seconds": 147.325,
+    "lufs": -16.0
+   },
+   {
+    "id": "peaceful_coventry_carol",
+    "file": "music/peaceful_coventry_carol.mp3",
+    "title": "Coventry Carol",
+    "composer": "English, 16th century",
+    "seconds": 131.787,
+    "lufs": -16.0
+   },
+   {
+    "id": "peaceful_o_holy_night",
+    "file": "music/peaceful_o_holy_night.mp3",
+    "title": "O Holy Night",
+    "composer": "Adolphe Adam, 1847",
+    "seconds": 120.366,
+    "lufs": -16.0
+   },
+   {
+    "id": "peaceful_greensleeves",
+    "file": "music/peaceful_greensleeves.mp3",
+    "title": "Greensleeves",
+    "composer": "English, 16th century",
+    "seconds": 119.559,
+    "lufs": -16.0
+   }
+  ],
+  "orchestral": [
+   {
+    "id": "orch_carol_of_the_bells",
+    "file": "music/orch_carol_of_the_bells.mp3",
+    "title": "Carol of the Bells",
+    "composer": "Mykola Leontovych, 1916",
+    "seconds": 110.952,
+    "lufs": -16.0
+   },
+   {
+    "id": "orch_o_come_all_ye_faithful",
+    "file": "music/orch_o_come_all_ye_faithful.mp3",
+    "title": "O Come, All Ye Faithful",
+    "composer": "attr. John Francis Wade, 18th century",
+    "seconds": 126.843,
+    "lufs": -16.0
+   },
+   {
+    "id": "orch_hark_the_herald",
+    "file": "music/orch_hark_the_herald.mp3",
+    "title": "Hark! The Herald Angels Sing",
+    "composer": "Felix Mendelssohn, 1840",
+    "seconds": 107.407,
+    "lufs": -16.0
+   },
+   {
+    "id": "orch_holly_and_ivy",
+    "file": "music/orch_holly_and_ivy.mp3",
+    "title": "The Holly and the Ivy",
+    "composer": "English traditional",
+    "seconds": 97.752,
+    "lufs": -16.0
+   }
+  ]
+ },
+ "wish": {
+  "id": "wish_silent_night",
+  "file": "music/wish_silent_night.mp3",
+  "title": "Silent Night",
+  "composer": "Franz Xaver Gruber, 1818",
+  "seconds": 146.273,
+  "lufs": -16.5
+ },
+ "loops": {
+  "carol_choir": {
+   "file": "loops/carol_choir.mp3",
+   "seconds": 67.5259,
+   "channels": 1,
+   "gain": 1.0,
+   "loop": {
+    "mode": "repeat",
+    "gap": [
+     2.5,
+     7
+    ]
+   },
+   "musical": true
+  },
+  "busker_violin": {
+   "file": "loops/busker_violin.mp3",
+   "seconds": 66.0903,
+   "channels": 1,
+   "gain": 0.9,
+   "loop": {
+    "mode": "repeat",
+    "gap": [
+     2.5,
+     7
+    ]
+   },
+   "musical": true
+  },
+  "busker_sax": {
+   "file": "loops/busker_sax.mp3",
+   "seconds": 69.9828,
+   "channels": 1,
+   "gain": 0.9,
+   "loop": {
+    "mode": "repeat",
+    "gap": [
+     2.5,
+     7
+    ]
+   },
+   "musical": true
+  },
+  "carousel_organ": {
+   "file": "loops/carousel_organ.mp3",
+   "seconds": 60.9135,
+   "channels": 1,
+   "gain": 0.85,
+   "loop": {
+    "mode": "repeat",
+    "gap": [
+     2.5,
+     7
+    ]
+   },
+   "musical": true
+  },
+  "handbells": {
+   "file": "loops/handbells.mp3",
+   "seconds": 69.1492,
+   "channels": 1,
+   "gain": 0.9,
+   "loop": {
+    "mode": "repeat",
+    "gap": [
+     2.5,
+     7
+    ]
+   },
+   "musical": true
+  },
+  "brass_band": {
+   "file": "loops/brass_band.mp3",
+   "seconds": 79.858,
+   "channels": 1,
+   "gain": 1.0,
+   "loop": {
+    "mode": "repeat",
+    "gap": [
+     2.5,
+     7
+    ]
+   },
+   "musical": true
+  },
+  "amb_city": {
+   "file": "loops/amb_city.mp3",
+   "seconds": 44.0,
+   "channels": 2,
+   "gain": 0.9,
+   "loop": {
+    "mode": "overlap",
+    "overlap": 3.0,
+    "curve": "power"
+   }
+  },
+  "amb_street_busy": {
+   "file": "loops/amb_street_busy.mp3",
+   "seconds": 48.0,
+   "channels": 2,
+   "gain": 0.9,
+   "loop": {
+    "mode": "overlap",
+    "overlap": 3.0,
+    "curve": "power"
+   }
+  },
+  "amb_crowd": {
+   "file": "loops/amb_crowd.mp3",
+   "seconds": 51.0,
+   "channels": 2,
+   "gain": 0.9,
+   "loop": {
+    "mode": "overlap",
+    "overlap": 3.0,
+    "curve": "power"
+   }
+  },
+  "amb_market": {
+   "file": "loops/amb_market.mp3",
+   "seconds": 51.0,
+   "channels": 2,
+   "gain": 0.9,
+   "loop": {
+    "mode": "overlap",
+    "overlap": 3.0,
+    "curve": "power"
+   }
+  },
+  "amb_cafe": {
+   "file": "loops/amb_cafe.mp3",
+   "seconds": 45.0,
+   "channels": 2,
+   "gain": 0.9,
+   "loop": {
+    "mode": "overlap",
+    "overlap": 3.0,
+    "curve": "power"
+   }
+  },
+  "amb_river": {
+   "file": "loops/amb_river.mp3",
+   "seconds": 48.0,
+   "channels": 2,
+   "gain": 0.9,
+   "loop": {
+    "mode": "overlap",
+    "overlap": 3.0,
+    "curve": "power"
+   }
+  },
+  "amb_wind": {
+   "file": "loops/amb_wind.mp3",
+   "seconds": 39.0,
+   "channels": 2,
+   "gain": 0.8,
+   "loop": {
+    "mode": "overlap",
+    "overlap": 3.0,
+    "curve": "power"
+   }
+  },
+  "amb_snow_hush": {
+   "file": "loops/amb_snow_hush.mp3",
+   "seconds": 39.0,
+   "channels": 2,
+   "gain": 0.7,
+   "loop": {
+    "mode": "overlap",
+    "overlap": 3.0,
+    "curve": "power"
+   }
+  },
+  "chestnuts": {
+   "file": "loops/chestnuts.mp3",
+   "seconds": 23.0,
+   "channels": 1,
+   "gain": 0.9,
+   "loop": {
+    "mode": "overlap",
+    "overlap": 2.0,
+    "curve": "power"
+   }
+  },
+  "bus_idle": {
+   "file": "loops/bus_idle.mp3",
+   "seconds": 5.5,
+   "channels": 1,
+   "gain": 1.0,
+   "loop": {
+    "mode": "periodic",
+    "start": 0.15,
+    "end": 5.3500000000000005
+   }
+  },
+  "bus_drive": {
+   "file": "loops/bus_drive.mp3",
+   "seconds": 5.4556,
+   "channels": 1,
+   "gain": 1.0,
+   "loop": {
+    "mode": "periodic",
+    "start": 0.15,
+    "end": 5.305555555555556
+   }
+  },
+  "cab_idle": {
+   "file": "loops/cab_idle.mp3",
+   "seconds": 5.094,
+   "channels": 1,
+   "gain": 1.0,
+   "loop": {
+    "mode": "periodic",
+    "start": 0.15,
+    "end": 4.944013605442177
+   }
+  },
+  "cab_drive": {
+   "file": "loops/cab_drive.mp3",
+   "seconds": 5.0976,
+   "channels": 1,
+   "gain": 1.0,
+   "loop": {
+    "mode": "periodic",
+    "start": 0.15,
+    "end": 4.947596371882087
+   }
+  },
+  "car_idle": {
+   "file": "loops/car_idle.mp3",
+   "seconds": 4.9643,
+   "channels": 1,
+   "gain": 1.0,
+   "loop": {
+    "mode": "periodic",
+    "start": 0.15,
+    "end": 4.814308390022676
+   }
+  },
+  "car_drive": {
+   "file": "loops/car_drive.mp3",
+   "seconds": 4.8778,
+   "channels": 1,
+   "gain": 1.0,
+   "loop": {
+    "mode": "periodic",
+    "start": 0.15,
+    "end": 4.727777777777778
+   }
+  },
+  "tyres_wet": {
+   "file": "loops/tyres_wet.mp3",
+   "seconds": 7.3,
+   "channels": 1,
+   "gain": 1.0,
+   "loop": {
+    "mode": "periodic",
+    "start": 0.15,
+    "end": 7.15
+   }
+  }
+ },
+ "shots": {
+  "step_stone": {
+   "files": [
+    "shots/step_stone_1.mp3",
+    "shots/step_stone_2.mp3",
+    "shots/step_stone_3.mp3",
+    "shots/step_stone_4.mp3",
+    "shots/step_stone_5.mp3",
+    "shots/step_stone_6.mp3",
+    "shots/step_stone_7.mp3",
+    "shots/step_stone_8.mp3"
+   ],
+   "gain": 0.85
+  },
+  "step_cobble": {
+   "files": [
+    "shots/step_cobble_1.mp3",
+    "shots/step_cobble_2.mp3",
+    "shots/step_cobble_3.mp3",
+    "shots/step_cobble_4.mp3",
+    "shots/step_cobble_5.mp3",
+    "shots/step_cobble_6.mp3",
+    "shots/step_cobble_7.mp3",
+    "shots/step_cobble_8.mp3"
+   ],
+   "gain": 0.9
+  },
+  "step_wood": {
+   "files": [
+    "shots/step_wood_1.mp3",
+    "shots/step_wood_2.mp3",
+    "shots/step_wood_3.mp3",
+    "shots/step_wood_4.mp3"
+   ],
+   "gain": 0.8
+  },
+  "bus_bell": {
+   "files": [
+    "shots/bus_bell.mp3"
+   ],
+   "gain": 0.5
+  },
+  "taxi_horn": {
+   "files": [
+    "shots/taxi_horn.mp3"
+   ],
+   "gain": 0.4
+  },
+  "car_door": {
+   "files": [
+    "shots/car_door.mp3"
+   ],
+   "gain": 0.6
+  },
+  "brake_squeal": {
+   "files": [
+    "shots/brake_squeal_1.mp3",
+    "shots/brake_squeal_2.mp3"
+   ],
+   "gain": 0.35
+  },
+  "air_hiss": {
+   "files": [
+    "shots/air_hiss_1.mp3",
+    "shots/air_hiss_2.mp3"
+   ],
+   "gain": 0.4
+  },
+  "shop_bell": {
+   "files": [
+    "shots/shop_bell.mp3"
+   ],
+   "gain": 0.4
+  },
+  "boat_horn": {
+   "files": [
+    "shots/boat_horn.mp3"
+   ],
+   "gain": 0.45
+  },
+  "applause": {
+   "files": [
+    "shots/applause.mp3"
+   ],
+   "gain": 0.5
+  },
+  "church_bells": {
+   "files": [
+    "shots/church_bells_1.mp3",
+    "shots/church_bells_2.mp3"
+   ],
+   "gain": 0.6
+  },
+  "clock_quarter": {
+   "files": [
+    "shots/clock_quarter.mp3"
+   ],
+   "gain": 0.7
+  },
+  "clock_hour": {
+   "files": [
+    "shots/clock_hour.mp3"
+   ],
+   "gain": 0.7
+  },
+  "cup_clink": {
+   "files": [
+    "shots/cup_clink_1.mp3",
+    "shots/cup_clink_2.mp3",
+    "shots/cup_clink_3.mp3"
+   ],
+   "gain": 0.45
+  },
+  "camera": {
+   "files": [
+    "shots/camera_1.mp3",
+    "shots/camera_2.mp3"
+   ],
+   "gain": 0.55
+  },
+  "ui_tick": {
+   "files": [
+    "shots/ui_tick_1.mp3",
+    "shots/ui_tick_2.mp3"
+   ],
+   "gain": 0.6
+  },
+  "ui_paper": {
+   "files": [
+    "shots/ui_paper_1.mp3",
+    "shots/ui_paper_2.mp3",
+    "shots/ui_paper_3.mp3"
+   ],
+   "gain": 0.6
+  },
+  "ui_open": {
+   "files": [
+    "shots/ui_open.mp3"
+   ],
+   "gain": 0.6
+  },
+  "ui_close": {
+   "files": [
+    "shots/ui_close.mp3"
+   ],
+   "gain": 0.6
+  },
+  "discover": {
+   "files": [
+    "shots/discover.mp3"
+   ],
+   "gain": 0.55
+  },
+  "sleigh_bells": {
+   "files": [
+    "shots/sleigh_bells.mp3"
+   ],
+   "gain": 0.5
+  }
+ },
+ "voices": [
+  {
+   "file": "voices/voice_angels.mp3",
+   "seconds": 2.33,
+   "text": "Oh, look at the angels!",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_mulled_wine.mp3",
+   "seconds": 2.62,
+   "text": "Shall we get a mulled wine?",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_hot_chocolate.mp3",
+   "seconds": 2.6,
+   "text": "One hot chocolate, please.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_beautiful.mp3",
+   "seconds": 2.82,
+   "text": "Oh, isn't it beautiful?",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_snowing.mp3",
+   "seconds": 2.38,
+   "text": "Look, it's snowing!",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_photo.mp3",
+   "seconds": 3.09,
+   "text": "Go on, stand there, I'll take a photo.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_happy_christmas.mp3",
+   "seconds": 2.35,
+   "text": "Happy Christmas, mate!",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_same_to_you.mp3",
+   "seconds": 2.91,
+   "text": "Merry Christmas! And to you!",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_freezing.mp3",
+   "seconds": 2.86,
+   "text": "My hands are absolutely freezing.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_lights.mp3",
+   "seconds": 3.51,
+   "text": "I never get tired of these lights.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_mince_pie.mp3",
+   "seconds": 3.08,
+   "text": "Go on then, one more mince pie.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_hold_hand.mp3",
+   "seconds": 2.54,
+   "text": "Come here, give me your hand.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_tree.mp3",
+   "seconds": 2.97,
+   "text": "Wow. Look at the size of that tree!",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_chestnuts.mp3",
+   "seconds": 3.04,
+   "text": "Can you smell the roasted chestnuts?",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_walk_home.mp3",
+   "seconds": 3.68,
+   "text": "Shall we walk? It's such a lovely night.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_every_year.mp3",
+   "seconds": 3.61,
+   "text": "We come here every year, you know.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_scarf.mp3",
+   "seconds": 2.61,
+   "text": "Here, have my scarf.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_wish.mp3",
+   "seconds": 2.91,
+   "text": "I wish we could stay a bit longer.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_window.mp3",
+   "seconds": 2.57,
+   "text": "Oh, come and see this window!",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_warm_up.mp3",
+   "seconds": 3.3,
+   "text": "Let's find somewhere warm for a cup of tea.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_romantic.mp3",
+   "seconds": 2.48,
+   "text": "You look lovely tonight.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_cheers.mp3",
+   "seconds": 3.56,
+   "text": "Cheers, everyone. Happy Christmas!",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_bus_here.mp3",
+   "seconds": 2.73,
+   "text": "Hurry up, the bus is here!",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_gran_love.mp3",
+   "seconds": 2.92,
+   "text": "Oh, my gran would love this.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_hear_choir.mp3",
+   "seconds": 3.33,
+   "text": "Listen. Can you hear the choir?",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_presents_done.mp3",
+   "seconds": 2.71,
+   "text": "Right, that's all the presents done.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_darling.mp3",
+   "seconds": 2.92,
+   "text": "Merry Christmas, darling.",
+   "gain": 0.9
+  },
+  {
+   "file": "voices/voice_london.mp3",
+   "seconds": 3.64,
+   "text": "London at Christmas. There's nothing like it.",
+   "gain": 0.9
+  }
+ ],
+ "engines": {
+  "bus": {
+   "idle": "bus_idle",
+   "drive": "bus_drive",
+   "idleRate": [
+    1.0,
+    1.55
+   ],
+   "driveRate": [
+    0.62,
+    1.32
+   ],
+   "gain": 0.9
+  },
+  "cab": {
+   "idle": "cab_idle",
+   "drive": "cab_drive",
+   "idleRate": [
+    1.0,
+    1.6
+   ],
+   "driveRate": [
+    0.6,
+    1.5
+   ],
+   "gain": 0.75
+  },
+  "car": {
+   "idle": "car_idle",
+   "drive": "car_drive",
+   "idleRate": [
+    1.0,
+    1.6
+   ],
+   "driveRate": [
+    0.52,
+    1.5
+   ],
+   "gain": 0.7
+  }
+ }
+}

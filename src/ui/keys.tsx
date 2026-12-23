@@ -1,0 +1,3 @@
+export const LIST: [string, string][] = [['W A S D', 'Walk, or drive'], ['Mouse', 'Look around'], ['Shift', 'Run'], ['Space', 'Hop, or handbrake'], ['C', 'Change view'], ['E', 'Sit, board, open, talk'], ['F', 'Headlights'], ['M', 'Map'], ['P', 'Take a photograph'], ['Esc', 'Pause']]
+export const Key = ({ children }: { children: string }) => <kbd className="inline-block min-w-7 rounded-[4px] border border-snowlight/50 bg-enamel-deep/60 px-1.5 py-0.5 text-center font-sign text-[13px] font-semibold">{children}</kbd>
+export const KEYS = () => <dl className="mb-4 grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-2 text-[15px]">{LIST.map(([k, t]) => <div key={k} className="contents"><dt><Key>{k}</Key></dt><dd className="opacity-90">{t}</dd></div>)}</dl>

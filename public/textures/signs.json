@@ -1,0 +1,774 @@
+{
+"texture": "signs.webp",
+"cols": 4,
+"rows": 12,
+"cell": [
+512,
+96
+],
+"channels": "R mask, G distance: (g - 0.502) * 16 = pixels inside the letter edge",
+"signs": [
+{
+"id": 0,
+"name": "PEMBERTON & VALE",
+"tags": [
+"luxury",
+"clothing"
+],
+"col": 0,
+"row": 0,
+"extent": [
+0.0566,
+0.9453
+],
+"letter": "#d9b46a",
+"fascia": "#0b1626"
+},
+{
+"id": 1,
+"name": "Marlow & Finch",
+"tags": [
+"luxury",
+"clothing"
+],
+"col": 1,
+"row": 0,
+"extent": [
+0.0566,
+0.9473
+],
+"letter": "#d9b46a",
+"fascia": "#17211c"
+},
+{
+"id": 2,
+"name": "HAWTHORNE LANE",
+"tags": [
+"highstreet",
+"clothing"
+],
+"col": 2,
+"row": 0,
+"extent": [
+0.0566,
+0.9434
+],
+"letter": "#f4ecd9",
+"fascia": "#1c1b1a"
+},
+{
+"id": 3,
+"name": "Isolde Wren",
+"tags": [
+"luxury",
+"clothing"
+],
+"col": 3,
+"row": 0,
+"extent": [
+0.1094,
+0.8945
+],
+"letter": "#f4ecd9",
+"fascia": "#2a1a20"
+},
+{
+"id": 4,
+"name": "KESTREL ROW",
+"tags": [
+"highstreet",
+"clothing"
+],
+"col": 0,
+"row": 1,
+"extent": [
+0.0625,
+0.9453
+],
+"letter": "#f4ecd9",
+"fascia": "#101215"
+},
+{
+"id": 5,
+"name": "Tamsin & Blythe",
+"tags": [
+"highstreet",
+"clothing"
+],
+"col": 1,
+"row": 1,
+"extent": [
+0.0547,
+0.9453
+],
+"letter": "#14110f",
+"fascia": "#e9dfd2"
+},
+{
+"id": 6,
+"name": "FENELLA ASHBY",
+"tags": [
+"luxury",
+"clothing",
+"cashmere"
+],
+"col": 2,
+"row": 1,
+"extent": [
+0.0605,
+0.9434
+],
+"letter": "#d9b46a",
+"fascia": "#2c2a26"
+},
+{
+"id": 7,
+"name": "Loom & Lantern",
+"tags": [
+"clothing",
+"cashmere"
+],
+"col": 3,
+"row": 1,
+"extent": [
+0.0547,
+0.9473
+],
+"letter": "#f4ecd9",
+"fascia": "#3a2a22"
+},
+{
+"id": 8,
+"name": "HARTLEY'S TOYS",
+"tags": [
+"toy"
+],
+"col": 0,
+"row": 2,
+"extent": [
+0.0273,
+0.9727
+],
+"letter": "#d9b46a",
+"fascia": "#7a0f16"
+},
+{
+"id": 9,
+"name": "The Tin Soldier",
+"tags": [
+"toy"
+],
+"col": 1,
+"row": 2,
+"extent": [
+0.0527,
+0.9492
+],
+"letter": "#d9b46a",
+"fascia": "#12305e"
+},
+{
+"id": 10,
+"name": "Ashcombe & Rye",
+"tags": [
+"food",
+"chocolate",
+"luxury"
+],
+"col": 2,
+"row": 2,
+"extent": [
+0.0508,
+0.9492
+],
+"letter": "#d9b46a",
+"fascia": "#2a130c"
+},
+{
+"id": 11,
+"name": "DELAFIELD",
+"tags": [
+"food",
+"chocolate",
+"luxury"
+],
+"col": 3,
+"row": 2,
+"extent": [
+0.1309,
+0.8516
+],
+"letter": "#d9b46a",
+"fascia": "#3a0f1c"
+},
+{
+"id": 12,
+"name": "Whitlock & Daughters",
+"tags": [
+"book"
+],
+"col": 0,
+"row": 3,
+"extent": [
+0.0547,
+0.9434
+],
+"letter": "#d9b46a",
+"fascia": "#14281e"
+},
+{
+"id": 13,
+"name": "CANDLEWICK BOOKS",
+"tags": [
+"book"
+],
+"col": 1,
+"row": 3,
+"extent": [
+0.0586,
+0.9434
+],
+"letter": "#f4ecd9",
+"fascia": "#1b2438"
+},
+{
+"id": 14,
+"name": "Rosalind Thorne",
+"tags": [
+"beauty",
+"luxury"
+],
+"col": 2,
+"row": 3,
+"extent": [
+0.0625,
+0.9414
+],
+"letter": "#f4ecd9",
+"fascia": "#6d3f45"
+},
+{
+"id": 15,
+"name": "MAISON EVERLEIGH",
+"tags": [
+"beauty",
+"luxury"
+],
+"col": 3,
+"row": 3,
+"extent": [
+0.0566,
+0.9434
+],
+"letter": "#d9b46a",
+"fascia": "#1a1416"
+},
+{
+"id": 16,
+"name": "Larkspur & Sons",
+"tags": [
+"jewellery",
+"luxury"
+],
+"col": 0,
+"row": 4,
+"extent": [
+0.0547,
+0.9453
+],
+"letter": "#d9b46a",
+"fascia": "#0a1230"
+},
+{
+"id": 17,
+"name": "ORRIN VALE",
+"tags": [
+"jewellery",
+"luxury"
+],
+"col": 1,
+"row": 4,
+"extent": [
+0.0547,
+0.9434
+],
+"letter": "#d9b46a",
+"fascia": "#101a2c"
+},
+{
+"id": 18,
+"name": "Thistlewood Hatters",
+"tags": [
+"hats",
+"clothing"
+],
+"col": 2,
+"row": 4,
+"extent": [
+0.0547,
+0.9434
+],
+"letter": "#f4ecd9",
+"fascia": "#3b1418"
+},
+{
+"id": 19,
+"name": "BRIAR & GLOVE",
+"tags": [
+"hats",
+"clothing"
+],
+"col": 3,
+"row": 4,
+"extent": [
+0.0547,
+0.9453
+],
+"letter": "#d9b46a",
+"fascia": "#1d2a22"
+},
+{
+"id": 20,
+"name": "Quillfeather Tea Co.",
+"tags": [
+"food",
+"tea"
+],
+"col": 0,
+"row": 5,
+"extent": [
+0.0547,
+0.9453
+],
+"letter": "#d9b46a",
+"fascia": "#123a34"
+},
+{
+"id": 21,
+"name": "SINGLETON & BRAE",
+"tags": [
+"food",
+"tea"
+],
+"col": 1,
+"row": 5,
+"extent": [
+0.0547,
+0.9473
+],
+"letter": "#d9b46a",
+"fascia": "#22313a"
+},
+{
+"id": 22,
+"name": "Pennywhistle & Rind",
+"tags": [
+"food",
+"cheese"
+],
+"col": 2,
+"row": 5,
+"extent": [
+0.0508,
+0.9492
+],
+"letter": "#f4ecd9",
+"fascia": "#1c2f4a"
+},
+{
+"id": 23,
+"name": "THE LARDER ROOM",
+"tags": [
+"food",
+"cheese",
+"highstreet"
+],
+"col": 3,
+"row": 5,
+"extent": [
+0.0586,
+0.9375
+],
+"letter": "#f4ecd9",
+"fascia": "#33402e"
+},
+{
+"id": 24,
+"name": "Butterwick Patisserie",
+"tags": [
+"food",
+"patisserie",
+"cafe"
+],
+"col": 0,
+"row": 6,
+"extent": [
+0.0547,
+0.9473
+],
+"letter": "#d9b46a",
+"fascia": "#4b6a72"
+},
+{
+"id": 25,
+"name": "Clementine Bakehouse",
+"tags": [
+"food",
+"patisserie",
+"cafe"
+],
+"col": 1,
+"row": 6,
+"extent": [
+0.0586,
+0.9434
+],
+"letter": "#f4ecd9",
+"fascia": "#7a3a1c"
+},
+{
+"id": 26,
+"name": "Fern & Hellebore",
+"tags": [
+"florist"
+],
+"col": 2,
+"row": 6,
+"extent": [
+0.0547,
+0.9453
+],
+"letter": "#f4ecd9",
+"fascia": "#24392c"
+},
+{
+"id": 27,
+"name": "Posy Whitlow",
+"tags": [
+"florist"
+],
+"col": 3,
+"row": 6,
+"extent": [
+0.2168,
+0.7891
+],
+"letter": "#f4ecd9",
+"fascia": "#55434c"
+},
+{
+"id": 28,
+"name": "EVERARD GAUNT",
+"tags": [
+"watch",
+"luxury"
+],
+"col": 0,
+"row": 7,
+"extent": [
+0.0586,
+0.9453
+],
+"letter": "#d9b46a",
+"fascia": "#12201c"
+},
+{
+"id": 29,
+"name": "Tidewell & Crane",
+"tags": [
+"shoes",
+"luxury"
+],
+"col": 1,
+"row": 7,
+"extent": [
+0.0547,
+0.9434
+],
+"letter": "#d9b46a",
+"fascia": "#3a2114"
+},
+{
+"id": 30,
+"name": "PADDLEFOOT",
+"tags": [
+"shoes",
+"highstreet"
+],
+"col": 2,
+"row": 7,
+"extent": [
+0.0605,
+0.9434
+],
+"letter": "#f4ecd9",
+"fascia": "#1a1c20"
+},
+{
+"id": 31,
+"name": "Hearth & Holly",
+"tags": [
+"home",
+"highstreet"
+],
+"col": 3,
+"row": 7,
+"extent": [
+0.0527,
+0.9531
+],
+"letter": "#f4ecd9",
+"fascia": "#2f3d38"
+},
+{
+"id": 32,
+"name": "MERIDEW HOME",
+"tags": [
+"home",
+"highstreet"
+],
+"col": 0,
+"row": 8,
+"extent": [
+0.0625,
+0.9414
+],
+"letter": "#14110f",
+"fascia": "#e4ddd2"
+},
+{
+"id": 33,
+"name": "Pirouette",
+"tags": [
+"dance",
+"luxury"
+],
+"col": 1,
+"row": 8,
+"extent": [
+0.3105,
+0.6914
+],
+"letter": "#f4ecd9",
+"fascia": "#7b5560"
+},
+{
+"id": 34,
+"name": "Cadenza & Co.",
+"tags": [
+"music"
+],
+"col": 2,
+"row": 8,
+"extent": [
+0.1094,
+0.8906
+],
+"letter": "#d9b46a",
+"fascia": "#2a1510"
+},
+{
+"id": 35,
+"name": "INKLING & QUIRE",
+"tags": [
+"stationery",
+"book"
+],
+"col": 3,
+"row": 8,
+"extent": [
+0.0547,
+0.9453
+],
+"letter": "#d9b46a",
+"fascia": "#1e2b45"
+},
+{
+"id": 36,
+"name": "Bartholomew Cork",
+"tags": [
+"wine",
+"food"
+],
+"col": 0,
+"row": 9,
+"extent": [
+0.0605,
+0.9434
+],
+"letter": "#d9b46a",
+"fascia": "#3a0d18"
+},
+{
+"id": 37,
+"name": "THE GILDED STAG",
+"tags": [
+"pub"
+],
+"col": 1,
+"row": 9,
+"extent": [
+0.041,
+0.959
+],
+"letter": "#d9b46a",
+"fascia": "#16251c"
+},
+{
+"id": 38,
+"name": "The Lamplighter",
+"tags": [
+"pub"
+],
+"col": 2,
+"row": 9,
+"extent": [
+0.0508,
+0.9492
+],
+"letter": "#d9b46a",
+"fascia": "#2a1010"
+},
+{
+"id": 39,
+"name": "THE ROBIN & CROWN",
+"tags": [
+"pub"
+],
+"col": 3,
+"row": 9,
+"extent": [
+0.043,
+0.957
+],
+"letter": "#d9b46a",
+"fascia": "#0f1e30"
+},
+{
+"id": 40,
+"name": "Juniper & Thyme",
+"tags": [
+"restaurant"
+],
+"col": 0,
+"row": 10,
+"extent": [
+0.0488,
+0.9434
+],
+"letter": "#d9b46a",
+"fascia": "#202a26"
+},
+{
+"id": 41,
+"name": "OSTERIA BELLWETHER",
+"tags": [
+"restaurant"
+],
+"col": 1,
+"row": 10,
+"extent": [
+0.0547,
+0.9453
+],
+"letter": "#f4ecd9",
+"fascia": "#3a1512"
+},
+{
+"id": 42,
+"name": "The Copper Kettle",
+"tags": [
+"cafe"
+],
+"col": 2,
+"row": 10,
+"extent": [
+0.1035,
+0.9219
+],
+"letter": "#d9b46a",
+"fascia": "#1f3a33"
+},
+{
+"id": 43,
+"name": "MILK & MARMALADE",
+"tags": [
+"cafe",
+"highstreet"
+],
+"col": 3,
+"row": 10,
+"extent": [
+0.0566,
+0.9453
+],
+"letter": "#f4ecd9",
+"fascia": "#8a4a1e"
+},
+{
+"id": 44,
+"name": "Winterbourne",
+"tags": [
+"department",
+"luxury"
+],
+"col": 0,
+"row": 11,
+"extent": [
+0.0527,
+0.9434
+],
+"letter": "#d9b46a",
+"fascia": "#0e1f1a"
+},
+{
+"id": 45,
+"name": "TREVANION",
+"tags": [
+"department",
+"luxury"
+],
+"col": 1,
+"row": 11,
+"extent": [
+0.0508,
+0.9473
+],
+"letter": "#d9b46a",
+"fascia": "#16161a"
+},
+{
+"id": 46,
+"name": "juno & otto",
+"tags": [
+"highstreet",
+"clothing"
+],
+"col": 2,
+"row": 11,
+"extent": [
+0.0996,
+0.877
+],
+"letter": "#f4ecd9",
+"fascia": "#c0392b"
+},
+{
+"id": 47,
+"name": "DAPPLE",
+"tags": [
+"highstreet",
+"beauty",
+"home"
+],
+"col": 3,
+"row": 11,
+"extent": [
+0.082,
+0.918
+],
+"letter": "#14110f",
+"fascia": "#d9c4b4"
+}
+]
+}

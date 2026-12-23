@@ -1,0 +1,105 @@
+{
+ "size": [
+  1536,
+  640
+ ],
+ "encoding": "sRGB",
+ "screens": [
+  {
+   "id": "watch",
+   "file": "watch.webp",
+   "brand": "Everard Gaunt",
+   "theme": "watch",
+   "seconds": 9,
+   "avg": [
+    0.0983,
+    0.0819,
+    0.0448
+   ]
+  },
+  {
+   "id": "perfume",
+   "file": "perfume.webp",
+   "brand": "Rosalind Thorne",
+   "theme": "perfume",
+   "seconds": 9,
+   "avg": [
+    0.0879,
+    0.0327,
+    0.0202
+   ]
+  },
+  {
+   "id": "airline",
+   "file": "airline.webp",
+   "brand": "Northerly",
+   "theme": "airline",
+   "seconds": 9,
+   "avg": [
+    0.0601,
+    0.1279,
+    0.3081
+   ]
+  },
+  {
+   "id": "chocolate",
+   "file": "chocolate.webp",
+   "brand": "Delafield",
+   "theme": "chocolate",
+   "seconds": 9,
+   "avg": [
+    0.0681,
+    0.0347,
+    0.0193
+   ]
+  },
+  {
+   "id": "theatre",
+   "file": "theatre.webp",
+   "brand": "The Snow Palace",
+   "theme": "theatre",
+   "seconds": 9,
+   "avg": [
+    0.1311,
+    0.061,
+    0.08
+   ]
+  },
+  {
+   "id": "store",
+   "file": "store.webp",
+   "brand": "Trevanion",
+   "theme": "department",
+   "seconds": 9,
+   "avg": [
+    0.0955,
+    0.052,
+    0.0233
+   ]
+  },
+  {
+   "id": "tea",
+   "file": "tea.webp",
+   "brand": "Quillfeather Tea Co.",
+   "theme": "tea",
+   "seconds": 9,
+   "avg": [
+    0.1099,
+    0.0898,
+    0.0591
+   ]
+  },
+  {
+   "id": "merry",
+   "file": "merry.webp",
+   "brand": "London",
+   "theme": "greeting",
+   "seconds": 12,
+   "avg": [
+    0.1031,
+    0.0822,
+    0.0729
+   ]
+  }
+ ]
+}

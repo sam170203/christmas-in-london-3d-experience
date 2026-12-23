@@ -1,0 +1,4 @@
+/** The few things the interface can ask of the world. The engine fills these in once it is ready. */
+export interface Actions { begin(): void; resume(): void; pause(): void; travel(x: number, z: number, yaw: number): void; wish(): void; endWish(): void; photo(): void; press(code: string): void; stick(x: number, y: number): void; guide(x: number, z: number, name: string): void; clearGuide(): void; stand(): void; pose(): { x: number; z: number; yaw: number }; route(): number[] | null; retry(): void }
+const none = () => {}
+export const actions: Actions = { begin: none, resume: none, pause: none, travel: none, wish: none, endWish: none, photo: none, press: none, stick: none, guide: none, clearGuide: none, stand: none, pose: () => ({ x: 0, z: 0, yaw: 0 }), route: () => null, retry: () => location.reload() }
