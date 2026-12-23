@@ -4,8 +4,9 @@ import { patchMaterial } from './globals'
 import { SIGNAL_GLSL } from '@/vehicles/signals'
 /** Texture layer and tile size for tri_* materials (see docs/ARCHITECTURE.md 4.1). */
 const LAYERS: Record<string, [number, number]> = { portland: [0, 2], brick: [1, 1.35], brickred: [2, 1.35], stucco: [3, 2], granite: [5, 0.6], slate: [6, 2], lead: [7, 2], concrete: [8, 2], cobble: [5, 0.8], wood: [9, 1], fabric: [11, 0.5] }
+export interface DressOptions { lightmap?: THREE.Texture; lightScale?: number; /** interior lit per vertex (`_light`) */ vertexLight?: boolean; /** a lamplit room: softer colours, and metal that has something to reflect */ room?: boolean }
 /** Give every material of a loaded model the city's light, and tri_* ones their stone, brick or timber. */
-export function dressModel(root: THREE.Object3D, o: { lightmap?: THREE.Texture; lightScale?: number } = {}) {
+export function dressModel(root: THREE.Object3D, o: DressOptions = {}) {
   const done = new Map<THREE.Material, THREE.Material>()
   root.traverse((n) => {
     const m = n as THREE.Mesh; if (!m.isMesh) return
@@ -14,7 +15,7 @@ export function dressModel(root: THREE.Object3D, o: { lightmap?: THREE.Texture; 
   })
   return root
 }
-export function dress(m: THREE.MeshStandardMaterial, o: { lightmap?: THREE.Texture; lightScale?: number; /** interior lit per vertex (`_light`) */ vertexLight?: boolean }): THREE.Material {
+export function dress(m: THREE.MeshStandardMaterial, o: DressOptions): THREE.Material {
   if (!m.isMeshStandardMaterial || m.userData.london) return m
   m.userData.london = true; const n = m.name
   if (n.startsWith('glass_')) { m.transparent = true; m.depthWrite = false; if ((m as THREE.MeshPhysicalMaterial).transmission) (m as THREE.MeshPhysicalMaterial).transmission = 0; if (m.opacity > 0.9) m.opacity = 0.28; m.roughness = Math.min(m.roughness, 0.08) }
@@ -30,7 +31,11 @@ export function dress(m: THREE.MeshStandardMaterial, o: { lightmap?: THREE.Textu
   }
   if (n.startsWith('emit_')) { key += 'emit'; pars += 'uniform float uEmit;'; m.userData.emit = uniforms.uEmit = { value: 1 }; emissive = 'totalEmissiveRadiance*=uEmit*uLamps;' }
   if (n.startsWith('emit_sig_')) { key += n; pars += 'varying vec4 vSig;' + SIGNAL_GLSL; emissive += `{ float s=signalPhase(vSig.xy,vSig.zw,uTime); totalEmissiveRadiance*=${n.endsWith('red') ? 'step(s,0.5)+step(0.5,s)*step(s,0.545)' : n.endsWith('amber') ? 'step(0.5,s)*step(s,0.545)+step(0.955,s)' : 'step(0.545,s)*step(s,0.955)'}; }`; vp = 'varying vec4 vSig;'; vm = '\n#ifdef USE_INSTANCING\n vSig=vec4(instanceMatrix[3].xz,instanceMatrix[2].xz);\n#else\n vSig=vec4(0.0,0.0,0.0,1.0);\n#endif\n' }
-  if (o.lightmap) { m.lightMap = null; pars += 'uniform sampler2D uBaked; uniform float uBakedK; varying vec2 vUvB;'; uniforms.uBaked = { value: o.lightmap }; uniforms.uBakedK = { value: o.lightScale ?? 1 }; key += 'baked'; emissive += 'totalEmissiveRadiance+=texture(uBaked,vUvB).rgb*uBakedK*diffuseColor.rgb*uLamps;' }
+  if (o.lightmap) { m.lightMap = null; pars += 'uniform sampler2D uBaked; uniform float uBakedK; varying vec2 vUvB;'; uniforms.uBaked = { value: o.lightmap }; uniforms.uBakedK = { value: o.lightScale ?? 1 }; key += 'baked'; emissive += 'totalEmissiveRadiance+=texture(uBaked,vUvB).rgb*uBakedK*diffuseColor.rgb*uLamps;'
+    if (o.room) {
+      key += 'room'; emissive = emissive.replace('texture(uBaked,vUvB).rgb*uBakedK*diffuseColor.rgb', 'roomTone(texture(uBaked,vUvB).rgb)*uBakedK*roomTone(diffuseColor.rgb)'); pars += 'vec3 roomTone(vec3 c){ return mix(vec3(dot(c,vec3(0.3,0.59,0.11))),c,0.78); }'
+      if (m.metalness > 0.5) { key += 'metal'; emissive += '{ vec3 q=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix); totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.0,0.80,0.56)*(0.07+0.34*smoothstep(0.0,0.95,q.y)+0.12*smoothstep(-0.1,-0.9,q.y)+0.7*pow(max(0.0,sin(q.x*7.0+1.0)*cos(q.z*6.0)),5.0)); }' }
+    } }
   if (o.vertexLight) { key += 'vl'; pars += 'varying vec3 vCab;'; vp += 'attribute vec3 _light; varying vec3 vCab;'; vm += 'vCab=_light;'; emissive += 'totalEmissiveRadiance+=diffuseColor.rgb*vCab*0.9;' }
   return patchMaterial(m, { key, fragmentPars: pars, surface, normal, rough, emissive, uniforms, vertexPars: vp + (o.lightmap ? 'attribute vec2 uv1; varying vec2 vUvB;' : ''), vertexMain: vm + (o.lightmap ? 'vUvB=uv1;' : '') })
 }

@@ -3,7 +3,7 @@ import { HASH_GLSL } from '../world/random'
 import { patchMaterial } from './globals'
 import { RELIEF_GLSL } from './relief'
 
-export const cityUniforms = {
+export const cityUniforms = { /** shopfronts taken away while one sits behind them: x, z, radius */ uHole: { value: new THREE.Vector3() },
   uSurfA: { value: null as THREE.DataArrayTexture | null }, uSurfB: { value: null as THREE.DataArrayTexture | null },
   uWinA: { value: null as THREE.DataArrayTexture | null }, uWinD: { value: null as THREE.DataArrayTexture | null }, uWinB: { value: null as THREE.DataArrayTexture | null },
   /** by window number: layer in the array (-1 = not there), brightness */
@@ -59,7 +59,7 @@ void surfaceBase(int sid, vec2 w, vec3 tint, bool tinted, float tone){
   if(ly==7||ly==6) gRough*=0.8;
   gAlb=alb;
 }`
-const CITY_VERT_PARS = /* glsl */ `
+const CITY_VERT_PARS = /* glsl */ `uniform vec3 uHole;
 attribute float surf; attribute vec4 iPos; attribute vec4 iScl; attribute vec4 iData; attribute vec3 iTint; varying float vSurf; varying vec4 vData; varying vec3 vTint; varying vec2 vUvw; varying vec3 vLP; varying vec3 vLN; varying vec2 vDim;`
 const CITY_VERT = /* glsl */ `
 vSurf=surf; vUvw=uv;
@@ -98,7 +98,7 @@ export function makeCityMaterial(unit = false, doubleSide = false): THREE.MeshSt
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, envMapIntensity: 1, side: doubleSide ? THREE.DoubleSide : THREE.FrontSide })
   if (unit) m.defines = { ...m.defines, CITY_UNIT: '' }
   return patchMaterial(m, {
-    key: 'city' + unit + doubleSide, begin: unit ? 'transformed=iPos.xyz+vec3(iPos.w,0.0,iScl.w)*(position.x*iScl.x)+vec3(0.0,position.y*iScl.y,0.0)+vec3(-iScl.w,0.0,iPos.w)*(position.z*iScl.z);' : undefined,
+    key: 'city' + unit + doubleSide, begin: unit ? 'transformed=iPos.xyz+vec3(iPos.w,0.0,iScl.w)*(position.x*iScl.x)+vec3(0.0,position.y*iScl.y,0.0)+vec3(-iScl.w,0.0,iPos.w)*(position.z*iScl.z); if(uHole.z>0.0&&iPos.y<1.0&&distance(iPos.xz,uHole.xy)<uHole.z) transformed=vec3(0.0,-90.0,0.0);' : undefined,
     beginNormal: unit ? '{ vec3 q=normal/iScl.xyz; objectNormal=normalize(vec3(iPos.w,0.0,iScl.w)*q.x+vec3(0.0,q.y,0.0)+vec3(-iScl.w,0.0,iPos.w)*q.z); }' : undefined, uniforms: cityUniforms, vertexPars: CITY_VERT_PARS, vertexMain: CITY_VERT,
     fragmentPars: 'varying float vSurf; varying vec4 vData; varying vec3 vTint; varying vec2 vUvw; varying vec3 vLP; varying vec3 vLN; varying vec2 vDim;\n' + COMMON,
     surface: 'diffuseColor.rgb=vec3(0.5);' + CITY_SURFACE.replace(/;\n\s*$/, ''),

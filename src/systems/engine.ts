@@ -53,7 +53,7 @@ export class Engine {
   /** people sitting in vehicles this frame: feet position, heading, who */
   readonly sitters: Sitter[] = []
   /** where the visitor is, on foot or on wheels */
-  readonly focus = new THREE.Vector3(); indoors = false
+  readonly focus = new THREE.Vector3(); /** the name of the café one is in */ indoors: string | null = null
   /** set by vehicles: takes over controls and camera while riding */
   ride: { update(dt: number, e: Engine): void; camera(cam: THREE.PerspectiveCamera, dt: number): void; focus: THREE.Vector3; leave?(): void; still?: boolean } | null = null
   /** lets crowds and cars nudge the walker aside */
@@ -112,7 +112,7 @@ export class Engine {
   glide(d = 0.9) { this.blend = { p: this.camera.position.clone(), q: this.camera.quaternion.clone(), fov: this.camera.fov, t: 0, d } }
   async curtain(down: boolean, seconds = 0.6) { this.fadeTo = down ? 1 : 0; this.fadeK = 1 / seconds; await new Promise((r) => setTimeout(r, seconds * 1000 + 40)) }
   private async wait(x: number, z: number, most = 9000) { const t = performance.now(); do await new Promise((r) => setTimeout(r, 120)); while (!this.settled(x, z) && performance.now() - t < most) }
-  async travel(x: number, z: number, deg: number) { await this.curtain(true); this.ride?.leave?.(); this.ride = null; this.indoors = false; this.player.walls = this.walls; useStore.getState().set({ riding: null, seated: false, card: null }); this.player.place(x, z, deg * 0.0174533); this.guide.clear(); this.blend = null; await this.wait(x, z); await this.curtain(false, 1) }
+  async travel(x: number, z: number, deg: number) { await this.curtain(true); this.ride?.leave?.(); this.ride = null; this.indoors = null; this.player.walls = this.walls; useStore.getState().set({ riding: null, seated: false, card: null }); this.player.place(x, z, deg * 0.0174533); this.guide.clear(); this.blend = null; await this.wait(x, z); await this.curtain(false, 1) }
   hintWish() { const s = useStore.getState(); s.set({ wishFound: true }); setTimeout(() => { s.set({ toast: 'Something is waiting for you by the river. You will find it on the pause page.' }); setTimeout(() => s.set({ toast: null }), 9000) }, 14000) }
   async wish() {
     const s = useStore.getState(); this.input.unlock(); await this.curtain(true, 1.2); s.set({ phase: 'wish', panel: 'none', map: false, card: null, prompt: null, wishFound: true }); void this.sound.unlock(); this.sound.wish(true); this.weather.boost = 0.62
@@ -141,7 +141,7 @@ export class Engine {
         else { this.player.look(this.input, st.sensitivity, st.invertY); if (this.input.hit('KeyC')) s.set({ view: s.view === 'third' ? 'first' : 'third' }); this.player.view = this.indoors ? 'first' : s.view; this.player.step(dt, this.input, this.nudge ?? undefined); if (s.seated !== !!this.player.seat) s.set({ seated: !!this.player.seat }) }
       }
       if (this.ride) { this.ride.camera(cam, dt); this.focus.copy(this.ride.focus) } else { this.player.camera(cam, dt, st.fov, st.headBob); this.focus.copy(this.player.pos) }
-      const name = placeAt(this.focus.x, this.focus.z)?.name ?? 'London'; if (name !== s.place) s.set({ place: name })
+      const name = this.indoors ?? placeAt(this.focus.x, this.focus.z)?.name ?? 'London'; if (name !== s.place) s.set({ place: name })
     }
     const b = this.blend; if (b) { b.t += dt; const k = Math.min(1, b.t / b.d), u = k * k * k * (k * (k * 6 - 15) + 10); cam.position.lerpVectors(b.p, cam.position.clone(), u); cam.quaternion.copy(b.q.clone().slerp(cam.quaternion.clone(), u)); cam.fov = b.fov + (cam.fov - b.fov) * u; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); if (k >= 1) this.blend = null }
     G.uPx.value = G.uResolution.value.y / (2 * Math.tan((cam.fov * Math.PI) / 360))
@@ -164,7 +164,7 @@ export class Engine {
   /** a photograph becomes a postcard */
   private develop() {
     this.shutter = false; this.flash = 0.09; this.sound?.play('camera'); const s = useStore.getState(), src = this.gl.domElement, w = 960, h = 640, k = Math.max(w / src.width, h / src.height), c = document.createElement('canvas'); c.width = w; c.height = h
-    c.getContext('2d')!.drawImage(src, (w - src.width * k) / 2, (h - src.height * k) / 2, src.width * k, src.height * k); const name = placeAt(this.focus.x, this.focus.z)?.name ?? 'London'
+    c.getContext('2d')!.drawImage(src, (w - src.width * k) / 2, (h - src.height * k) / 2, src.width * k, src.height * k); const name = this.indoors ?? placeAt(this.focus.x, this.focus.z)?.name ?? 'London'
     s.set({ postcards: [...s.postcards, `${name}|${c.toDataURL('image/jpeg', 0.84)}`].slice(-16), toast: `A postcard from ${name}` }); setTimeout(() => useStore.getState().set({ toast: null }), 2600)
   }
   dispose() { this.input.dispose(); for (const y of this.systems) y.dispose?.() }

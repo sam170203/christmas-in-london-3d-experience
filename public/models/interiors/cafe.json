@@ -1,0 +1,77 @@
+{
+ "model": "cafe.glb",
+ "lightmap": "cafe.light.webp",
+ "lightScale": 2.4426,
+ "note": "white-surface radiance = srgbToLinear(texel) * lightScale; in three.js use lightMapIntensity = lightScale * PI",
+ "size": [
+  8,
+  3.4,
+  11
+ ],
+ "nodes": {
+  "counter": {
+   "position": [
+    1.55,
+    0.0,
+    -5.45
+   ],
+   "yaw": 90.0
+  },
+  "seat_1": {
+   "position": [
+    -2.48,
+    0.46,
+    -2.15
+   ],
+   "yaw": 90.0
+  },
+  "seat_2": {
+   "position": [
+    -2.48,
+    0.46,
+    -5.15
+   ],
+   "yaw": 90.0
+  },
+  "seat_3": {
+   "position": [
+    -1.05,
+    0.44,
+    -9.35
+   ],
+   "yaw": 34.0
+  },
+  "seat_4": {
+   "position": [
+    1.1,
+    0.44,
+    -9.3
+   ],
+   "yaw": -32.0
+  },
+  "seat_5": {
+   "position": [
+    0.049,
+    0.46,
+    -3.41
+   ],
+   "yaw": 105.0
+  },
+  "seat_6": {
+   "position": [
+    0.233,
+    0.46,
+    -5.138
+   ],
+   "yaw": 70.0
+  },
+  "view_window": {
+   "position": [
+    2.36,
+    1.22,
+    -0.86
+   ],
+   "yaw": 0.0
+  }
+ }
+}
