@@ -14,6 +14,7 @@ import { planDecor } from '@/world/decor'
 import { CAROUSEL, planSites } from '@/world/sites'
 import { CollisionWorld } from '@/world/collide'
 import { PathGraph, kerbWalks } from '@/world/graph'
+import { marketWalks } from '@/world/market'
 import { Kerbs, type Item } from '@/world/scatter'
 import { ChristmasTrees } from '@/environments/ChristmasTrees'
 import { Hangings } from '@/environments/Hangings'
@@ -90,7 +91,7 @@ export class Engine {
     for (const s of planSites(city).stalls) { const [w, d, f] = s.kind === 'cart_chestnut' ? [0.75, 0.55, 0.6] : [1.55, 1.15, 1.42], c = Math.cos(s.yaw), n = Math.sin(s.yaw); this.walls.addRing([[-w, -d], [w, -d], [w, f], [-w, f]].flatMap(([x, z]) => [s.x + x! * c + z! * n, s.z - x! * n + z! * c]), 1, 3) }
     this.walls.addRing(Array.from({ length: 16 }, (_, i) => [CAROUSEL.x + Math.sin(i * 0.3927) * CAROUSEL.r, CAROUSEL.z + Math.cos(i * 0.3927) * CAROUSEL.r]).flat(), 1, 3)
     progress(0.72, 'Finding the way')
-    this.graph = new PathGraph({ walks: [...city.walks, ...kerbWalks(city, this.walls)] }, this.walls, (x, z) => { const k = this.kerbs.nearest(x, z); return !!k && k.d < -0.3 }); this.weather = new Weather(this.qn === 'low' ? 3500 : 9000); this.guide = new Guide(this.graph); this.sound = new Sound(city.river); this.scene.add(this.weather.root, this.guide.root, this.shadows.mesh)
+    this.graph = new PathGraph({ walks: [...city.walks, ...marketWalks(), ...kerbWalks(city, this.walls)] }, this.walls, (x, z) => { const k = this.kerbs.nearest(x, z); return !!k && k.d < -0.3 }); this.weather = new Weather(this.qn === 'low' ? 3500 : 9000); this.guide = new Guide(this.graph); this.sound = new Sound(city.river); this.scene.add(this.weather.root, this.guide.root, this.shadows.mesh)
     this.systems.push(this.weather, this.spots, this.guide, this.sound); this.wire()
     const { populate } = await import('./populate'); await populate(this, progress)
     progress(1, 'Welcome')

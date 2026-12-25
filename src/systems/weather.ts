@@ -1,3 +1,4 @@
+import { underMarketRoof } from '@/world/market'
 import * as THREE from 'three'
 import { G } from '@/render/globals'
 import { skyUniforms } from '@/render/sky'
@@ -31,6 +32,6 @@ void main(){ vec3 B=vec3(34.0,15.0,34.0); float fall=0.75+aux.x*0.7; vec3 q=posi
     G.uSky.value.lerp(L.sky, k); G.uSkyGlow.value.lerp(L.glow, k); skyUniforms.uZenith.value.lerp(L.zenith, k); skyUniforms.uHorizon.value.lerp(L.horizon, k); skyUniforms.uCloud.value += (L.cloud - skyUniforms.uCloud.value) * k
     const gr = e.pipeline.grade, m = e.pipeline.mist; gr.uExposure.value += (L.exposure - gr.uExposure.value) * k; m.uDensity.value += (0.0019 * st.mist - m.uDensity.value) * k; G.uWet.value += (st.wet - G.uWet.value) * k; e.volGain += (L.vol - e.volGain) * k
     this.amount = damp(this.amount, Math.max(st.snow, this.boost), 0.8, dt || 1); const s = this.amount; G.uSnow.value = s; const u = this.mat.uniforms; u.uAmt!.value = s * s * 0.9 + s * 0.1; (u.uEye!.value as THREE.Vector3).copy(e.camera.position);
-    this.wind.set(0.55 + 0.5 * Math.sin(e.time * 0.07), 0.3 + 0.3 * Math.sin(e.time * 0.051 + 1)); this.snow.visible = s > 0.015 && !e.indoors
+    this.wind.set(0.55 + 0.5 * Math.sin(e.time * 0.07), 0.3 + 0.3 * Math.sin(e.time * 0.051 + 1)); this.snow.visible = s > 0.015 && !e.indoors && !underMarketRoof(e.camera.position.x, e.camera.position.z)
   }
 }

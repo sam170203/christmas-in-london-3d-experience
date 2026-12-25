@@ -19,7 +19,7 @@
   384,
   312
  ],
- "layers": 15,
+ "layers": 20,
  "files": [
   {
    "first": 0,
@@ -35,7 +35,7 @@
   },
   {
    "first": 13,
-   "count": 2,
+   "count": 7,
    "colour": "windows.1.webp",
    "depth": "windows.1.d.webp",
    "backdrop": "windows.1.b.webp",
@@ -230,8 +230,68 @@
    "fascia": "#3a2a22"
   },
   {
-   "id": "win_18",
+   "id": "win_14",
    "layer": 9,
+   "theme": "Shoemaker: the ribboned staircase",
+   "tags": [
+    "shoes",
+    "luxury"
+   ],
+   "gain": 1.835,
+   "avg": [
+    0.0904,
+    0.0693,
+    0.034
+   ],
+   "names": [
+    "Tidewell & Crane"
+   ],
+   "fascia": "#3a2114"
+  },
+  {
+   "id": "win_15",
+   "layer": 10,
+   "theme": "Christmas dinner laid by the fire",
+   "tags": [
+    "home",
+    "luxury"
+   ],
+   "gain": 2.238,
+   "avg": [
+    0.0898,
+    0.0477,
+    0.0197
+   ],
+   "names": [
+    "Hearth & Holly",
+    "Meridew Home"
+   ],
+   "fascia": "#2f3d38"
+  },
+  {
+   "id": "win_17",
+   "layer": 11,
+   "theme": "Paper-cut London by moonlight",
+   "tags": [
+    "stationery",
+    "department",
+    "luxury"
+   ],
+   "gain": 1.536,
+   "avg": [
+    0.0899,
+    0.088,
+    0.114
+   ],
+   "names": [
+    "Inkling & Quire",
+    "Winterbourne"
+   ],
+   "fascia": "#1e2b45"
+  },
+  {
+   "id": "win_18",
+   "layer": 12,
    "theme": "Winter wood: a fox under the stars",
    "tags": [
     "luxury",
@@ -250,8 +310,45 @@
    "fascia": "#0e1f1a"
   },
   {
+   "id": "win_20",
+   "layer": 13,
+   "theme": "Music shop: violins, a cello and a gramophone",
+   "tags": [
+    "music"
+   ],
+   "gain": 1.996,
+   "avg": [
+    0.0943,
+    0.0576,
+    0.0341
+   ],
+   "names": [
+    "Cadenza & Co."
+   ],
+   "fascia": "#2a1510"
+  },
+  {
+   "id": "win_21",
+   "layer": 14,
+   "theme": "Stationer: letters flying to the North Pole",
+   "tags": [
+    "stationery",
+    "book"
+   ],
+   "gain": 1.822,
+   "avg": [
+    0.1011,
+    0.0653,
+    0.0513
+   ],
+   "names": [
+    "Inkling & Quire"
+   ],
+   "fascia": "#1e2b45"
+  },
+  {
    "id": "win_22",
-   "layer": 10,
+   "layer": 15,
    "theme": "Pub: etched glass and a glowing bar",
    "tags": [
     "pub"
@@ -271,7 +368,7 @@
   },
   {
    "id": "win_23",
-   "layer": 11,
+   "layer": 16,
    "theme": "Restaurant: candlelit tables",
    "tags": [
     "restaurant"
@@ -290,7 +387,7 @@
   },
   {
    "id": "win_24",
-   "layer": 12,
+   "layer": 17,
    "theme": "Cafe counter: pastry case, espresso machine, pendants",
    "tags": [
     "cafe",
@@ -310,7 +407,7 @@
   },
   {
    "id": "win_25",
-   "layer": 13,
+   "layer": 18,
    "theme": "Cafe parlour: armchairs, books and a fire",
    "tags": [
     "cafe",
@@ -330,7 +427,7 @@
   },
   {
    "id": "win_26",
-   "layer": 14,
+   "layer": 19,
    "theme": "Boutique interior: rails, tree and chandelier",
    "tags": [
     "clothing",

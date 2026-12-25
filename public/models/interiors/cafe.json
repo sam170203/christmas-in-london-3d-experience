@@ -1,7 +1,7 @@
 {
  "model": "cafe.glb",
  "lightmap": "cafe.light.webp",
- "lightScale": 2.4426,
+ "lightScale": 2.3434,
  "note": "white-surface radiance = srgbToLinear(texel) * lightScale; in three.js use lightMapIntensity = lightScale * PI",
  "size": [
   8,
@@ -68,8 +68,8 @@
   "view_window": {
    "position": [
     2.36,
-    1.22,
-    -0.86
+    1.32,
+    -1.02
    ],
    "yaw": 0.0
   }

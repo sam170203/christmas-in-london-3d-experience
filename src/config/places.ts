@@ -25,7 +25,7 @@ export const LANDMARKS: Landmark[] = [
   { id: 'nelson', name: "Nelson's Column", body: 'Fifty-two metres of granite. The four bronze lions were cast by Landseer; children have climbed them ever since.', x: 469, z: 255, r: 20 },
   { id: 'gallery', name: 'The National Gallery', body: 'Two thousand paintings behind that portico, and it costs nothing to come in out of the cold and look at them.', x: 443, z: 176, r: 26 },
   { id: 'stmartin', name: 'St Martin-in-the-Fields', body: 'When it was built, these really were fields. On December evenings there are carols by candlelight.', x: 531, z: 138, r: 20 },
-  { id: 'market', name: 'The Market Building', body: 'Flowers and fruit were sold here for three hundred years. Now it is chocolate, soap, and someone singing Puccini downstairs.', x: 802, z: -205, r: 14 },
+  { id: 'market', name: 'The Market Building', body: 'Flowers and fruit were sold here for three hundred years. Now it is chocolate, soap, and a choir singing under the glass roof.', x: 802, z: -205, r: 14 },
   { id: 'stpaul', name: "The Actors' Church", body: "St Paul's, Covent Garden. The first Punch and Judy show anyone wrote down was performed under this portico in 1662.", x: 789, z: -178, r: 10 },
   { id: 'liberty', name: 'Liberty', body: 'The timbers came from two old warships. Inside, everything smells of scarves.', x: -329, z: -417, r: 24 },
   { id: 'bigben', name: 'Elizabeth Tower', body: 'Big Ben is the bell, not the tower. If you hear it across the water, you are allowed one wish.', x: 1034, z: 872, r: 14 },

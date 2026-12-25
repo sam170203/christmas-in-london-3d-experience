@@ -3,8 +3,9 @@ import { loadModel } from '@/render/models'
 import { dressModel } from '@/render/tri'
 import type { CollisionWorld } from '@/world/collide'
 import { LAYER } from '@/render/pipeline'
+import { marketShops, type Shopfront } from './MarketShops'
 
-export interface LandmarkMeta { /** far skyline: where it stands seen from the West End and from Tower Bridge (the map is folded between them) */ fromWest?: [number, number, number]; fromEast?: [number, number, number]; dial?: { sides: Record<string, [number, number, number]> }; file: string; tris: number; position?: [number, number, number]; yaw?: number; lightMap?: string; lightScale?: number; lightMapIntensity?: number; lod1?: string; lod1LightMap?: string; lod1LightScale?: number; collision?: { poly: [number, number][]; height?: number }[]; viewpoints?: { pos: number[]; look: number[] }[]; bounds: { min: number[]; max: number[] }; kit?: boolean; title?: string }
+export interface LandmarkMeta { /** little shops inside: their windows are painted scenes */ shopfronts?: Shopfront[]; /** round columns one cannot walk through */ columns?: { granite: [number, number][]; iron: [number, number][] }; /** far skyline: where it stands seen from the West End and from Tower Bridge (the map is folded between them) */ fromWest?: [number, number, number]; fromEast?: [number, number, number]; dial?: { sides: Record<string, [number, number, number]> }; file: string; tris: number; position?: [number, number, number]; yaw?: number; lightMap?: string; lightScale?: number; lightMapIntensity?: number; lod1?: string; lod1LightMap?: string; lod1LightScale?: number; collision?: { poly: [number, number][]; height?: number }[]; viewpoints?: { pos: number[]; look: number[] }[]; bounds: { min: number[]; max: number[] }; kit?: boolean; title?: string }
 interface L { id: string; m: LandmarkMeta; root: THREE.Group; hi?: THREE.Object3D; lo?: THREE.Object3D; busyHi?: boolean; busyLo?: boolean; r: number; near: number; hands?: { o: THREE.Object3D; axis: THREE.Vector3; hour: boolean }[] }
 /** Monuments: a light version is always there on the skyline, the full one arrives as you walk up to it. */
 export class Landmarks {
@@ -17,6 +18,7 @@ export class Landmarks {
       const root = new THREE.Group(); root.position.fromArray(at); root.rotation.y = m.yaw ?? 0; root.updateMatrixWorld(true); this.root.add(root)
       const s = m.bounds, r = Math.hypot(s.max[0]! - s.min[0]!, s.max[2]! - s.min[2]!) / 2; this.list.push({ id, m, root, r, near: r + 110 })
       const c = Math.cos(m.yaw ?? 0), sn = Math.sin(m.yaw ?? 0); for (const p of m.collision ?? []) world.addRing(p.poly.flatMap(([x, z]) => [at[0] + x * c + z * sn, at[2] - x * sn + z * c]), 1, p.height ?? 99)
+      for (const [r, ps] of [[0.44, m.columns?.granite], [0.2, m.columns?.iron]] as const) for (const [x, z] of ps ?? []) world.addCircle(at[0] + x * c + z * sn, at[2] - x * sn + z * c, r)
     }
   }
   private async load(l: L, hi: boolean) {
@@ -26,6 +28,7 @@ export class Landmarks {
       const [g, t] = await Promise.all([loadModel(this.base + 'models/landmarks/' + file), lm ? new THREE.TextureLoader().loadAsync(this.base + 'models/landmarks/' + lm) : null])
       if (t) { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace }
       const o = dressModel(g.scene, t ? { lightmap: t, lightScale: (scale ?? 1) * (l.m.fromWest ? 5 : 1) /* floodlit, and seen through a mile of mist */ } : {}); o.traverse((n) => { if (!hi && l.m.lod1) n.layers.enable(LAYER.MAIN) })
+      if (hi && l.m.shopfronts) { const b = o.getObjectByName('shop_back'); if (b) b.visible = false; o.add(marketShops(l.m.shopfronts)) }
       if (hi) l.hi = o; else l.lo = o; if (l.m.dial) o.traverse((n) => { const q = /^hand_(hour|minute)_([nesw])$/.exec(n.name); if (q) (l.hands ??= []).push({ o: n, axis: new THREE.Vector3(...l.m.dial!.sides[q[2]!]!), hour: q[1] === 'hour' }) }); l.root.add(o); this.onLoad?.(l.id, o)
     } catch (e) { console.warn('landmark', l.id, e) }
   }

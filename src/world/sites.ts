@@ -5,6 +5,7 @@
 import { FRONT, type City } from './city'
 import { TREES, type DecorLight } from './decor'
 import { CollisionWorld, pointInRing } from './collide'
+import { inMarket, MARKET, MARKET_CHOIR, MARKET_PROPS, MARKET_STALLS, marketYaw } from './market'
 export type StallKind = 'stall_a' | 'stall_b' | 'stall_c' | 'stall_food' | 'stall_drink' | 'cart_chestnut'
 /** yaw is a three.js rotation.y: the front (+Z) looks along (sin yaw, cos yaw) */
 export interface Stall { x: number; z: number; yaw: number; kind: StallKind; name: string; offer: string; line: string; voice?: string; site: string }
@@ -45,6 +46,8 @@ export function planSites(city: City): SitePlan {
   { const [ax, az] = sq(-40, 36), [bx, bz] = sq(-9, 36), [cx, cz] = sq(9, 36), [dx, dz] = sq(42, 36); lane('trafalgar', ax, az, bx, bz, -1.1, 4.1, [1]); lane('trafalgar', cx, cz, dx, dz, -1.1, 4.1, [1]) }
   // Covent Garden: a few on the piazza, the rest is the market building itself
   lane('covent', 833, -166, 862, -187, 0.6, 4.2, [-1]); lane('covent', 760, -186, 776, -196, 2.6, 4.2, [1])
+  for (const s of MARKET_STALLS) { const [x, z] = inMarket(s.x, s.z); if (free(x, z, 0.9)) { stalls.push({ x, z, yaw: marketYaw(0, s.face), site: 'covent', ...TRADES[n++ % TRADES.length]! }); taken.push([x, z, 1.2]) } }
+  for (const q of MARKET_PROPS) { const [x, z] = inMarket(q.x, q.z); if (free(x, z, 0.4)) { props.push({ x, z, yaw: MARKET.yaw, kind: q.kind }); taken.push([x, z, 0.5]) } }
   // South Bank: backs to the concert halls, faces to the river
   lane('southbank', 1172, 478, 1232, 398, 1.2, 6.0, [1]); lane('southbank', 1122, 536, 1100, 612, 1.4, 6.4, [-1]); lane('southbank', 1098, 640, 1086, 700, 1.4, 7.0, [-1])
   // Tower Bridge: by the river at Potters Fields
@@ -52,9 +55,10 @@ export function planSites(city: City): SitePlan {
   for (const [site, x, z, yaw] of [['regent', -297, -150.5, -1.9], ['regent', -392, -286, 1.2], ['oxford', -452, -590, 3.1], ['oxford', -140, -633, 3.1], ['piccadilly', 30, 27, -0.6], ['trafalgar', 520, 196, -1.4], ['covent', 772, -232, 2.4], ['towerbridge', 2076, 338, 2.6], ['southbank', 1150, 474, -0.8]] as [string, number, number, number][]) for (const [ox, oz] of [[0, 0], [1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5], [2.5, 2.5], [-2.5, -2.5], [2.5, -2.5], [-2.5, 2.5], [4, 0], [-4, 0], [0, 4], [0, -4], [6, 0], [-6, 0], [0, 6], [0, -6], [8, 3], [-8, 3], [8, -3], [-8, -3]]) if (put(site, x + ox!, z + oz!, yaw, CHESTNUT)) break
   // both banks of the river: bulbs strung from lamp to lamp
   { const d = city.lamps.filter((l) => l[2] > 8); for (let i = 1; i < d.length; i++) { const a = d[i - 1]!, b = d[i]!; if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 29) festoons.push([a[0], 3.42, a[1], b[0], 3.42, b[1]]) } }
-  const [tx, tz] = sq(-4.4, 69.5), troupes: Troupe[] = [
+  const [tx, tz] = sq(-4.4, 69.5), [mx, mz] = inMarket(MARKET_CHOIR.x, MARKET_CHOIR.z), troupes: Troupe[] = [
     { id: 'carols', kind: 'choir', x: tx, z: tz, h: Math.PI - NG.yaw, sound: 'carol_choir', radius: 62, audience: 22, text: 'Listen to the carols' },
     { id: 'violin', kind: 'violin', x: 797, z: -176, h: 0.85, sound: 'busker_violin', radius: 42, audience: 12, text: 'Listen for a while' },
+    { id: 'market', kind: 'choir', x: mx, z: mz, h: Math.PI - marketYaw(-1, 0), sound: 'carol_choir', radius: 46, audience: 15, text: 'Listen to the carols' },
     { id: 'sax', kind: 'sax', x: 1129, z: 527, h: -1.0, sound: 'busker_sax', radius: 44, audience: 6, text: 'Listen for a while' },
     { id: 'leicester', kind: 'brass', x: 319.5, z: -46.8, h: 0, sound: 'handbells', radius: 36, audience: 8, text: 'Listen for a while' },
     { id: 'regent', kind: 'sax', x: -243, z: -29, h: 2.4, sound: 'busker_sax', radius: 38, audience: 5, text: 'Listen for a while' },

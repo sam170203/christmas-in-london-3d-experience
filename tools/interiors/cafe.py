@@ -78,10 +78,13 @@ def glow(k=6): return pm('emit_lamp', '#ffd29a', 1, emit=k)
 
 
 # ------------------------------------------------------------------ low-poly helpers
+FINE = 1        # 2 for the few things right in front of the window seat
+
+
 def ball(r, mat=None, loc=(0, 0, 0), seg=10, scale=(1, 1, 1), name='ball'):
     """Low-poly sphere sized to what can be seen of it."""
     e = r * max(scale)
-    n = 5 if e < .020 else 7 if e < .06 else 12
+    n = 4 if e < .013 else 5 if e < .020 else 6 if e < .045 else 8 if e < .06 else 12
     k = 1 if e < .020 else 2 if e < .045 else 3 if e < .06 else 6
     a = np.linspace(-pi / 2, pi / 2, k + 2)
     return place(lathe([(r * math.cos(t), r * math.sin(t)) for t in a], mat, n, name, angle=180), loc, (0, 0, 0), scale)
@@ -109,7 +112,8 @@ def wire(pts, r, mat, n=5, closed=False, radii=None):
 
 def turn(p, mat, seg=14, **k):
     r = max(a for a, _ in p)
-    return lathe(p, mat, max(5, min(seg, int(round((6 if r < .04 else 7 if r < .075 else 9 if r < .14 else seg))))), **k)
+    n = max(5, min(seg, 6 if r < .04 else 7 if r < .062 else 11 if r < .09 else 8 if r < .14 else seg))
+    return lathe(p, mat, n * FINE, **k)
 
 
 def quad(w, h, mat, loc=(0, 0, 0), rot=(0, 0, 0), uv=(0, 0, 1, 1), nm='card'):
@@ -427,8 +431,9 @@ def garl_():
 
 
 def bulb_(p, r, mat):
-    a = [(r, 0, 0), (0, r, 0), (-r, 0, 0), (0, -r, 0), (0, 0, r * 1.3), (0, 0, -r * 1.3)]
-    mesh('bulb', a, [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (1, 0, 5), (2, 1, 5), (3, 2, 5), (0, 3, 5)], mat, 180).location = p
+    r *= 1.35
+    a = [(r, 0, -r * .6), (-r * .5, r * .87, -r * .6), (-r * .5, -r * .87, -r * .6), (0, 0, r)]
+    mesh('bulb', a, [(0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)], mat, 180).location = p
 
 
 def garland(pts, w=.22, bulbs=.11, baub=.42, seed=0, col=('#b3101c', '#d9a441')):
@@ -712,10 +717,15 @@ def build():
         lbox(.05, .28, 1.0, gr, (x, .28, 0), bevel=.004)
     for i, x in enumerate((1.45, 2.36, 3.27)):
         stool(x, .82)
+    global FINE
+    FINE = 2
     cup(1.6, .28, 1.05, 1)
-    cup(3.1, .30, 1.05, 2)
-    candle_(2.36, .26, 1.05)
-    poins(2.75, .24, 1.05)
+    cup(2.24, .36, 1.05, 2)
+    plate_(2.50, .37, 1.05, 0)
+    candle_(2.06, .24, 1.05)
+    candle_(2.70, .22, 1.05, .07)
+    poins(2.94, .25, 1.05)
+    FINE = 1
     # left window: presents and a small tree
     lbox(2.6, .62, .46, gr, (-2.36, .36, 0), bevel=.006)
     lbox(2.66, .66, .03, woodl(), (-2.36, .36, .46), bevel=.004)
@@ -829,16 +839,20 @@ def gift_(x, y, z, w, h, c, rc, r):
     bow(x, y, z + h + .03, min(w * .26, .09), q, (0, 0, r + 20))
 
 
+def soft(w, d, h, mat, loc, rot=(0, 0, 0), bevel=.05):
+    return box(w, d, h, mat, bevel, 2, loc, tuple(rot))
+
+
 def armchair(x, y, r, c):
     m = pm('velvet_' + c[1:], c, .85)
-    o = [lbox(.62, .60, .16, m, (0, 0, .28), bevel=.05), lbox(.56, .56, .13, m, (0, -.03, .42), bevel=.05)]
+    o = [soft(.62, .60, .16, m, (0, 0, .28), bevel=.05), soft(.56, .56, .13, m, (0, -.03, .42), bevel=.05)]
     for s in (-1, 1):
-        o.append(lbox(.15, .64, .36, m, (s * .36, -.01, .26), bevel=.06))
-        w_ = lbox(.09, .24, .42, m, (s * .345, .20, .60), (0, 0, s * -14), bevel=.035)
+        o.append(soft(.15, .64, .36, m, (s * .36, -.01, .26), bevel=.06))
+        w_ = soft(.09, .24, .42, m, (s * .345, .20, .60), (0, 0, s * -14), bevel=.035)
         o.append(w_)
         for yy in (-.27, .25):
             o.append(place(turn([(.0, 0), (.014, 0), (.024, .12), (.026, .28), (0, .28)], wood(), 8), (s * .33, yy, 0)))
-    o.append(lbox(.64, .15, .76, m, (0, .29, .34), (-9, 0, 0), bevel=.06))
+    o.append(soft(.64, .15, .76, m, (0, .29, .34), (-9, 0, 0), bevel=.06))
     for i in range(3):
         for j in range(3):
             o.append(ball(.012, m, (-.18 + .18 * i + (.09 if j == 1 else 0) - (.09 if j == 1 and i == 2 else 0), .205 + .035 * j, .62 + .15 * j), 6))
@@ -1296,7 +1310,7 @@ def assemble():
         e.location = (x, y, z)
         e.rotation_euler = (0, 0, math.radians(r))
     e = link(bpy.data.objects.new('view_window', None))      # sitting at the bar in the window, looking out to the street
-    e.location = (2.36, .86, 1.22)
+    e.location = (2.36, 1.02, 1.32)
     e = link(bpy.data.objects.new('counter', None))
     e.location = (1.55, 5.45, 0)
     e.rotation_euler = (0, 0, math.radians(90))
@@ -1397,12 +1411,12 @@ def export():
     L = np.log2(rgb + .01)
     g = L.mean(-1)
     out, wsum = np.zeros_like(L), np.zeros((size, size), np.float32)
-    med = cv2.GaussianBlur(g * mask, (0, 0), 1.5) / np.maximum(cv2.GaussianBlur(mask, (0, 0), 1.5), 1e-3)
-    for dy in range(-4, 5):
-        for dx in range(-4, 5):
-            w = math.exp(-(dx * dx + dy * dy) / (2 * 2.0 ** 2))
+    med = cv2.GaussianBlur(g * mask, (0, 0), 2.2) / np.maximum(cv2.GaussianBlur(mask, (0, 0), 2.2), 1e-3)
+    for dy in range(-7, 8):
+        for dx in range(-7, 8):
+            w = math.exp(-(dx * dx + dy * dy) / (2 * 3.4 ** 2))
             m2, l2, g2 = [np.roll(q, (dy, dx), (0, 1)) for q in (mask, L, med)]
-            k = w * m2 * np.exp(-((g2 - med) / .30) ** 2)
+            k = w * m2 * np.exp(-((g2 - med) / .42) ** 2)
             out += l2 * k[..., None]
             wsum += k
     L = out / np.maximum(wsum, 1e-6)[..., None]
@@ -1427,6 +1441,11 @@ def export():
     for o in list(bpy.data.objects):
         if o.type in ('LIGHT', 'CAMERA'):
             bpy.data.objects.remove(o)
+    for m in ob.data.materials:                      # lit bulbs carry the bake; on screen they only need to glow without turning white
+        if m.name.startswith('emit_'):
+            for n in m.node_tree.nodes:
+                if n.type == 'BSDF_PRINCIPLED':
+                    n.inputs['Emission Strength'].default_value = min(n.inputs['Emission Strength'].default_value, 3.0)
     raw = f'{D_}/raw.glb'
     bpy.ops.export_scene.gltf(filepath=raw, export_format='GLB', export_yup=True, export_apply=False, export_texcoords=True, export_normals=True, export_materials='EXPORT', export_image_format='AUTO', export_animations=False, export_cameras=False, export_lights=False)
     print('raw', os.path.getsize(raw) // 1024, 'KB; lightScale', scale, 'lightmap', os.path.getsize(f'{OUT}/cafe.light.webp') // 1024, 'KB')
