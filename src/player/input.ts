@@ -3,9 +3,9 @@ export class Input {
   keys = new Set<string>(); private hits = new Set<string>(); lookX = 0; lookY = 0; wheel = 0
   /** touch stick, -1..1 */ stickX = 0; stickY = 0; enabled = false; touchRun = false
   private off: (() => void)[] = []
-  constructor(private el: HTMLElement, private onLock: (locked: boolean) => void) {
+  constructor(private el: HTMLElement, private onLock: (locked: boolean) => void, onEscape: () => void = () => {}) {
     const on = <T extends Event>(t: EventTarget, n: string, f: (e: T) => void, o?: AddEventListenerOptions) => { t.addEventListener(n, f as EventListener, o); this.off.push(() => t.removeEventListener(n, f as EventListener, o)) }
-    on<KeyboardEvent>(window, 'keydown', (e) => { if (!this.enabled || e.metaKey || e.ctrlKey) return; if ((e.target as HTMLElement).tagName === 'INPUT') return; if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault(); if (!e.repeat) this.hits.add(e.code); this.keys.add(e.code) })
+    on<KeyboardEvent>(window, 'keydown', (e) => { if (!this.enabled || e.metaKey || e.ctrlKey) return; if ((e.target as HTMLElement).tagName === 'INPUT') return; if (e.code === 'Escape') { onEscape(); return } if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault(); if (!e.repeat) this.hits.add(e.code); this.keys.add(e.code) })
     on<KeyboardEvent>(window, 'keyup', (e) => { this.keys.delete(e.code) })
     on(window, 'blur', () => this.keys.clear())
     let drag = false

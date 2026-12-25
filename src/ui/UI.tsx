@@ -36,7 +36,7 @@ function CardView() {
 }
 const icon = 'plate grid size-11 place-items-center transition-[filter] hover:brightness-125'
 function Hud() {
-  const { prompt, toast, riding, auto, speed, touch, settings, seated, moment } = useStore(), [hint, setHint] = useState(true), set = useStore((s) => s.set), setting = useStore((s) => s.setting)
+  const { prompt, toast, riding, auto, speed, touch, settings, seated, moment, card } = useStore(), [hint, setHint] = useState(true), set = useStore((s) => s.set), setting = useStore((s) => s.setting)
   useEffect(() => { setHint(true); const t = setTimeout(() => setHint(false), riding ? 12000 : 15000); return () => clearTimeout(t) }, [riding, auto, seated])
   const hints: [string, string][] = riding ? auto ? [['Mouse', 'Look around'], ['C', 'Seat'], ['W', 'Drive yourself'], ['E', 'Get out']] : [['W A S D', 'Drive'], ['Space', 'Handbrake'], ['C', 'Seat'], ['R', 'Be driven'], ['E', 'Get out']] : seated ? [['Mouse', 'Look around'], ['W', 'Walk on']] : [['W A S D', 'Walk'], ['Shift', 'Run'], ['C', 'View'], ['M', 'Map'], ['P', 'Photograph']]
   return <div className="pointer-events-none absolute inset-0 z-10 p-4 sm:p-7">
@@ -45,7 +45,7 @@ function Hud() {
       <button aria-label="Pause" className={icon} onClick={() => actions.pause()}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 7.5h14M5 12h14M5 16.5h14" /></svg></button></div></div>
     <div className={`absolute left-4 max-w-[calc(100%-2rem)] sm:left-7 ${touch ? 'top-24' : 'bottom-16 sm:bottom-20'}`}><CardView /></div>
     {settings.hints && !touch && <ul className={`soft-text absolute bottom-5 left-4 flex gap-5 text-[14px] transition-opacity duration-1000 sm:bottom-7 sm:left-7 ${hint ? 'opacity-95' : 'opacity-0'}`}>{hints.map(([k, t]) => <li key={k} className="flex items-center gap-2"><Key>{k}</Key>{t}</li>)}</ul>}
-    {prompt && <button key={prompt.id} onClick={() => actions.press('KeyE')} className="arrive soft-text pointer-events-auto absolute bottom-[23%] left-1/2 flex -translate-x-1/2 items-center gap-3 text-[18px]" style={{ animationName: 'appear', animationDuration: '.3s' }}><Key>{prompt.key}</Key>{prompt.text}</button>}
+    {prompt && <button key={prompt.id} onClick={() => actions.press('KeyE')} className={`arrive soft-text pointer-events-auto absolute left-1/2 flex -translate-x-1/2 items-center gap-3 text-[18px] ${card ? 'bottom-[46%] xl:bottom-[23%]' : 'bottom-[23%]'}`} style={{ animationName: 'appear', animationDuration: '.3s' }}><Key>{prompt.key}</Key>{prompt.text}</button>}
     {toast && <p className="appear soft-text absolute top-24 left-1/2 -translate-x-1/2 text-center text-[17px]" style={{ animationDuration: '.4s' }} role="status">{toast}</p>}
     <div className={`absolute right-4 bottom-4 flex flex-col items-end gap-3 transition-opacity duration-700 sm:right-7 sm:bottom-7 ${moment ? 'opacity-0' : ''}`}>{riding && <p className="soft-text text-[17px] tabular-nums">{Math.round(Math.abs(speed) * 2.237)} mph</p>}<div className="pointer-events-auto"><PocketMap /></div></div>
     {touch && <TouchPad />}<button className="sr-only" onClick={() => set({ map: true })}>Map</button>

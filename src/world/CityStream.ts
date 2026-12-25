@@ -61,7 +61,7 @@ export class CityStream {
   }
   private grow(b: Batch, need: number) {
     const cap = Math.max(64, Math.ceil(need * 1.5)), buf = new THREE.InstancedInterleavedBuffer(new Float32Array(cap * UNIT_STRIDE), UNIT_STRIDE); buf.setUsage(THREE.DynamicDrawUsage)
-    if (b.cap) buf.array.set((b.buf.array as Float32Array).subarray(0, b.n * UNIT_STRIDE)); b.buf = buf; b.cap = cap
+    if (b.cap) buf.array.set((b.buf.array as Float32Array).subarray(0, b.n * UNIT_STRIDE)); b.buf = buf; b.cap = cap; b.geo.dispose() // three.js would otherwise go on drawing no more copies than the first buffer held
     b.geo.setAttribute('iPos', new THREE.InterleavedBufferAttribute(buf, 4, 0)); b.geo.setAttribute('iScl', new THREE.InterleavedBufferAttribute(buf, 4, 4)); b.geo.setAttribute('iData', new THREE.InterleavedBufferAttribute(buf, 4, 8)); b.geo.setAttribute('iTint', new THREE.InterleavedBufferAttribute(buf, 3, 12))
   }
   private dist(id: number, x: number, z: number): number {

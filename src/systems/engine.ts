@@ -64,7 +64,7 @@ export class Engine {
   constructor(readonly gl: THREE.WebGLRenderer, readonly scene: THREE.Scene, readonly camera: THREE.PerspectiveCamera, qn: QualityName) {
     this.qn = qn; this.q = QUALITY[qn]; this.pipeline = new Pipeline(gl, this.q); gl.toneMapping = THREE.NoToneMapping; gl.info.autoReset = false
     camera.near = 0.08; camera.far = 5000; camera.updateProjectionMatrix()
-    this.input = new Input(gl.domElement, (locked) => { const s = useStore.getState(); if (!locked && s.phase === 'playing' && !s.map && !this.keepUnlocked) this.pause() })
+    this.input = new Input(gl.domElement, (locked) => { const s = useStore.getState(); if (!locked && s.phase === 'playing' && !s.map && !this.keepUnlocked) this.pause() }, () => this.pause())
     this.player = new Player(this.walls, (x, z) => this.floor(x, z))
   }
   floor(x: number, z: number): number { if (this.indoors) return 0.14; const b = footbridge(x, z); if (b !== null) return b; const k = this.kerbs?.nearest(x, z); return k && k.d < 0 ? 0 : 0.12 }
@@ -134,7 +134,7 @@ export class Engine {
     const s = useStore.getState(), st = s.settings, playing = s.phase === 'playing' && !s.map; this.input.enabled = playing
     this.time += dt; G.uTime.value = this.time; const cam = this.camera
     if (s.phase === 'title' && !this.director) this.showTitle()
-    if (this.director) { this.director(dt, cam); if (s.phase !== 'wish') this.focus.copy(this.player.pos) }
+    if (this.director) { this.director(dt, cam); this.focus.copy(this.player.pos) }
     else {
       if (playing) {
         if (this.input.hit('KeyM')) { s.set({ map: true }); this.input.unlock() } if (this.input.hit('KeyP')) this.shutter = true
