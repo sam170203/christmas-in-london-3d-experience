@@ -5,7 +5,8 @@
 A walk through central London on a cold, damp December evening, in the browser. Real streets, wet roads that mirror the lights,
 angels over Regent Street, a red bus you can ride upstairs, carols by the tree in Trafalgar Square. No goals and no score: just wander.
 
-> **Work in progress.** What is in place and what is still to come is listed under [Status](#status).
+Step in from the cold: ride the carousel in Leicester Square, hear the choir under the glass roof of Covent Garden, sit by the fire
+in a café, cross the river on foot, or take the bus to Tower Bridge. Something is waiting for you by the river.
 
 ## Run it
 
@@ -45,7 +46,8 @@ On a phone or tablet, the controls appear on screen.
 
 ## Make it yours
 
-- **The message**: edit `src/config/wish.ts`. Each string is one line on screen.
+- **The message**: edit `src/config/wish.ts`. Each string is one line on screen. `dedication` is shown first, for a name.
+- **Who waits by the river**: `companion` in the same file. `'m1'` to `'m7'` are men, `'w1'` to `'w7'` women, `null` for nobody.
 - **Places, cards and landmarks**: `src/config/places.ts`
 - **Photo spots and views**: `src/config/viewpoints.ts`
 - **Graphics presets**: `src/config/quality.ts`
@@ -87,13 +89,16 @@ npm run typecheck   # types
 
 ## Status
 
-In place: the street plan, Regent Street and its angels, walking, crowds, traffic, driving and riding, weather, music and sound,
-title, pause, interactive map, postcards, National Gallery, Nelson's Column, Eros, St Martin-in-the-Fields.
+Everything can be reached on foot, by bus, by cab, or from the map: Regent Street, Oxford Street, Carnaby Street, Piccadilly Circus,
+Leicester Square, Chinatown, Seven Dials, Covent Garden, Trafalgar Square, the Embankment, the South Bank, the London Eye,
+the view of Big Ben, and Tower Bridge.
 
-Not yet measured: frame rate on real graphics hardware (development so far used software rendering).
-
-Still to come: market stalls, detailed shop windows, a café interior, Tower Bridge, the London Eye, Covent Garden market building,
-more kinds of car, and a final polish of light and speed.
+- Tested in Chromium only. Firefox, Safari and real phones have not been tried.
+- Frame rate has not been measured on a real graphics card: development used software rendering. If it feels slow, choose a lower
+  quality in Settings; on Automatic it lowers itself.
+- Tower Bridge stands closer than in real life, so that the walk along the river is a stroll. A driver will take you there, but the
+  one-way streets do not lead back: drive back yourself, walk, or use the map.
+- The first visit downloads about 35 MB; more arrives as you explore.
 
 ## Credits
 

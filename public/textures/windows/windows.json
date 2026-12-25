@@ -19,7 +19,7 @@
   384,
   312
  ],
- "layers": 20,
+ "layers": 29,
  "files": [
   {
    "first": 0,
@@ -35,7 +35,7 @@
   },
   {
    "first": 13,
-   "count": 7,
+   "count": 13,
    "colour": "windows.1.webp",
    "depth": "windows.1.d.webp",
    "backdrop": "windows.1.b.webp",
@@ -43,6 +43,18 @@
     "colour": "windows.lo.1.webp",
     "depth": "windows.lo.1.d.webp",
     "backdrop": "windows.lo.1.b.webp"
+   }
+  },
+  {
+   "first": 26,
+   "count": 3,
+   "colour": "windows.2.webp",
+   "depth": "windows.2.d.webp",
+   "backdrop": "windows.2.b.webp",
+   "lo": {
+    "colour": "windows.lo.2.webp",
+    "depth": "windows.lo.2.d.webp",
+    "backdrop": "windows.lo.2.b.webp"
    }
   }
  ],
@@ -148,8 +160,49 @@
    "fascia": "#6d3f45"
   },
   {
-   "id": "win_08",
+   "id": "win_06",
    "layer": 5,
+   "theme": "Jeweller: diamonds in midnight velvet",
+   "tags": [
+    "jewellery",
+    "luxury"
+   ],
+   "gain": 1.918,
+   "avg": [
+    0.0441,
+    0.0621,
+    0.1855
+   ],
+   "names": [
+    "Larkspur & Sons",
+    "Orrin Vale"
+   ],
+   "fascia": "#0a1230"
+  },
+  {
+   "id": "win_07",
+   "layer": 6,
+   "theme": "Hatter and glover: a tree of hats",
+   "tags": [
+    "hats",
+    "clothing",
+    "luxury"
+   ],
+   "gain": 1.427,
+   "avg": [
+    0.1775,
+    0.0839,
+    0.0258
+   ],
+   "names": [
+    "Thistlewood Hatters",
+    "Briar & Glove"
+   ],
+   "fascia": "#3b1418"
+  },
+  {
+   "id": "win_08",
+   "layer": 7,
    "theme": "Tea merchant: tins, china and rising steam",
    "tags": [
     "food",
@@ -169,8 +222,28 @@
    "fascia": "#123a34"
   },
   {
+   "id": "win_09",
+   "layer": 8,
+   "theme": "Cheese and hampers",
+   "tags": [
+    "food",
+    "cheese"
+   ],
+   "gain": 1.695,
+   "avg": [
+    0.1272,
+    0.0701,
+    0.0271
+   ],
+   "names": [
+    "Pennywhistle & Rind",
+    "The Larder Room"
+   ],
+   "fascia": "#1c2f4a"
+  },
+  {
    "id": "win_10",
-   "layer": 6,
+   "layer": 9,
    "theme": "Patisserie: cakes under glass and a gingerbread terrace",
    "tags": [
     "food",
@@ -191,7 +264,7 @@
   },
   {
    "id": "win_11",
-   "layer": 7,
+   "layer": 10,
    "theme": "Florist: wreath wall, amaryllis and frosted eucalyptus",
    "tags": [
     "florist"
@@ -209,8 +282,27 @@
    "fascia": "#24392c"
   },
   {
+   "id": "win_12",
+   "layer": 11,
+   "theme": "Watchmaker: inside the great clock",
+   "tags": [
+    "watch",
+    "luxury"
+   ],
+   "gain": 1.467,
+   "avg": [
+    0.1254,
+    0.0917,
+    0.0518
+   ],
+   "names": [
+    "Everard Gaunt"
+   ],
+   "fascia": "#12201c"
+  },
+  {
    "id": "win_13",
-   "layer": 8,
+   "layer": 12,
    "theme": "Cashmere and knitwear: a wall of folded colour",
    "tags": [
     "clothing",
@@ -231,7 +323,7 @@
   },
   {
    "id": "win_14",
-   "layer": 9,
+   "layer": 13,
    "theme": "Shoemaker: the ribboned staircase",
    "tags": [
     "shoes",
@@ -250,7 +342,7 @@
   },
   {
    "id": "win_15",
-   "layer": 10,
+   "layer": 14,
    "theme": "Christmas dinner laid by the fire",
    "tags": [
     "home",
@@ -269,8 +361,28 @@
    "fascia": "#2f3d38"
   },
   {
+   "id": "win_16",
+   "layer": 15,
+   "theme": "The great golden bauble",
+   "tags": [
+    "luxury",
+    "department"
+   ],
+   "gain": 1.967,
+   "avg": [
+    0.1071,
+    0.0563,
+    0.0258
+   ],
+   "names": [
+    "Trevanion",
+    "Winterbourne"
+   ],
+   "fascia": "#16161a"
+  },
+  {
    "id": "win_17",
-   "layer": 11,
+   "layer": 16,
    "theme": "Paper-cut London by moonlight",
    "tags": [
     "stationery",
@@ -291,7 +403,7 @@
   },
   {
    "id": "win_18",
-   "layer": 12,
+   "layer": 17,
    "theme": "Winter wood: a fox under the stars",
    "tags": [
     "luxury",
@@ -310,8 +422,28 @@
    "fascia": "#0e1f1a"
   },
   {
+   "id": "win_19",
+   "layer": 18,
+   "theme": "Ballet: tutus and pointe shoes",
+   "tags": [
+    "dance",
+    "luxury",
+    "clothing"
+   ],
+   "gain": 1.473,
+   "avg": [
+    0.155,
+    0.0816,
+    0.0583
+   ],
+   "names": [
+    "Pirouette"
+   ],
+   "fascia": "#7b5560"
+  },
+  {
    "id": "win_20",
-   "layer": 13,
+   "layer": 19,
    "theme": "Music shop: violins, a cello and a gramophone",
    "tags": [
     "music"
@@ -329,7 +461,7 @@
   },
   {
    "id": "win_21",
-   "layer": 14,
+   "layer": 20,
    "theme": "Stationer: letters flying to the North Pole",
    "tags": [
     "stationery",
@@ -348,7 +480,7 @@
   },
   {
    "id": "win_22",
-   "layer": 15,
+   "layer": 21,
    "theme": "Pub: etched glass and a glowing bar",
    "tags": [
     "pub"
@@ -368,7 +500,7 @@
   },
   {
    "id": "win_23",
-   "layer": 16,
+   "layer": 22,
    "theme": "Restaurant: candlelit tables",
    "tags": [
     "restaurant"
@@ -387,7 +519,7 @@
   },
   {
    "id": "win_24",
-   "layer": 17,
+   "layer": 23,
    "theme": "Cafe counter: pastry case, espresso machine, pendants",
    "tags": [
     "cafe",
@@ -407,7 +539,7 @@
   },
   {
    "id": "win_25",
-   "layer": 18,
+   "layer": 24,
    "theme": "Cafe parlour: armchairs, books and a fire",
    "tags": [
     "cafe",
@@ -427,7 +559,7 @@
   },
   {
    "id": "win_26",
-   "layer": 19,
+   "layer": 25,
    "theme": "Boutique interior: rails, tree and chandelier",
    "tags": [
     "clothing",
@@ -444,6 +576,66 @@
     "Marlow & Finch"
    ],
    "fascia": "#2a1a20"
+  },
+  {
+   "id": "win_27",
+   "layer": 26,
+   "theme": "High street: party edit in LED light",
+   "tags": [
+    "highstreet",
+    "clothing"
+   ],
+   "gain": 1.583,
+   "avg": [
+    0.1359,
+    0.0737,
+    0.0708
+   ],
+   "names": [
+    "Kestrel Row",
+    "juno & otto"
+   ],
+   "fascia": "#101215"
+  },
+  {
+   "id": "win_28",
+   "layer": 27,
+   "theme": "High street: puffer coats and a giant candy cane arch",
+   "tags": [
+    "highstreet",
+    "clothing",
+    "shoes"
+   ],
+   "gain": 1.01,
+   "avg": [
+    0.15,
+    0.1586,
+    0.1747
+   ],
+   "names": [
+    "Hawthorne Lane",
+    "Paddlefoot"
+   ],
+   "fascia": "#1c1b1a"
+  },
+  {
+   "id": "win_29",
+   "layer": 28,
+   "theme": "Wine merchant: barrels, racks and candlelight",
+   "tags": [
+    "wine",
+    "food"
+   ],
+   "gain": 1.687,
+   "avg": [
+    0.1521,
+    0.0644,
+    0.0176
+   ],
+   "names": [
+    "Bartholomew Cork"
+   ],
+   "fascia": "#3a0d18"
   }
  ]
 }

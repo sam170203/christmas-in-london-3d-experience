@@ -16,15 +16,15 @@ const LOOK: Record<TimeOfDay, { sky: THREE.Color; glow: THREE.Color; zenith: THR
 /** Snow, mist, wetness and the hour, eased so nothing ever jumps. */
 export class Weather implements System {
   readonly root = new THREE.Group(); private snow: THREE.Points; private mat: THREE.ShaderMaterial; amount = 0; private first = true; boost = 0; wind = new THREE.Vector2(0.7, 0.35)
-  constructor(n = 9000) {
+  constructor(n = 15000) {
     const p = new Float32Array(n * 3), a = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) { p[i] = Math.random(); a[i] = Math.random() }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('aux', new THREE.BufferAttribute(a, 3))
     // flakes live in a box that travels with the eye; the light volume colours each one, so they glow near lamps and vanish in the dark
     this.mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { ...G, uEye: { value: new THREE.Vector3() }, uAmt: { value: 0 }, uWind: { value: this.wind } },
       vertexShader: /* glsl */ `attribute vec3 aux; uniform vec3 uEye; uniform float uTime,uAmt,uPx,uVolGain,uLamps; uniform vec2 uWind; uniform highp sampler3D uVolA; uniform vec2 uVolMin,uVolInv; varying vec4 vC;
 void main(){ vec3 B=vec3(34.0,15.0,34.0); float fall=0.75+aux.x*0.7; vec3 q=position*B; q.y-=uTime*fall; q.xz+=uWind*uTime*(0.5+0.5*aux.y)+vec2(sin(uTime*(0.6+aux.z)+aux.x*40.0),cos(uTime*(0.5+aux.y*0.7)+aux.z*40.0))*0.35; vec3 o=uEye-B*vec3(0.5,0.38,0.5); vec3 p=o+mod(q-o,B); vec4 v=viewMatrix*vec4(p,1.0); gl_Position=projectionMatrix*v; float d=-v.z;
- float s=(0.010+0.013*aux.z*aux.z)*uPx/max(d,0.3), k=clamp(s/1.3,0.0,1.0); gl_PointSize=clamp(s,1.3,26.0); float on=step(aux.y*0.999,uAmt)*step(0.0,p.y+5.0); vec3 c=texture(uVolA,vec3((p.xz-uVolMin)*uVolInv,(log(max(p.y,0.0)/1.2+1.0)/0.42+0.5)/10.0)).rgb; c=c*c*uVolGain*uLamps*0.85+vec3(0.045,0.055,0.085); float a=on*k*k*smoothstep(17.0,11.0,length(p-uEye))*smoothstep(0.25,1.1,d)*0.8; vC=vec4(c*a,a*0.65); if(on<0.5) gl_Position=vec4(2.0,2.0,2.0,1.0); }`,
-      fragmentShader: 'varying vec4 vC; void main(){ vec2 q=gl_PointCoord*2.0-1.0; float d=dot(q,q); if(d>1.0) discard; gl_FragColor=vC*(1.0-d)*(1.0-d*0.4); }' })
+ float s=(0.017+0.026*aux.z*aux.z)*(1.0+0.45*uAmt)*uPx/max(d,0.3), k=clamp(s/1.6,0.0,1.0); gl_PointSize=clamp(s,1.6,34.0); float on=step(aux.y*0.999,uAmt)*step(0.0,p.y+5.0); vec3 c=texture(uVolA,vec3((p.xz-uVolMin)*uVolInv,(log(max(p.y,0.0)/1.2+1.0)/0.42+0.5)/10.0)).rgb; c=c*c*uVolGain*uLamps*1.9+vec3(0.10,0.12,0.17); float a=on*k*k*smoothstep(17.0,11.0,length(p-uEye))*smoothstep(0.7,2.6,d)*mix(0.85,0.3,smoothstep(5.0,20.0,s)); vC=vec4(c*a,a*0.65); if(on<0.5) gl_Position=vec4(2.0,2.0,2.0,1.0); }`,
+      fragmentShader: 'varying vec4 vC; void main(){ vec2 q=gl_PointCoord*2.0-1.0; float d=dot(q,q); if(d>1.0) discard; gl_FragColor=vC*(1.0-d)*(1.0-d); }' })
     this.snow = new THREE.Points(g, this.mat); this.snow.frustumCulled = false; this.snow.renderOrder = 20; this.snow.layers.set(1); this.root.add(this.snow)
   }
   update(dt: number, e: Engine) {

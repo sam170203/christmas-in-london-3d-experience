@@ -15,6 +15,7 @@ No objectives, no score. Believable London, not a fantasy village.
 Thousands of lamps, shop windows and fairy lights cannot be real-time lights. So:
 - `tools/city` sums every light, with building occlusion, into a **light volume**
   (scalar fluence RGB + dominant direction, ~3 m cells x 10 heights). Every material samples it, moving things too.
+- The order in which the map is made, and what to run again after a change: `tools/city/README.md`.
 - Landmarks carry a Cycles-baked lightmap (UV1).
 - A mirror pass gives the wet-road reflections; volumetric mist marches through the same light volume.
 - Post: bloom, AgX/ACES tone map, grain, vignette, SMAA, optional AO.

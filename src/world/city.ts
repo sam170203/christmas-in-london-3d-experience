@@ -35,6 +35,14 @@ export interface Building {
 }
 export interface City extends Omit<CityJson, 'buildings'> { buildings: Building[] }
 
+/** Tower Bridge was moved closer, so two pieces of map meet along x = 1760. Join the roads whose ends miss each other there by a step or two. */
+const SEAM = 1760
+function joinSeam(roads: City['roads']): City['roads'] {
+  const out = roads.map((r) => ({ ...r, p: [...r.p] })), ends = out.flatMap((r) => { const n = r.p.length - 2, inside = (i: number) => Math.sign(r.p[i]! - SEAM); return ([[0, 2], [n, n - 2]] as const).filter(([i]) => Math.abs(r.p[i]! - SEAM) < 0.02).map(([i, k]) => ({ r, i, side: inside(k) })) })
+  for (const a of ends) for (const b of ends) { if (a.side >= 0 || b.side <= 0) continue; const za = a.r.p[a.i + 1]!, zb = b.r.p[b.i + 1]!; if (za !== zb && Math.abs(za - zb) < 3) a.r.p[a.i + 1] = b.r.p[b.i + 1] = (za + zb) / 2 }
+  return out
+}
+
 export function parseCity(j: CityJson): City {
   const buildings = j.buildings.map((b, id): Building => {
     const p = new Float32Array(b.p.length)
@@ -48,5 +56,5 @@ export function parseCity(j: CityJson): City {
       cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, radius: Math.hypot(x1 - x0, z1 - z0) / 2,
     }
   })
-  return { ...j, buildings }
+  return { ...j, buildings, roads: joinSeam(j.roads) }
 }
