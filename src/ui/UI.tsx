@@ -53,7 +53,7 @@ function Hud() {
 }
 function TouchPad() {
   const b = 'plate pointer-events-auto grid size-14 place-items-center text-[14px] font-semibold active:brightness-150', riding = useStore((s) => s.riding)
-  return <div className="absolute right-4 bottom-[142px] flex flex-col gap-3">{(riding ? [['KeyC', 'Seat'], ['KeyR', 'Driver'], ['KeyE', 'Get out']] : [['KeyC', 'View'], ['KeyP', 'Photo']]).map(([k, t]) => <button key={k} className={b} onPointerDown={() => actions.press(k!)}>{t}</button>)}</div>
+  return <div className="absolute right-4 bottom-[142px] flex flex-col gap-3 sm:bottom-[182px] [@media(max-height:480px)]:right-[230px] [@media(max-height:480px)]:bottom-7 [@media(max-height:480px)]:flex-row">{(riding ? [['KeyC', 'Seat'], ['KeyR', 'Driver'], ['KeyE', 'Get out']] : [['KeyC', 'View'], ['KeyP', 'Photo']]).map(([k, t]) => <button key={k} className={b} onPointerDown={() => actions.press(k!)}>{t}</button>)}</div>
 }
 function Pause() {
   const place = useStore((s) => s.place), wish = useStore((s) => s.wishFound), cards = useStore((s) => s.postcards.length), n = useStore((s) => s.discovered.length), panel = useStore((s) => s.panel), first = useRef<HTMLButtonElement>(null)

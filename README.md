@@ -93,7 +93,9 @@ Everything can be reached on foot, by bus, by cab, or from the map: Regent Stree
 Leicester Square, Chinatown, Seven Dials, Covent Garden, Trafalgar Square, the Embankment, the South Bank, the London Eye,
 the view of Big Ben, and Tower Bridge.
 
-- Tested in Chromium only. Firefox, Safari and real phones have not been tried.
+- Tested in Chromium only, including at phone and tablet sizes. Firefox, Safari and real phones have not been tried.
+- When Vercel builds the site it adds Vercel Web Analytics, which counts visits by country, device and referring site. It sets no
+  cookies and does not say who anyone is. Builds made anywhere else count nothing.
 - Frame rate has not been measured on a real graphics card: development used software rendering. If it feels slow, choose a lower
   quality in Settings; on Automatic it lowers itself.
 - Tower Bridge stands closer than in real life, so that the walk along the river is a stroll. A driver will take you there, but the
